@@ -20,7 +20,7 @@ export const CONFIG = {
     process.env.NEXT_PUBLIC_ASSETS_DIR ??
     "https://venturekartapi.walkershive.com.np/",
 
-  vendorToken: "oexh5Xl4FCOUcbYNZVMAMGFEr4BtB2cybQwrKLQh4m2XfwFgzEbfetl0fs2x",
+  vendorToken: "hAMF6A1y4i3ASZMjHVB7Ba0Y5mEpfpdQTD6W2V01k44ADVJ5SPtcf6UlVJMy",
 
   vendorId: process.env.NEXT_PUBLIC_VENDOR_ID ?? "1",
 

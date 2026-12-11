@@ -7,7 +7,7 @@ import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import Link from "next/link";
 import { paths } from "@/routes/paths";
-import { htmlToPlainText } from "@/utils/html-text";
+import { htmlToPlainText, normalizeSpaces } from "@/utils/html-text";
 
 // Shown only while the CMS has no sliders. Sliders added there replace it.
 const STATIC_SLIDES = [
@@ -51,19 +51,19 @@ export function HomeHeroBanner({ sliders }) {
             <div className="relative flex flex-col lg:flex-row items-stretch rounded-[2.5rem] bg-[#fcfaf8] min-h-auto lg:min-h-[500px] shadow-sm">
 
               {/* Text Section (Left) */}
-              <div className="w-full lg:w-5/12 hidden lg:flex flex-col justify-center p-8 md:p-12 lg:p-20 relative z-10">
+              <div className="w-full lg:w-5/12 hidden lg:flex min-w-0 flex-col justify-center p-8 md:p-12 lg:p-20 relative z-10">
                 <span className="inline-block text-xs md:text-sm font-semibold tracking-[0.25em] uppercase mb-6 text-gray-500">
                   {appName}
                 </span>
 
                 <h2
-                  className="text-4xl md:text-5xl lg:text-5xl font-bold tracking-tight leading-[1.15] mb-6 text-gray-900"
-                  dangerouslySetInnerHTML={{ __html: slide.title }}
+                  className="text-4xl md:text-5xl lg:text-5xl font-bold tracking-tight leading-[1.15] mb-6 text-gray-900 break-words"
+                  dangerouslySetInnerHTML={{ __html: normalizeSpaces(slide.title) }}
                 />
 
-                <p
-                  className="text-base md:text-lg font-light mb-10 text-gray-600 leading-relaxed max-w-md"
-                  dangerouslySetInnerHTML={{ __html: slide.description }}
+                <div
+                  className="text-base md:text-lg font-light mb-10 text-gray-600 leading-relaxed max-w-md break-words"
+                  dangerouslySetInnerHTML={{ __html: normalizeSpaces(slide.description) }}
                 />
 
                 <div className="flex flex-wrap items-center gap-4">

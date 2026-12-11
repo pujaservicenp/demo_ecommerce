@@ -45,6 +45,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Applies the saved theme before the first paint, so dark mode does not flash white */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var m=localStorage.getItem("${themeConfig.modeStorageKey}")||"${themeConfig.defaultMode}";if(m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`,
+          }}
+        />
         {/* Preconnects — only for above-the-fold critical resources */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link

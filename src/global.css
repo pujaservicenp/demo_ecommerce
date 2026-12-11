@@ -1,10 +1,15 @@
 @import "tailwindcss";
 
+/* dark: classes follow the "dark" class on <html>, not only the device setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @import "./components/scrollbar/styles.css";
 
 @import "./components/lightbox/styles.css";
 
 @import "./components/chart/styles.css";
+
+@import "./theme/dark-mode.css";
 
 /** **************************************
 * Baseline

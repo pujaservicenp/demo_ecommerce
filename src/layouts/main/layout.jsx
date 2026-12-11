@@ -23,6 +23,8 @@ import { ProductSearchbar } from "../components/product-searchbar";
 import { OrderButton } from "../components/order-button";
 import { AccountPopover } from "../components/account-popover";
 import { ProductSearchButton } from "../components/product-search-button";
+import { ThemeToggleButton } from "../components/theme-toggle-button";
+import { DarkBrandColors } from "../components/dark-brand-colors";
 import { WhatsAppButton } from "../components/whatsapp-button";
 
 import { useGetPages, useGetCategories } from "@/api";
@@ -89,6 +91,8 @@ export function MainLayout({
           <div className="sm:hidden">
             <ProductSearchButton />
           </div>
+
+          <ThemeToggleButton />
 
           {isLogin && <WishlistButton />}
 
@@ -158,6 +162,7 @@ export function MainLayout({
     >
       {renderMain()}
       <WhatsAppButton />
+      <DarkBrandColors />
     </LayoutSection>
   );
 }

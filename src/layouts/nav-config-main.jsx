@@ -15,11 +15,11 @@ export const mainNavData = [
     path: paths.about,
     icon: <Iconify width={22} icon="solar:home-2-bold-duotone" />,
   },
-  // {
-  //   title: "Brands",
-  //   path: paths.brand,
-  //   icon: <Iconify width={22} icon="solar:tag-price-bold-duotone" />,
-  // },
+  {
+    title: "Products",
+    path: paths.product.root,
+    icon: <Iconify width={22} icon="solar:tag-price-bold-duotone" />,
+  },
   {
     title: "Services",
     path: paths.service.root,

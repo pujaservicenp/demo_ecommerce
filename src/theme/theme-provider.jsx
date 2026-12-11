@@ -1,62 +1,61 @@
 "use client";
 
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+
+import { themeConfig } from "./theme-config";
+
 // ----------------------------------------------------------------------
 
-export function ThemeProvider({ children, ...other }) {
-  return (
-    <>
-      {children}
-    </>
+// Dark mode is a "dark" class on <html>. Colours for it live in dark-mode.css.
+const ColorModeContext = createContext({ mode: "light", setMode: () => {} });
+
+export const useColorMode = () => useContext(ColorModeContext);
+
+export function ThemeProvider({
+  children,
+  defaultMode = themeConfig.defaultMode,
+  modeStorageKey = themeConfig.modeStorageKey,
+}) {
+  const [mode, setModeState] = useState(defaultMode);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    try {
+      setModeState(window.localStorage.getItem(modeStorageKey) || defaultMode);
+    } catch {
+      // storage can be blocked; keep the default
+    }
+    setReady(true);
+  }, [defaultMode, modeStorageKey]);
+
+  useEffect(() => {
+    // wait for the saved choice, so the class set before paint is not undone
+    if (!ready) return undefined;
+
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => {
+      const dark = mode === "dark" || (mode === "system" && media.matches);
+      document.documentElement.classList.toggle("dark", dark);
+    };
+
+    apply();
+    media.addEventListener("change", apply);
+    return () => media.removeEventListener("change", apply);
+  }, [mode, ready]);
+
+  const setMode = useCallback(
+    (value) => {
+      setModeState(value);
+      try {
+        window.localStorage.setItem(modeStorageKey, value);
+      } catch {
+        // storage can be blocked; the choice lasts for this visit
+      }
+    },
+    [modeStorageKey]
   );
-}
 
-// ----------------------------------------------------------------------
-// Add the following to your global.css to replicate the CSS variables
-// that MUI's ThemeVarsProvider injected (adjust values to match your
-// previous createTheme() config):
-//
-// :root {
-//   /* Palette */
-//   --palette-primary-main: #1976d2;
-//   --palette-primary-light: #42a5f5;
-//   --palette-primary-dark: #1565c0;
-//   --palette-primary-main-channel: 25 118 210;   /* for alpha usage */
-//
-//   --palette-secondary-main: #9c27b0;
-//
-//   --palette-error-main: #d32f2f;
-//   --palette-warning-main: #ed6c02;
-//   --palette-success-main: #2e7d32;
-//   --palette-info-main: #0288d1;
-//
-//   /* Text */
-//   --text-primary: rgba(0, 0, 0, 0.87);
-//   --text-secondary: rgba(0, 0, 0, 0.60);
-//   --text-disabled: rgba(0, 0, 0, 0.38);
-//
-//   /* Background */
-//   --background-paper: #ffffff;
-//   --background-default: #f5f5f5;
-//
-//   /* Action */
-//   --action-hover: rgba(0, 0, 0, 0.04);
-//   --action-selected: rgba(0, 0, 0, 0.08);
-//   --action-disabled: rgba(0, 0, 0, 0.26);
-//
-//   /* Divider */
-//   --divider: rgba(0, 0, 0, 0.12);
-//
-//   /* Vendor override (set by vendor details API) */
-//   /* --vendor-primary-color: #1976d2; */
-// }
-//
-// /* Dark mode */
-// [data-color-scheme="dark"] {
-//   --text-primary: rgba(255, 255, 255, 0.87);
-//   --text-secondary: rgba(255, 255, 255, 0.60);
-//   --text-disabled: rgba(255, 255, 255, 0.38);
-//   --background-paper: #1e1e1e;
-//   --background-default: #121212;
-//   --action-hover: rgba(255, 255, 255, 0.08);
-//   --divider: rgba(255, 255, 255, 0.12);
-// }
+  const value = useMemo(() => ({ mode, setMode }), [mode, setMode]);
+
+  return <ColorModeContext.Provider value={value}>{children}</ColorModeContext.Provider>;
+}
