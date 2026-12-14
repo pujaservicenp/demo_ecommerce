@@ -444,3 +444,60 @@ footer {
   white-space: pre-wrap;
   overflow-x: auto;
 }
+
+/** **************************************
+* Smoke background and motion
+*************************************** */
+.smoke-bg {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Soft gradients only: no blur filter, so it stays cheap on phones */
+.smoke-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(45% 40% at 20% 15%, rgb(148 163 184 / 0.22), transparent 70%),
+    radial-gradient(40% 35% at 80% 30%, rgb(99 102 241 / 0.12), transparent 70%),
+    radial-gradient(50% 40% at 50% 85%, rgb(148 163 184 / 0.16), transparent 70%);
+}
+
+/* Drift only with a mouse and when motion is welcome */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .smoke-bg::before {
+    animation: smoke-drift 18s ease-in-out infinite alternate;
+  }
+
+  .hover-zoom {
+    transition: transform 0.3s ease;
+  }
+
+  .hover-zoom:hover {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes smoke-drift {
+  to {
+    transform: translate3d(2%, -2%, 0) scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

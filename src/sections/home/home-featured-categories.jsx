@@ -53,7 +53,7 @@ export function HomeFeaturedCategories({ categories }) {
             Shop by Category
           </h2>
           <p className="mt-2 text-sm md:text-base text-gray-500">
-            Curated collections for your beauty routine
+            Printing, signage and gift items
           </p>
         </div>
 

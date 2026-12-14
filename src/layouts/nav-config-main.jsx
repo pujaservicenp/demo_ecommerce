@@ -25,9 +25,14 @@ export const mainNavData = [
     path: paths.service.root,
     icon: <Iconify width={22} icon="solar:home-2-bold-duotone" />,
   },
-  // {
-  //   title: "Contact",
-  //   path: paths.contact,
-  //   icon: <Iconify width={22} icon="solar:home-2-bold-duotone" />,
-  // },
+  {
+    title: "Custom Order",
+    path: paths.customOrder,
+    icon: <Iconify width={22} icon="solar:ruler-pen-bold-duotone" />,
+  },
+  {
+    title: "Portfolio",
+    path: paths.portfolio,
+    icon: <Iconify width={22} icon="solar:gallery-bold-duotone" />,
+  },
 ];

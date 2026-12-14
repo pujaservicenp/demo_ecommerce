@@ -176,6 +176,18 @@ export function Footer({ className = "", layoutQuery = "md", pages, categories, 
             <div className="flex flex-col gap-5">
               <h2 className={headingClass}>Company</h2>
               <div className="flex flex-col gap-3 items-center lg:items-start">
+                {[
+                  ["Custom Order", paths.customOrder],
+                  ["Upload Design", paths.uploadDesign],
+                  ["Portfolio", paths.portfolio],
+                  ["Track Order", paths.trackOrder],
+                  ["FAQ", paths.faqs],
+                ].map(([name, href]) => (
+                  <RouterLink key={href} href={href} title={name} className={footerLinkClass}>
+                    {footerLinkArrow}
+                    {name}
+                  </RouterLink>
+                ))}
                 <RouterLink
                   href={paths.blog.root}
                   title="Blogs"

@@ -17,6 +17,14 @@ export const paths = {
 
   faqs: "/faqs",
 
+  customOrder: "/custom-order",
+
+  uploadDesign: "/upload-design",
+
+  portfolio: "/portfolio",
+
+  trackOrder: "/track-order",
+
   product: {
     root: `/product`,
     details: (id) => `/product/${id}`,

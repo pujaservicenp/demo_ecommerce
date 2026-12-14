@@ -1,6 +1,6 @@
 'use client';
 
-import { LazyMotion } from 'framer-motion';
+import { LazyMotion, MotionConfig } from 'framer-motion';
 
 // ----------------------------------------------------------------------
 
@@ -9,7 +9,8 @@ const loadFeaturesAsync = async () => import('./features').then((res) => res.def
 export function MotionLazy({ children }) {
   return (
     <LazyMotion strict features={loadFeaturesAsync}>
-      {children}
+      {/* Drops movement for people who ask their device to reduce motion */}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </LazyMotion>
   );
 }

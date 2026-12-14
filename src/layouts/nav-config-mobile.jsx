@@ -14,6 +14,26 @@ export const mobileNavData = [
     icon: <Iconify width={22} icon="solar:bag-smile-bold" />,
   },
   {
+    title: "Services",
+    path: paths.service.root,
+    icon: <Iconify width={22} icon="solar:printer-bold-duotone" />,
+  },
+  {
+    title: "Custom Order",
+    path: paths.customOrder,
+    icon: <Iconify width={22} icon="solar:ruler-pen-bold-duotone" />,
+  },
+  {
+    title: "Portfolio",
+    path: paths.portfolio,
+    icon: <Iconify width={22} icon="solar:gallery-bold-duotone" />,
+  },
+  {
+    title: "Track Order",
+    path: paths.trackOrder,
+    icon: <Iconify width={22} icon="solar:delivery-bold-duotone" />,
+  },
+  {
     title: "About",
     path: paths.about,
     icon: <Iconify width={22} icon="solar:info-circle-bold" />,

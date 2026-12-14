@@ -25,6 +25,7 @@ import { HomeCustomerLogos } from "../home-customer-logos";
 import { HomeVideoTestimonials } from "../home-video-testimonials";
 import { HomeSkinConcerns } from "../home-skin-concerns";
 import { HomeFaq } from "../home-faq";
+import { HomeCustomDesign } from "../home-custom-design";
 import { HomeTestimonials } from "../home-testimonials";
 import { HomeViewSkeleton } from "../home-skeleton";
 import { orderTrendingProducts } from "../trending-order.mjs";
@@ -162,6 +163,9 @@ export function HomeView() {
           <HomeFeaturedCategories
             categories={categories?.slice(0, 8)}
           />
+
+          {/* Custom design upload and portfolio */}
+          <HomeCustomDesign />
 
           {/* Trending Products */}
           <HomeTrendingProducts
