@@ -25,11 +25,11 @@ export function NavItemDashboard({ path, ...other }) {
         className="
           flex h-[360px] cursor-pointer items-center justify-center
           rounded-[12px]
-          bg-neutral-100 dark:bg-neutral-800
+          bg-canvas 
           px-6 lg:px-[80px]
-          text-gray-400
+          text-muted
           transition-colors duration-[150ms] ease-[cubic-bezier(0.4,0,0.6,1)]
-          hover:bg-gray-500/[0.12]
+          hover:bg-muted/[0.12]
         "
         {...other}
       >

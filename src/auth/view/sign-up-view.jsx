@@ -1,5 +1,7 @@
 "use client";
 
+import { SmokeBackground } from "@/components/motion";
+
 import { z as zod } from "zod";
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -160,7 +162,7 @@ export function SignUpView() {
       type="button"
       onClick={toggle.onToggle}
       aria-label={toggle.value ? "Hide password" : "Show password"}
-      className="flex items-center p-1 rounded text-gray-500 hover:text-gray-700 focus:outline-none"
+      className="flex items-center p-1 rounded text-muted hover:text-muted focus:outline-none"
     >
       <Iconify icon={toggle.value ? "solar:eye-bold" : "solar:eye-closed-bold"} />
     </button>
@@ -202,7 +204,7 @@ export function SignUpView() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full mt-1 py-2.5 px-3 bg-gray-900 text-white text-sm font-semibold rounded-lg hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2"
+        className="w-full mt-1 py-2.5 px-3 bg-primary text-on-primary text-sm font-semibold rounded-lg hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-line focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2"
       >
         {isSubmitting ? (
           <>
@@ -223,19 +225,19 @@ export function SignUpView() {
         className="mx-auto mb-6 w-16 h-16 text-primary-600"
       />
 
-      <h2 className="text-2xl font-bold text-gray-900 mb-3">
+      <h2 className="text-2xl font-bold text-ink mb-3">
         Verify your email
       </h2>
 
-      <p className="text-sm text-gray-500 mb-1">
+      <p className="text-sm text-muted mb-1">
         We've sent a verification link to
       </p>
 
-      <p className="text-base font-semibold text-gray-800 mb-4">
+      <p className="text-base font-semibold text-ink mb-4">
         {registeredEmail}
       </p>
 
-      <p className="text-sm text-gray-500 mb-6">
+      <p className="text-sm text-muted mb-6">
         Please check your email and click on the verification link to activate
         your account.
       </p>
@@ -243,12 +245,12 @@ export function SignUpView() {
       <div className="flex flex-col gap-3">
         <RouterLink
           href={paths.auth.signIn}
-          className="w-full py-2.5 px-4 bg-gray-900 text-white text-sm font-semibold rounded-lg hover:bg-gray-700 text-center transition-colors duration-200"
+          className="w-full py-2.5 px-4 bg-primary text-on-primary text-sm font-semibold rounded-lg hover:bg-gray-700 text-center transition-colors duration-200"
         >
           Go to Login
         </RouterLink>
 
-        <p className="text-xs text-gray-400">
+        <p className="text-xs text-muted">
           Didn't receive the email? Check your spam folder.
         </p>
       </div>
@@ -257,7 +259,8 @@ export function SignUpView() {
 
   return (
     <>
-      <div className="container mx-auto max-w-screen-xl my-12 sm:my-20 px-4">
+      <div className="relative isolate mx-auto w-full max-w-screen-xl px-4 py-12 sm:py-20">
+      <SmokeBackground className="fade-edges -z-10" />
         <main className="flex justify-center items-center">
           {isEmailVerificationPending ? (
             <div className="w-full max-w-[420px]">
@@ -265,7 +268,7 @@ export function SignUpView() {
               {renderEmailVerificationPending()}
             </div>
           ) : (
-            <div className="flex flex-col gap-4 w-full max-w-[420px]">
+            <div className="glass flex w-full max-w-[460px] flex-col gap-4 rounded-3xl p-6 md:p-8">
               <AnimateLogoRotate className="mx-auto" />
 
               <FormHead
@@ -275,7 +278,7 @@ export function SignUpView() {
                     {`Already have an account? `}
                     <RouterLink
                       href={paths.auth.signIn}
-                      className="font-semibold text-gray-900 hover:underline"
+                      className="font-semibold text-ink hover:underline"
                     >
                       Sign in
                     </RouterLink>
@@ -285,7 +288,7 @@ export function SignUpView() {
               />
 
               {!!errorMessage && (
-                <div className="flex items-start gap-2 bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3 rounded-lg">
+                <div className="flex items-start gap-2 bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300 text-sm px-4 py-3 rounded-lg">
                   <Iconify
                     icon="mdi:alert-circle-outline"
                     className="w-5 h-5 mt-0.5 shrink-0"
@@ -302,9 +305,9 @@ export function SignUpView() {
                 <>
                   {/* Divider */}
                   <div className="flex items-center gap-3">
-                    <div className="flex-1 border-t border-dashed border-gray-300" />
-                    <span className="text-xs text-gray-400">or</span>
-                    <div className="flex-1 border-t border-dashed border-gray-300" />
+                    <div className="flex-1 border-t border-dashed border-line" />
+                    <span className="text-xs text-muted">or</span>
+                    <div className="flex-1 border-t border-dashed border-line" />
                   </div>
 
                   <GoogleAuth type="Sign up" />

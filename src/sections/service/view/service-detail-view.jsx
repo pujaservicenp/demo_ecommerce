@@ -47,7 +47,7 @@ const getSolarIcon = (icon) =>
 const SERVICE_COLORS = ["primary", "info", "success", "warning", "secondary", "error"];
 
 function SkeletonBox({ className }) {
-  return <div className={`animate-pulse bg-gray-200 rounded ${className}`} />;
+  return <div className={`animate-pulse bg-line rounded ${className}`} />;
 }
 
 function ServiceGallery({ images, title, color }) {
@@ -58,8 +58,8 @@ function ServiceGallery({ images, title, color }) {
   const many = images.length > 1;
 
   return (
-    <div className="rounded-3xl border border-gray-100 bg-white p-3 shadow-[0_18px_45px_-18px_rgba(15,23,42,0.25)]">
-      <div className="group relative overflow-hidden rounded-2xl bg-gray-900">
+    <div className="rounded-3xl border border-line bg-surface p-3 shadow-[0_18px_45px_-18px_rgba(15,23,42,0.25)]">
+      <div className="group relative overflow-hidden rounded-2xl bg-primary">
         <Swiper
           modules={[Autoplay, EffectFade, Navigation]}
           effect="fade"
@@ -144,8 +144,8 @@ function ServiceGallery({ images, title, color }) {
 export function ServiceDetailView({ slug }) {
   const { vendor } = useAppSelector((state) => state.vendor);
 
-  const primaryColor = vendor?.primary_color || "#6366f1";
-  const secondaryColor = vendor?.secondary_color || "#06b6d4";
+  const primaryColor = "var(--primary)";
+  const secondaryColor = "var(--secondary)";
 
   const { serviceDetail, isLoading, error } = useGetServiceDetail(slug);
   const { serviceData } = useGetServiceData();
@@ -161,7 +161,7 @@ export function ServiceDetailView({ slug }) {
   if (isLoading) {
     return (
       <div>
-        <div className="py-20 bg-gray-100">
+        <div className="py-20 bg-canvas">
           <div className="max-w-6xl mx-auto px-4 space-y-3">
             <SkeletonBox className="h-6 w-32" />
             <SkeletonBox className="h-10 w-2/3" />
@@ -181,7 +181,7 @@ export function ServiceDetailView({ slug }) {
           action={
             <RouterLink
               href={paths.service.root}
-              className="mt-4 inline-flex items-center gap-2 text-blue-600"
+              className="mt-4 inline-flex items-center gap-2 text-primary-ink"
             >
               <Iconify icon="solar:arrow-left-bold" />
               Back to Services
@@ -244,7 +244,7 @@ export function ServiceDetailView({ slug }) {
         <div className="md:col-span-8 space-y-10">
           <div>
             <h2 className="text-xl font-bold mb-4">About This Service</h2>
-            <div className="text-gray-600 leading-relaxed">
+            <div className="text-muted leading-relaxed">
               <Markdown>{normalizeSpaces(description)}</Markdown>
             </div>
           </div>
@@ -253,13 +253,13 @@ export function ServiceDetailView({ slug }) {
           <div
             className="p-6 rounded-xl border flex flex-col sm:flex-row justify-between items-center gap-4"
             style={{
-              background: `${primaryColor}10`,
-              borderColor: `${primaryColor}40`,
+              background: `color-mix(in srgb, ${primaryColor} 6%, transparent)`,
+              borderColor: `color-mix(in srgb, ${primaryColor} 25%, transparent)`,
             }}
           >
             <div>
               <h3 className="font-semibold">Ready to get started?</h3>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-muted">
                 Experience this service today
               </p>
             </div>
@@ -305,7 +305,7 @@ export function ServiceDetailView({ slug }) {
                 Our support team is here to help
               </p>
 
-              <button className="mt-4 w-full bg-white text-black py-2 rounded-lg font-semibold">
+              <button className="mt-4 w-full bg-surface text-ink py-2 rounded-lg font-semibold">
                 Contact Support
               </button>
             </div>
@@ -314,7 +314,7 @@ export function ServiceDetailView({ slug }) {
       </section>
 
       {/* RELATED */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-canvas">
         <div className="max-w-6xl mx-auto px-4 space-y-6">
           <h3 className="text-xl font-bold">Related Services</h3>
 
@@ -323,7 +323,7 @@ export function ServiceDetailView({ slug }) {
               <RouterLink
                 key={item.slug}
                 href={paths.service.details(item.slug)}
-                className="p-5 bg-white border rounded-xl hover:-translate-y-1 transition block"
+                className="p-5 bg-surface border rounded-xl hover:-translate-y-1 transition block"
               >
                 <div
                   className="w-10 h-10 flex items-center justify-center rounded-lg mb-3"
@@ -333,7 +333,7 @@ export function ServiceDetailView({ slug }) {
                 </div>
 
                 <h4 className="font-semibold">{item.title}</h4>
-                <p className="text-sm text-gray-500 line-clamp-2 mt-1">
+                <p className="text-sm text-muted line-clamp-2 mt-1">
                   {htmlToPlainText(item.short_description)}
                 </p>
               </RouterLink>

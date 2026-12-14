@@ -37,41 +37,14 @@
 import { RouterLink } from "@/routes/components";
 import { paths } from "@/routes/paths";
 
-import { useAppSelector } from "@/redux/hooks";
 
 // ----------------------------------------------------------------------
 
-export function SignInButton({ className, style, ...other }) {
-  const { vendor } = useAppSelector((state) => state.vendor);
-
-  const primaryColor = vendor?.primary_color;
-
+export function SignInButton({ className, ...other }) {
   return (
     <RouterLink
       href={paths.auth.signIn}
-      className={`
-        inline-flex items-center justify-center px-4 py-2 text-sm font-medium
-        rounded-xl border border-1.5 transition-colors duration-200
-        ${!primaryColor ? 'border-gray-400 text-gray-700 hover:bg-gray-100 dark:border-gray-500 dark:text-gray-200 dark:hover:bg-gray-800' : ''}
-        ${className ?? ''}
-      `}
-      style={{
-        ...(primaryColor && {
-          borderColor: primaryColor,
-          color: primaryColor,
-        }),
-        ...style,
-      }}
-      onMouseEnter={(e) => {
-        if (primaryColor) {
-          e.currentTarget.style.backgroundColor = `${primaryColor}14`;
-        }
-      }}
-      onMouseLeave={(e) => {
-        if (primaryColor) {
-          e.currentTarget.style.backgroundColor = '';
-        }
-      }}
+      className={`inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-gradient-to-r max-sm:!px-3.5 from-primary to-[color-mix(in_srgb,var(--primary)_55%,var(--accent))] px-5 text-sm font-semibold text-on-primary shadow-soft hover:-translate-y-0.5 hover:brightness-110 ${className ?? ""}`}
       {...other}
     >
       Sign in

@@ -15,7 +15,7 @@ export function CartItemsDisplay({ items }) {
     const subtotal = items.reduce((total, item) => total + getCartItemTotal(item), 0);
 
     return (
-        <div className="rounded-xl bg-white shadow-md border border-gray-100">
+        <div className="rounded-xl bg-surface shadow-md border border-line">
             <div className="p-5 space-y-4">
 
                 {/* ITEMS */}
@@ -30,7 +30,7 @@ export function CartItemsDisplay({ items }) {
                             <div className="flex items-center gap-4">
 
                                 {/* IMAGE */}
-                                <div className="w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden bg-gray-100">
+                                <div className="w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden bg-canvas">
                                     <img
                                         alt={productName}
                                         src={fixImageUrl(item.item_image || item.featured_image) || "/assets/placeholder.png"}
@@ -41,25 +41,25 @@ export function CartItemsDisplay({ items }) {
                                 {/* INFO */}
                                 <div className="flex-1">
 
-                                    <h3 className="text-sm font-semibold text-gray-900">
+                                    <h3 className="text-sm font-semibold text-ink">
                                         {productName}
                                     </h3>
 
                                     {variantName && (
-                                        <p className="text-xs text-gray-500 mt-0.5">
+                                        <p className="text-xs text-muted mt-0.5">
                                             Variant: {variantName}
                                         </p>
                                     )}
 
                                     <div className="flex items-center gap-4 mt-1">
 
-                                        <span className="text-sm text-gray-500">
+                                        <span className="text-sm text-muted">
                                             Qty: {item.quantity}
                                         </span>
 
-                                        <span className="flex items-center gap-1 text-sm font-medium text-gray-700">
+                                        <span className="flex items-center gap-1 text-sm font-medium text-muted">
                                             {pricing.hasDiscount && (
-                                                <span className="text-xs text-gray-400 line-through">
+                                                <span className="text-xs text-muted line-through">
                                                     {fCurrency(pricing.originalPrice)}
                                                 </span>
                                             )}
@@ -70,7 +70,7 @@ export function CartItemsDisplay({ items }) {
                                 </div>
 
                                 {/* TOTAL */}
-                                <div className="text-sm font-bold text-blue-600 whitespace-nowrap">
+                                <div className="text-sm font-bold text-primary-ink whitespace-nowrap">
                                     {fCurrency(pricing.getLineTotal(item.quantity))}
                                 </div>
 
@@ -78,7 +78,7 @@ export function CartItemsDisplay({ items }) {
 
                             {/* DIVIDER */}
                             {index < items.length - 1 && (
-                                <div className="border-t border-gray-200 mt-4" />
+                                <div className="border-t border-line mt-4" />
                             )}
 
                         </div>
@@ -88,15 +88,15 @@ export function CartItemsDisplay({ items }) {
                 </div>
 
                 {/* FINAL DIVIDER */}
-                <div className="border-t border-gray-200" />
+                <div className="border-t border-line" />
 
                 {/* SUBTOTAL */}
                 <div className="flex items-center justify-between pt-1">
-                    <span className="text-base font-semibold text-gray-900">
+                    <span className="text-base font-semibold text-ink">
                         Cart Subtotal:
                     </span>
 
-                    <span className="text-lg font-bold text-blue-600">
+                    <span className="text-lg font-bold text-primary-ink">
                         {fCurrency(subtotal)}
                     </span>
                 </div>

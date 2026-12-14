@@ -1,5 +1,7 @@
 "use client";
 
+import { SmokeBackground } from "@/components/motion";
+
 import { z as zod } from "zod";
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -334,7 +336,7 @@ export function SignInView() {
                   type="button"
                   onClick={showPassword.onToggle}
                   aria-label={showPassword.value ? "Hide password" : "Show password"}
-                  className="flex items-center p-1 rounded text-gray-500 hover:text-gray-700 focus:outline-none"
+                  className="flex items-center p-1 rounded text-muted hover:text-muted focus:outline-none"
                 >
                   <Iconify icon={showPassword.value ? "solar:eye-bold" : "solar:eye-closed-bold"} />
                 </button>
@@ -347,7 +349,7 @@ export function SignInView() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full mt-1 py-2.5 px-3 bg-gray-900 text-white text-sm font-semibold rounded-lg hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2"
+        className="w-full mt-1 py-2.5 px-3 bg-primary text-on-primary text-sm font-semibold rounded-lg hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-line focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2"
       >
         {isSubmitting ? (
           <>
@@ -362,9 +364,10 @@ export function SignInView() {
   );
 
   return (
-    <div className="container mx-auto max-w-screen-xl my-12 sm:my-20 px-4">
+    <div className="relative isolate mx-auto w-full max-w-screen-xl px-4 py-12 sm:py-20">
+      <SmokeBackground className="fade-edges -z-10" />
       <div className="flex justify-center items-center">
-        <div className="flex flex-col gap-4 w-full max-w-[420px]">
+        <div className="glass flex w-full max-w-[460px] flex-col gap-4 rounded-3xl p-6 md:p-8">
 
           {/* Logo */}
           <AnimateLogoRotate className="mx-auto" />
@@ -376,7 +379,7 @@ export function SignInView() {
                 {`Don't have an account? `}
                 <RouterLink
                   href={paths.auth.signUp}
-                  className="font-semibold text-gray-900 hover:underline"
+                  className="font-semibold text-ink hover:underline"
                 >
                   Get started
                 </RouterLink>
@@ -387,7 +390,7 @@ export function SignInView() {
 
           {/* Error Alert */}
           {!!errorMessage && (
-            <div className="flex items-start gap-2 bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3 rounded-lg">
+            <div className="flex items-start gap-2 bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300 text-sm px-4 py-3 rounded-lg">
               <Iconify icon="mdi:alert-circle-outline" className="w-5 h-5 mt-0.5 shrink-0" />
               <span>{errorMessage}</span>
             </div>
@@ -400,16 +403,16 @@ export function SignInView() {
 
           {/* Divider */}
           <div className="flex items-center gap-3">
-            <div className="flex-1 border-t border-dashed border-gray-300" />
-            <span className="text-xs text-gray-400">or</span>
-            <div className="flex-1 border-t border-dashed border-gray-300" />
+            <div className="flex-1 border-t border-dashed border-line" />
+            <span className="text-xs text-muted">or</span>
+            <div className="flex-1 border-t border-dashed border-line" />
           </div>
 
           {/* Toggle OTP / Password mode */}
           <button
             type="button"
             onClick={handleToggleAuthMode}
-            className="w-full flex items-center justify-center gap-2 py-2.5 px-3 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-300 transition-colors duration-150"
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-3 border border-line rounded-lg text-sm font-medium text-muted hover:bg-canvas focus:outline-none focus:ring-2 focus:ring-line transition-colors duration-150"
           >
             <Iconify icon={isOtpMode ? "mdi:lock-outline" : "mdi:email-lock-outline"} className="w-4 h-4" />
             {isOtpMode ? "Sign in with password" : "Sign in with OTP"}
@@ -428,13 +431,13 @@ export function SignInView() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4"
           onClick={(e) => { if (e.target === e.currentTarget) handleCloseOtpDialog(); }}
         >
-          <div className="bg-white rounded-2xl shadow-xl w-full max-w-md">
+          <div className="bg-surface rounded-2xl shadow-xl w-full max-w-md">
 
             {/* Dialog Title */}
             <div className="px-4 sm:px-6 pt-6 text-center">
-              <h2 className="text-2xl font-bold text-gray-900">Verify OTP</h2>
-              <p className="text-sm text-gray-500 mt-1">
-                Enter the 6-digit code sent to <span className="font-medium text-gray-700">{userEmail}</span>
+              <h2 className="text-2xl font-bold text-ink">Verify OTP</h2>
+              <p className="text-sm text-muted mt-1">
+                Enter the 6-digit code sent to <span className="font-medium text-muted">{userEmail}</span>
               </p>
               <p className="text-xs text-amber-500 mt-1">
                 OTP expires in {otpExpiryMinutes} {otpExpiryMinutes === 1 ? "minute" : "minutes"}
@@ -445,7 +448,7 @@ export function SignInView() {
             <div className="px-4 sm:px-6 pt-4 pb-2">
               {/* Error Alert */}
               {!!errorMessage && (
-                <div className="flex items-start gap-2 bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3 rounded-lg mb-4">
+                <div className="flex items-start gap-2 bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300 text-sm px-4 py-3 rounded-lg mb-4">
                   <Iconify icon="mdi:alert-circle-outline" className="w-5 h-5 mt-0.5 shrink-0" />
                   <span>{errorMessage}</span>
                 </div>
@@ -465,7 +468,7 @@ export function SignInView() {
                     onKeyDown={(e) => handleOtpKeyDown(index, e)}
                     onPaste={handleOtpPaste}
                     autoFocus={index === 0}
-                    className="w-10 h-12 sm:w-12 sm:h-14 text-center text-xl sm:text-2xl font-bold border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent transition-all duration-150"
+                    className="w-10 h-12 sm:w-12 sm:h-14 text-center text-xl sm:text-2xl font-bold border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-line focus:border-transparent transition-all duration-150"
                   />
                 ))}
               </div>
@@ -473,15 +476,15 @@ export function SignInView() {
               {/* Resend OTP */}
               <div className="text-center mt-5">
                 {resendCountdown > 0 ? (
-                  <p className="text-sm text-gray-400">
-                    Resend OTP in <span className="font-medium text-gray-600">{resendCountdown}s</span>
+                  <p className="text-sm text-muted">
+                    Resend OTP in <span className="font-medium text-muted">{resendCountdown}s</span>
                   </p>
                 ) : (
                   <button
                     type="button"
                     onClick={handleResendOtp}
                     disabled={isResending}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-700 hover:text-gray-900 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
                     <Iconify
                       icon={isResending ? "svg-spinners:8-dots-rotate" : "mdi:email-fast-outline"}
@@ -499,7 +502,7 @@ export function SignInView() {
                 type="button"
                 onClick={handleVerifyOtp}
                 disabled={isVerifying}
-                className="w-full py-2.5 px-4 bg-gray-900 text-white text-sm font-semibold rounded-lg hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 bg-primary text-on-primary text-sm font-semibold rounded-lg hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-line focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2"
               >
                 {isVerifying ? (
                   <>
@@ -514,7 +517,7 @@ export function SignInView() {
               <button
                 type="button"
                 onClick={handleCloseOtpDialog}
-                className="w-full py-2.5 px-4 border border-gray-300 text-gray-700 text-sm font-semibold rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-300 transition-colors duration-200"
+                className="w-full py-2.5 px-4 border border-line text-muted text-sm font-semibold rounded-lg hover:bg-canvas focus:outline-none focus:ring-2 focus:ring-line transition-colors duration-200"
               >
                 Cancel
               </button>

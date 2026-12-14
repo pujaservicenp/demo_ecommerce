@@ -210,6 +210,9 @@
 import { useAppSelector } from "@/redux/hooks";
 
 import { Iconify } from "@/components/iconify";
+import { htmlToPlainText } from "@/utils/html-text";
+import { useGetAboutData } from "@/api/about";
+import { getFeatureStyle } from "@/sections/about-us/about-features";
 
 // ----------------------------------------------------------------------
 
@@ -252,11 +255,28 @@ const BENEFITS = [
   },
 ];
 
+// "Why choose us" on Home and Services: the About page's entries, or the list above while there are none
+export function useBenefits() {
+  const { aboutData } = useGetAboutData();
+  const whyChooseUs = aboutData?.why_choose_us || [];
+  if (!whyChooseUs.length) return BENEFITS;
+
+  // if (!whyChooseUs) return null;
+
+  return whyChooseUs.map((item, index) => ({
+    icon: getFeatureStyle(item.icon, index).solarIcon,
+    // image: item.featured_image,
+    title: item.title,
+    description: htmlToPlainText(item.description || ""),
+  }));
+}
+
 export function ServiceBenefits() {
+  const benefits = useBenefits();
   const { vendor } = useAppSelector((state) => state.vendor);
 
-  const primaryColor = vendor?.primary_color || "#7C3AED";
-  const secondaryColor = vendor?.secondary_color || "#A855F7";
+  const primaryColor = "var(--primary)";
+  const secondaryColor = "var(--secondary)";
 
   return (
     <section className="py-12 md:py-20">
@@ -272,7 +292,7 @@ export function ServiceBenefits() {
                 Why Choose Us
               </p>
 
-              <h2 className="text-3xl font-extrabold leading-tight text-gray-900 md:text-5xl">
+              <h2 className="text-3xl font-extrabold leading-tight text-ink md:text-5xl">
                 Benefits That Make a{" "}
                 <span
                   className="block"
@@ -286,7 +306,7 @@ export function ServiceBenefits() {
                 </span>
               </h2>
 
-              <p className="text-base leading-8 text-gray-500 md:text-lg">
+              <p className="text-base leading-8 text-muted md:text-lg">
                 Printing and signage made to your requirements, with the details agreed before we start.
               </p>
 
@@ -296,10 +316,10 @@ export function ServiceBenefits() {
           {/* Benefits Grid */}
           <div className="md:col-span-7">
             <div className="grid gap-4 sm:grid-cols-2">
-              {BENEFITS.map((benefit) => (
+              {benefits.map((benefit) => (
                 <div
                   key={benefit.title}
-                  className="group rounded-2xl border border-gray-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                  className="group rounded-2xl border border-line bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                   style={{
                     borderColor: "#e5e7eb",
                   }}
@@ -315,20 +335,24 @@ export function ServiceBenefits() {
                     <div
                       className="flex h-12 w-12 items-center justify-center rounded-xl transition-all duration-300 group-hover:rotate-12 group-hover:text-white"
                       style={{
-                        backgroundColor: `${primaryColor}15`,
+                        backgroundColor: `color-mix(in srgb, ${primaryColor} 8%, transparent)`,
                         color: primaryColor,
                       }}
                     >
-                      <Iconify icon={benefit.icon} width={24} />
+                      {benefit.image ? (
+                        <img src={benefit.image} alt="" className="h-6 w-6 object-contain" />
+                      ) : (
+                        <Iconify icon={benefit.icon} width={24} />
+                      )}
                     </div>
 
                     {/* Content */}
                     <div>
-                      <h3 className="mb-1 text-sm font-bold text-gray-900 sm:text-base">
+                      <h3 className="mb-1 text-sm font-bold text-ink sm:text-base">
                         {benefit.title}
                       </h3>
 
-                      <p className="text-xs leading-6 text-gray-500">
+                      <p className="text-xs leading-6 text-muted">
                         {benefit.description}
                       </p>
                     </div>

@@ -48,9 +48,9 @@ export function OrderButton({ className = "", ...other }) {
         inline-flex items-center justify-center
         w-10 h-10
         rounded-md
-        text-gray-700
-        hover:bg-gray-100
-        active:bg-gray-200
+        text-muted
+        hover:bg-canvas
+        active:bg-line
         transition-colors
         ${className}
       `}

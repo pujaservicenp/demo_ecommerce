@@ -242,24 +242,24 @@ export function OtpVerificationDialog({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
 
             {/* CARD */}
-            <div className="w-full max-w-md rounded-2xl bg-white shadow-2xl border border-gray-100">
+            <div className="w-full max-w-md rounded-2xl bg-surface shadow-2xl border border-line">
 
                 {/* HEADER */}
-                <div className="text-center px-6 pt-6 pb-4 border-b border-gray-100">
+                <div className="text-center px-6 pt-6 pb-4 border-b border-line">
 
-                    <h2 className="text-xl font-semibold text-gray-900">
+                    <h2 className="text-xl font-semibold text-ink">
                         Verify OTP
                     </h2>
 
-                    <p className="text-sm text-gray-500 mt-1">
+                    <p className="text-sm text-muted mt-1">
                         Enter the 6-digit code sent to
                     </p>
 
-                    <p className="text-sm font-medium text-purple-700 mt-1">
+                    <p className="text-sm font-medium text-primary-ink mt-1">
                         {email}
                     </p>
 
-                    <p className="text-xs text-purple-500 mt-2">
+                    <p className="text-xs text-primary-ink mt-2">
                         {timeLeft > 0
                             ? `OTP expires in: ${Math.floor(timeLeft / 60)}:${(timeLeft % 60).toString().padStart(2, "0")}`
                             : "OTP has expired. Please submit the order again."
@@ -271,7 +271,7 @@ export function OtpVerificationDialog({
                 <div className="px-6 py-6 space-y-4">
 
                     {error && (
-                        <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+                        <div className="rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-600 dark:text-red-300">
                             {error}
                         </div>
                     )}
@@ -291,9 +291,9 @@ export function OtpVerificationDialog({
                                 maxLength={1}
                                 className="
                   w-12 h-12 text-center text-lg font-bold
-                  border border-gray-200 rounded-xl
+                  border border-line rounded-xl
                   outline-none transition
-                  focus:border-purple-500 focus:ring-2 focus:ring-purple-200
+                  focus:border-primary focus:ring-2 focus:ring-primary/30
                 "
                             />
                         ))}
@@ -305,7 +305,7 @@ export function OtpVerificationDialog({
                         disabled={otp.length !== 6 || isVerifying}
                         className="
               w-full rounded-xl py-3 text-white font-medium
-              bg-purple-900 hover:bg-purple-800
+              bg-primary hover:brightness-110
               transition disabled:opacity-50 disabled:cursor-not-allowed
             "
                     >
@@ -318,8 +318,8 @@ export function OtpVerificationDialog({
                         disabled={isVerifying}
                         className="
               w-full rounded-xl py-3 font-medium
-              border border-gray-200 text-gray-700
-              hover:bg-gray-50 transition
+              border border-line text-muted
+              hover:bg-canvas transition
             "
                     >
                         Cancel

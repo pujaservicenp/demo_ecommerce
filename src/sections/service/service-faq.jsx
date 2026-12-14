@@ -49,15 +49,15 @@ export function ServiceFaq() {
 
   const [expanded, setExpanded] = useState(0);
 
-  const primaryColor = vendor?.primary_color || "#7C3AED";
-  const secondaryColor = vendor?.secondary_color || "#5B21B6";
+  const primaryColor = "var(--primary)";
+  const secondaryColor = "var(--secondary)";
 
   const toggleAccordion = (index) => {
     setExpanded(expanded === index ? null : index);
   };
 
   return (
-    <section className="bg-gray-50 py-6 md:py-10">
+    <section className="bg-canvas py-6 md:py-10">
       <div className="mx-auto max-w-6xl px-4">
         <div className="grid gap-8 md:grid-cols-12 md:gap-12">
           {/* LEFT SIDE */}
@@ -83,7 +83,7 @@ export function ServiceFaq() {
                 </span>
               </div>
 
-              <p className="leading-8 text-gray-600">
+              <p className="leading-8 text-muted">
                 Find answers to common questions about our services,
                 policies, and more.
               </p>
@@ -123,9 +123,9 @@ export function ServiceFaq() {
                 return (
                   <div
                     key={index}
-                    className={`overflow-hidden rounded-2xl border bg-white transition-all duration-300 ${isOpen
+                    className={`overflow-hidden rounded-2xl border bg-surface transition-all duration-300 ${isOpen
                       ? "shadow-lg"
-                      : "hover:border-gray-300"
+                      : "hover:border-line"
                       }`}
                     style={{
                       borderColor: isOpen
@@ -141,7 +141,7 @@ export function ServiceFaq() {
                       <h3
                         className={`font-semibold transition-colors ${isOpen
                           ? ""
-                          : "text-gray-900"
+                          : "text-ink"
                           }`}
                         style={{
                           color: isOpen
@@ -182,7 +182,7 @@ export function ServiceFaq() {
                     >
                       <div className="overflow-hidden">
                         <div className="px-6 pb-6">
-                          <p className="leading-8 text-gray-600">
+                          <p className="leading-8 text-muted">
                             {item.answer}
                           </p>
                         </div>

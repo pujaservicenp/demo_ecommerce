@@ -65,7 +65,7 @@ export function ProductSearch({
       {/* Input */}
       <div className="relative  py-2">
         {/* Search Icon */}
-        <div className="absolute left-3 top-1/2 z-10 -translate-y-1/2 text-gray-400">
+        <div className="absolute left-3 top-1/2 z-10 -translate-y-1/2 text-muted">
           <Iconify
             icon="eva:search-fill"
             className="h-5 w-5"
@@ -78,12 +78,12 @@ export function ProductSearch({
           onChange={handleSearchQuery}
           onFocus={() => setIsOpen(true)}
           placeholder="Search..."
-          className="h-12 w-full rounded-xl border border-gray-300  pl-11 pr-10 text-sm outline-none transition-all focus:border-black"
+          className="h-12 w-full rounded-xl border border-line pl-11 pr-10 text-sm outline-none transition-all focus:border-primary"
         />
 
         {/* Loader */}
         {productsLoading && (
-          <div className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">
+          <div className="absolute right-3 top-1/2 -translate-y-1/2 text-muted">
             <Iconify
               icon="svg-spinners:8-dots-rotate"
               className="h-5 w-5"
@@ -94,7 +94,7 @@ export function ProductSearch({
 
       {/* Dropdown */}
       {isOpen && searchQuery && (
-        <div className="absolute z-50 mt-2 max-h-[360px] w-full overflow-y-auto rounded-2xl border border-gray-200 bg-white shadow-xl">
+        <div className="absolute z-50 mt-2 max-h-[360px] w-full overflow-y-auto rounded-2xl border border-line bg-surface shadow-xl">
           {filteredProducts?.length ? (
             <ul className="py-2">
               {filteredProducts.map((product) => {
@@ -112,7 +112,7 @@ export function ProductSearch({
                   <li
                     key={product.product_id}
                     onClick={() => handleChange(product)}
-                    className="cursor-pointer px-3 py-2 transition hover:bg-gray-100"
+                    className="cursor-pointer px-3 py-2 transition hover:bg-canvas"
                   >
                     <div className="flex items-center gap-3">
                       {/* Image */}
@@ -132,8 +132,8 @@ export function ProductSearch({
                           <span
                             key={index}
                             className={`${part.highlight
-                              ? "font-semibold text-black"
-                              : "font-medium text-gray-700"
+                              ? "font-semibold text-ink"
+                              : "font-medium text-muted"
                               }`}
                           >
                             {part.text}

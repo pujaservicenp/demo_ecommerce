@@ -4,6 +4,7 @@ import { useScrollOffsetTop } from "minimal-shared/hooks";
 import { mergeClasses } from "minimal-shared/utils";
 
 import { layoutClasses } from "./classes";
+import { ScrollProgress } from "../components/scroll-progress";
 
 // ----------------------------------------------------------------------
 
@@ -24,7 +25,9 @@ export function HeaderSection({
       className={mergeClasses([
         layoutClasses.header,
         "sticky top-0 z-[50]",
-        "w-full bg-white text-[var(--color)] border-b border-gray-100",
+        "w-full text-ink border-b transition-colors duration-300",
+        // Glass appears once the page scrolls under the bar
+        isOffset ? "border-line" : "border-transparent",
         className,
       ])}
       // Pseudo-element effects (bg blur + shadow) are handled below via
@@ -40,8 +43,8 @@ export function HeaderSection({
             "absolute inset-0 w-full h-full z-[-1]",
             "transition-[opacity,visibility] duration-200 ease-in-out",
             // backdrop blur + semi-transparent bg
-            "backdrop-blur-[6px] [-webkit-backdrop-filter:blur(6px)]",
-            "bg-[color-mix(in_srgb,var(--background-default)_80%,transparent)]",
+            "backdrop-blur-md [-webkit-backdrop-filter:blur(12px)]",
+            "bg-[color-mix(in_srgb,var(--surface)_72%,transparent)]",
             isOffset ? "opacity-100 visible" : "opacity-0 invisible",
           ].join(" ")}
         />
@@ -86,7 +89,7 @@ export function HeaderSection({
 
         {/* HeaderCenterArea */}
         <div
-          className="flex flex-[1_1_auto] justify-center"
+          className="flex min-w-0 flex-[1_1_auto] items-center justify-center lg:px-3"
           {...slotProps?.centerArea}
         >
           {slots?.centerArea}
@@ -99,6 +102,8 @@ export function HeaderSection({
       <div className="mx-auto w-full px-4 max-w-[var(--max-w-xl,1536px)]">
         {slots?.bottomArea}
       </div>
+
+      <ScrollProgress />
     </header>
   );
 }

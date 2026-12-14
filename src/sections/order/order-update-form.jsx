@@ -93,8 +93,8 @@ export function OrderUpdateForm({ open, onClose, orderUpdateData }) {
       />
 
       {/* modal */}
-      <div className="relative w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
-        <h2 className="text-lg font-semibold text-gray-900">
+      <div className="relative w-full max-w-md rounded-xl bg-surface p-6 shadow-xl">
+        <h2 className="text-lg font-semibold text-ink">
           {title}
         </h2>
 
@@ -104,7 +104,7 @@ export function OrderUpdateForm({ open, onClose, orderUpdateData }) {
               {...register("remarks")}
               placeholder="Enter reason..."
               rows={4}
-              className="w-full rounded-lg border border-gray-300 p-3 text-sm outline-none focus:border-gray-500"
+              className="w-full rounded-lg border border-line p-3 text-sm outline-none focus:border-line"
             />
 
             {errors?.remarks && (
@@ -118,7 +118,7 @@ export function OrderUpdateForm({ open, onClose, orderUpdateData }) {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border px-4 py-2 text-sm hover:bg-gray-100"
+              className="rounded-lg border px-4 py-2 text-sm hover:bg-canvas"
             >
               Close
             </button>

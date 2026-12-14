@@ -16,39 +16,39 @@ function getLabelClasses({ color = 'default', variant = 'filled', disabled }) {
   const styles = {
     // ---------------- DEFAULT COLOR ----------------
     default: {
-      filled: 'bg-black text-white dark:bg-gray-200 dark:text-gray-800',
-      outlined: 'bg-transparent text-black border-2 border-black',
-      soft: 'bg-gray-200/50 text-gray-600',
-      inverted: 'bg-gray-300 text-gray-800',
+      filled: 'bg-primary text-on-primary ',
+      outlined: 'bg-transparent text-ink border-2 border-primary',
+      soft: 'bg-line/50 text-muted',
+      inverted: 'bg-line text-ink',
     },
 
     // ---------------- THEME COLORS ----------------
     primary: {
-      filled: 'bg-blue-600 text-white',
-      outlined: 'bg-transparent text-blue-600 border-2 border-blue-600',
-      soft: 'bg-blue-500/10 text-blue-700 dark:text-blue-300',
-      inverted: 'bg-blue-100 text-blue-900',
+      filled: 'bg-primary text-on-primary',
+      outlined: 'bg-transparent text-primary-ink border-2 border-primary',
+      soft: 'bg-primary/10 text-primary-ink dark:text-blue-300',
+      inverted: 'bg-primary/10 text-primary-ink',
     },
 
     secondary: {
-      filled: 'bg-purple-600 text-white',
-      outlined: 'bg-transparent text-purple-600 border-2 border-purple-600',
-      soft: 'bg-purple-500/10 text-purple-700 dark:text-purple-300',
-      inverted: 'bg-purple-100 text-purple-900',
+      filled: 'bg-primary text-on-primary',
+      outlined: 'bg-transparent text-primary-ink border-2 border-primary',
+      soft: 'bg-primary/10 text-primary-ink dark:text-purple-300',
+      inverted: 'bg-primary/10 text-primary-ink',
     },
 
     success: {
       filled: 'bg-green-600 text-white',
-      outlined: 'bg-transparent text-green-600 border-2 border-green-600',
+      outlined: 'bg-transparent text-green-600 dark:text-green-300 border-2 border-green-600',
       soft: 'bg-green-500/10 text-green-700 dark:text-green-300',
-      inverted: 'bg-green-100 text-green-900',
+      inverted: 'bg-green-500/10 text-green-900 dark:text-green-300',
     },
 
     error: {
       filled: 'bg-red-600 text-white',
-      outlined: 'bg-transparent text-red-600 border-2 border-red-600',
+      outlined: 'bg-transparent text-red-600 dark:text-red-300 border-2 border-red-600',
       soft: 'bg-red-500/10 text-red-700 dark:text-red-300',
-      inverted: 'bg-red-100 text-red-900',
+      inverted: 'bg-red-500/10 text-red-900 dark:text-red-300',
     },
   };
 

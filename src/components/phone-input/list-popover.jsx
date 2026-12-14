@@ -265,17 +265,17 @@ export function CountryListPopover({
 
           <Iconify
             icon="eva:chevron-down-fill"
-            className="text-gray-400 text-sm"
+            className="text-muted text-sm"
           />
         </div>
 
-        <span className="ml-auto w-px h-5 bg-gray-200" />
+        <span className="ml-auto w-px h-5 bg-line" />
       </button>
 
       {/* POPUP */}
       {open && (
         <div
-          className="absolute mt-12 w-[320px] h-[320px] bg-white shadow-lg 
+          className="absolute mt-12 w-[320px] h-[320px] bg-surface shadow-lg 
           rounded-md flex flex-col overflow-hidden"
         >
           {/* SEARCH */}
@@ -283,7 +283,7 @@ export function CountryListPopover({
             <div className="relative">
               <Iconify
                 icon="eva:search-fill"
-                className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400"
+                className="absolute left-2 top-1/2 -translate-y-1/2 text-muted"
               />
 
               <input
@@ -291,7 +291,7 @@ export function CountryListPopover({
                 value={searchCountry}
                 onChange={(e) => onSearchCountry(e.target.value)}
                 placeholder="Search..."
-                className="w-full border rounded-md pl-8 pr-8 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border rounded-md pl-8 pr-8 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
               />
 
               {searchCountry && (
@@ -320,7 +320,7 @@ export function CountryListPopover({
                       onClickCountry(country.code);
                     }}
                     className={`flex items-center gap-2 px-3 py-2 cursor-pointer 
-                    hover:bg-gray-100 ${countryCode === country.code ? "bg-gray-100" : ""
+                    hover:bg-canvas ${countryCode === country.code ? "bg-canvas" : ""
                       }`}
                   >
                     <FlagIcon
@@ -332,7 +332,7 @@ export function CountryListPopover({
                       <span className="text-sm font-medium">
                         {country.label}
                       </span>
-                      <span className="text-xs text-gray-500">
+                      <span className="text-xs text-muted">
                         {country.code} (+{country.phone})
                       </span>
                     </div>

@@ -86,7 +86,7 @@ export function UploadBox({
         "flex h-16 w-16 flex-shrink-0 cursor-pointer items-center justify-center rounded-lg border border-dashed transition-opacity",
         hasError
           ? "border-red-500 bg-red-500/10 text-red-500"
-          : "border-gray-300 bg-gray-500/10 text-gray-400",
+          : "border-line bg-muted/10 text-muted",
         isDragActive && "opacity-70",
         disabled && "pointer-events-none opacity-50",
         "hover:opacity-70",

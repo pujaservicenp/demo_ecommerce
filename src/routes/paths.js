@@ -15,6 +15,8 @@ export const paths = {
 
   policy: "/policy",
 
+  refund: "/refund-policy",
+
   faqs: "/faqs",
 
   customOrder: "/custom-order",

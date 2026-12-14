@@ -19,9 +19,9 @@ export const mobileBottomNavData = [
     icon: <Iconify width={24} icon="solar:cart-large-minimalistic-bold-duotone" />,
   },
   {
-    title: "Deals",
-    path: `${paths.product.root}?deals=true`,
-    icon: <Iconify width={24} icon="solar:tag-price-bold-duotone" />,
+    title: "Order",
+    path: paths.customOrder,
+    icon: <Iconify width={24} icon="solar:ruler-pen-bold-duotone" />,
   },
   {
     title: "Profile",

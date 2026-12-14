@@ -102,15 +102,15 @@ export function HomeRecentlyAddedProducts({ products }) {
 
       {/* ── Header ── */}
       <div className="flex items-center gap-3">
-        <div className="flex items-center justify-center rounded-xl p-3 bg-cyan-100">
-          <BoxIcon size={28} className="text-cyan-600" />
+        <div className="flex items-center justify-center rounded-xl p-3 bg-primary/10">
+          <BoxIcon size={28} className="text-primary-ink" />
         </div>
 
         <div>
-          <h2 className="text-[1.25rem] font-bold text-gray-900 md:text-[1.5rem]">
+          <h2 className="text-[1.25rem] font-bold text-ink md:text-[1.5rem]">
             Recently Added
           </h2>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-muted">
             Fresh new products just for you
           </p>
         </div>

@@ -50,6 +50,7 @@
 //     />
 //   );
 // }
+import { useId } from "react";
 import { Controller, useFormContext } from 'react-hook-form';
 import {
   transformValue,
@@ -79,6 +80,8 @@ export function RHFTextField({
   ...other
 }) {
   const { control } = useFormContext();
+  // Ties the label to its field, for screen readers and click-to-focus
+  const id = useId();
 
   const isNumberType = type === 'number';
 
@@ -102,15 +105,15 @@ export function RHFTextField({
       render={({ field, fieldState: { error } }) => (
         <div className={`w-full ${className}`}>
           {label && (
-            <label className="mb-1 block text-sm font-medium text-gray-700">
+            <label htmlFor={id} className="mb-1 block text-sm font-medium text-muted">
               {label}
             </label>
           )}
 
           <div
             className={[
-              'flex items-center w-full rounded-md border bg-white transition',
-              'border-gray-300 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-200',
+              'flex items-center w-full rounded-md border bg-surface transition',
+              'border-line focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30',
               error ? 'border-red-500 focus-within:border-red-500 focus-within:ring-red-200' : '',
             ].join(' ')}
           >
@@ -119,6 +122,7 @@ export function RHFTextField({
             )}
 
             <InputElement
+              id={id}
               {...field}
               {...elementProps}
               value={
@@ -142,7 +146,7 @@ export function RHFTextField({
               className={[
                 'w-full min-w-0 bg-transparent px-3 py-2 text-sm outline-none border-none',
                 multiline ? 'resize-y' : '',
-                'text-gray-900',
+                'text-ink',
                 startAdornment ? 'pl-1' : '',
                 endAdornment ? 'pr-1' : '',
                 inputClassName,
@@ -157,7 +161,7 @@ export function RHFTextField({
 
           {(error?.message || helperText) && (
             <p
-              className={`mt-1 text-xs ${error?.message ? 'text-red-500' : 'text-gray-500'
+              className={`mt-1 text-xs ${error?.message ? 'text-red-500' : 'text-muted'
                 }`}
             >
               {error?.message || helperText}

@@ -35,7 +35,7 @@ export function NavDropdownPaper({ className = '', children }) {
     <div
       className={clsx(
         'min-w-[180px] rounded-lg',
-        'bg-white/90 dark:bg-gray-900/90',
+        'bg-surface/90 ',
         'backdrop-blur-md',
         'shadow-none',
         className

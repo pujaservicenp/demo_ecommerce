@@ -129,7 +129,7 @@ export function OrderTableFiltersResult({
     <div className={`mb-4 ${className}`}>
       {/* Header */}
       <div className="flex items-center justify-between mb-2">
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-muted">
           {totalResults} results
         </p>
 
@@ -146,14 +146,14 @@ export function OrderTableFiltersResult({
 
         {/* STATUS */}
         {hasStatus && (
-          <div className="flex items-center bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm gap-2">
+          <div className="flex items-center bg-canvas text-muted px-3 py-1 rounded-full text-sm gap-2">
             <span className="capitalize">
               Status: {currentFilters.status}
             </span>
 
             <button
               onClick={handleRemoveStatus}
-              className="text-gray-500 hover:text-red-500"
+              className="text-muted hover:text-red-500"
             >
               ✕
             </button>
@@ -162,7 +162,7 @@ export function OrderTableFiltersResult({
 
         {/* DATE */}
         {hasDate && (
-          <div className="flex items-center bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm gap-2">
+          <div className="flex items-center bg-canvas text-muted px-3 py-1 rounded-full text-sm gap-2">
             <span>
               Date:{" "}
               {fDateRangeShortLabel(
@@ -173,7 +173,7 @@ export function OrderTableFiltersResult({
 
             <button
               onClick={handleRemoveDate}
-              className="text-gray-500 hover:text-red-500"
+              className="text-muted hover:text-red-500"
             >
               ✕
             </button>
@@ -182,12 +182,12 @@ export function OrderTableFiltersResult({
 
         {/* KEYWORD */}
         {hasKeyword && (
-          <div className="flex items-center bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm gap-2">
+          <div className="flex items-center bg-canvas text-muted px-3 py-1 rounded-full text-sm gap-2">
             <span>Keyword: {currentFilters.name}</span>
 
             <button
               onClick={handleRemoveKeyword}
-              className="text-gray-500 hover:text-red-500"
+              className="text-muted hover:text-red-500"
             >
               ✕
             </button>

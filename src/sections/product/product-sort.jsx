@@ -109,7 +109,7 @@ export function ProductSort({ sort, onSort, sortOptions }) {
       <button
         type="button"
         onClick={menuActions.onOpen}
-        className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-sm font-semibold text-gray-800 transition hover:bg-gray-100"
+        className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-sm font-semibold text-ink transition hover:bg-canvas"
       >
         <span>Sort by:</span>
 
@@ -127,7 +127,7 @@ export function ProductSort({ sort, onSort, sortOptions }) {
 
       {/* Dropdown */}
       {menuActions.open && (
-        <div className="absolute right-0 z-50 mt-2 min-w-[180px] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl">
+        <div className="absolute right-0 z-50 mt-2 min-w-[180px] overflow-hidden rounded-xl border border-line bg-surface shadow-xl">
           <div className="py-1">
             {sortOptions.map((option) => (
               <button
@@ -138,8 +138,8 @@ export function ProductSort({ sort, onSort, sortOptions }) {
                   onSort(option.value);
                 }}
                 className={`flex w-full items-center px-4 py-2 text-left text-sm transition ${option.value === sort
-                  ? "bg-gray-100 font-semibold text-black"
-                  : "text-gray-700 hover:bg-gray-50"
+                  ? "bg-canvas font-semibold text-ink"
+                  : "text-muted hover:bg-canvas"
                   }`}
               >
                 {option.label}

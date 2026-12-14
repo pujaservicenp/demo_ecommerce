@@ -65,10 +65,10 @@ export function AboutTeam() {
   const teams = aboutData?.teams || [];
 
   const primaryColor =
-    vendor?.primary_color || "#2563eb";
+    "var(--primary)";
 
   return (
-    <section className="bg-gray-50 py-6 md:py-10">
+    <section className="bg-canvas py-6 md:py-10">
       <div className="mx-auto max-w-6xl px-4">
         <div className="flex flex-col gap-6">
           {/* Header */}
@@ -82,7 +82,7 @@ export function AboutTeam() {
               Our Team
             </span>
 
-            <h2 className="max-w-[500px] text-3xl font-extrabold text-gray-900 md:text-5xl">
+            <h2 className="max-w-[500px] text-3xl font-extrabold text-ink md:text-5xl">
               Meet the
 
               <span
@@ -97,7 +97,7 @@ export function AboutTeam() {
               {appName}
             </h2>
 
-            <p className="max-w-[500px] leading-7 text-gray-500">
+            <p className="max-w-[500px] leading-7 text-muted">
               A passionate team dedicated
               to delivering the best
               ecommerce experience for
@@ -129,7 +129,7 @@ export function AboutTeam() {
                 return (
                   <div
                     key={id}
-                    className="group rounded-3xl border border-gray-200 bg-white p-4 text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
+                    className="group rounded-3xl border border-line bg-surface p-4 text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
                   >
                     <div className="flex flex-col items-center gap-3">
                       {/* Avatar */}
@@ -174,11 +174,11 @@ export function AboutTeam() {
 
                       {/* Name */}
                       <div>
-                        <h3 className="text-lg font-bold text-gray-900">
+                        <h3 className="text-lg font-bold text-ink">
                           {name}
                         </h3>
 
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm text-muted">
                           {
                             designation
                           }
@@ -189,7 +189,7 @@ export function AboutTeam() {
                       <div className="social-buttons flex translate-y-[5px] gap-2 opacity-70 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                         <button
                           type="button"
-                          className="rounded-full bg-gray-100 p-2 transition-all duration-300 hover:bg-blue-600 hover:text-white"
+                          className="rounded-full bg-canvas p-2 transition-all duration-300 hover:bg-primary hover:text-white"
                         >
                           <Iconify
                             icon="mdi:linkedin"
@@ -199,7 +199,7 @@ export function AboutTeam() {
 
                         <button
                           type="button"
-                          className="rounded-full bg-gray-100 p-2 transition-all duration-300 hover:bg-sky-500 hover:text-white"
+                          className="rounded-full bg-canvas p-2 transition-all duration-300 hover:bg-primary hover:text-white"
                         >
                           <Iconify
                             icon="mdi:twitter"

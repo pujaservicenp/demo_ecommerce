@@ -96,7 +96,7 @@ export function TableHeadCustom({
 
   return (
     <thead>
-      <tr className="border-b border-gray-200 bg-white">
+      <tr className="border-b border-line bg-surface">
         {onSelectAllRows && (
           <th className="w-10 px-3 py-3 text-left">
             <input
@@ -106,7 +106,7 @@ export function TableHeadCustom({
                 if (el) el.indeterminate = isIndeterminate;
               }}
               onChange={(e) => onSelectAllRows(e.target.checked)}
-              className="h-4 w-4 cursor-pointer accent-blue-600"
+              className="h-4 w-4 cursor-pointer accent-primary"
               aria-label="All row Checkbox"
               id="all-row-checkbox"
             />
@@ -121,7 +121,7 @@ export function TableHeadCustom({
               key={headCell.id}
               style={{ width: headCell.width }}
               className={[
-                "px-3 py-3 text-sm font-medium text-gray-700",
+                "px-3 py-3 text-sm font-medium text-muted",
                 headCell.align === "right" && "text-right",
                 headCell.align === "center" && "text-center",
                 headCell.align === "left" || !headCell.align
@@ -137,14 +137,14 @@ export function TableHeadCustom({
                   onClick={() => onSort(headCell.id)}
                   className={[
                     "inline-flex items-center gap-1 select-none",
-                    "hover:text-gray-900 transition",
+                    "hover:text-ink transition",
                   ].join(" ")}
                 >
                   <span>{headCell.label}</span>
 
                   {/* Sort indicator */}
                   {active && (
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-muted">
                       {order === "desc" ? "▼" : "▲"}
                     </span>
                   )}

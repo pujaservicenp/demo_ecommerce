@@ -23,3 +23,9 @@ test("unsafe, repeated and missing images are skipped", () => {
   assert.equal(parsePortfolio(html).length, 1);
   assert.deepEqual(parsePortfolio(undefined), []);
 });
+
+test("keeps demo images as local paths", () => {
+  const items = parsePortfolio('<h2>LED</h2><img src="/demo/led-1.svg" alt="Sign">', "https://cdn.test/");
+
+  assert.deepEqual(items, [{ src: "/demo/led-1.svg", category: "LED", title: "Sign" }]);
+});

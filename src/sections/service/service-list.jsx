@@ -233,38 +233,38 @@ const getSolarIcon = (faIcon) =>
 
 const SERVICE_COLORS = [
   {
-    bg: "bg-blue-50",
-    text: "text-blue-600",
-    hoverBg: "group-hover:bg-blue-600",
+    bg: "bg-primary/10",
+    text: "text-primary-ink",
+    hoverBg: "group-hover:bg-primary",
     shadow: "hover:shadow-blue-200",
   },
   {
-    bg: "bg-cyan-50",
-    text: "text-cyan-600",
-    hoverBg: "group-hover:bg-cyan-600",
+    bg: "bg-primary/10",
+    text: "text-primary-ink",
+    hoverBg: "group-hover:bg-primary",
     shadow: "hover:shadow-cyan-200",
   },
   {
-    bg: "bg-green-50",
-    text: "text-green-600",
+    bg: "bg-green-500/10",
+    text: "text-green-700 dark:text-green-300",
     hoverBg: "group-hover:bg-green-600",
     shadow: "hover:shadow-green-200",
   },
   {
-    bg: "bg-amber-50",
-    text: "text-amber-600",
+    bg: "bg-amber-500/10",
+    text: "text-amber-700 dark:text-amber-300",
     hoverBg: "group-hover:bg-amber-600",
     shadow: "hover:shadow-amber-200",
   },
   {
-    bg: "bg-purple-50",
-    text: "text-purple-600",
-    hoverBg: "group-hover:bg-purple-600",
+    bg: "bg-primary/10",
+    text: "text-primary-ink",
+    hoverBg: "group-hover:bg-primary",
     shadow: "hover:shadow-purple-200",
   },
   {
-    bg: "bg-red-50",
-    text: "text-red-600",
+    bg: "bg-red-500/10",
+    text: "text-red-700 dark:text-red-300",
     hoverBg: "group-hover:bg-red-600",
     shadow: "hover:shadow-red-200",
   },
@@ -274,7 +274,7 @@ export function ServiceList() {
   const { vendor } = useAppSelector((state) => state.vendor);
   const { serviceData } = useGetServiceData();
 
-  const primaryColor = vendor?.primary_color || "#2563eb";
+  const primaryColor = "var(--primary)";
 
   return (
     <section className="py-6 md:py-10">
@@ -299,7 +299,7 @@ export function ServiceList() {
               </span>
             </h2>
 
-            <p className="mt-4 max-w-xl text-gray-600 leading-7">
+            <p className="mt-4 max-w-xl text-muted leading-7">
               From flex banners to 3D boards, choose the service you need and send us your requirements.
             </p>
           </div>
@@ -314,7 +314,7 @@ export function ServiceList() {
                 return (
                   <div
                     key={id}
-                    className={`group flex h-full flex-col rounded-3xl border border-gray-200 bg-white p-8 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl ${color.shadow}`}
+                    className={`group flex h-full flex-col rounded-3xl border border-line bg-surface p-8 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl ${color.shadow}`}
                   >
                     <div className="flex flex-1 flex-col gap-5">
                       {/* Icon */}
@@ -333,7 +333,7 @@ export function ServiceList() {
                       </h3>
 
                       {/* Description */}
-                      <p className="flex-1 text-sm leading-7 text-gray-600">
+                      <p className="flex-1 text-sm leading-7 text-muted">
                         {htmlToPlainText(short_description)}
                       </p>
 

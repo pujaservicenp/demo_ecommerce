@@ -28,7 +28,7 @@ export function SimpleLayout({
       topArea: (
         <div className="hidden">
           <div
-            className="bg-blue-100 text-blue-800 px-4 py-2 text-sm"
+            className="bg-primary/10 text-primary-ink px-4 py-2 text-sm"
           >
             This is an info Alert.
           </div>

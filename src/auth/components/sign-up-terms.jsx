@@ -35,21 +35,21 @@ export function SignUpTerms({ className = "" }) {
   return (
     <p
       className={`
-        block text-center text-xs text-gray-500 leading-relaxed
+        block text-center text-xs text-muted leading-relaxed
         ${className}
       `}
     >
       By signing up, I agree to{" "}
       <a
         href="#"
-        className="text-gray-900 underline hover:opacity-70 transition"
+        className="text-ink underline hover:opacity-70 transition"
       >
         Terms of service
       </a>{" "}
       and{" "}
       <a
         href="#"
-        className="text-gray-900 underline hover:opacity-70 transition"
+        className="text-ink underline hover:opacity-70 transition"
       >
         Privacy policy
       </a>

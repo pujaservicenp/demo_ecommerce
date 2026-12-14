@@ -227,7 +227,7 @@ export const CarouselThumbs = forwardRef(
               h-full
               w-10
               bg-gradient-to-r
-              from-white
+              from-surface
               to-transparent
             "
           />
@@ -245,7 +245,7 @@ export const CarouselThumbs = forwardRef(
               h-full
               w-10
               bg-gradient-to-l
-              from-white
+              from-surface
               to-transparent
             "
           />
@@ -263,7 +263,7 @@ export const CarouselThumbs = forwardRef(
               h-10
               w-full
               bg-gradient-to-b
-              from-white
+              from-surface
               to-transparent
             "
           />
@@ -281,7 +281,7 @@ export const CarouselThumbs = forwardRef(
               h-10
               w-full
               bg-gradient-to-t
-              from-white
+              from-surface
               to-transparent
             "
           />

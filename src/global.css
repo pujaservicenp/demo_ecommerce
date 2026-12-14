@@ -11,6 +11,8 @@
 
 @import "./theme/dark-mode.css";
 
+@import "./theme/tokens.css";
+
 /** **************************************
 * Baseline
 *************************************** */
@@ -23,7 +25,7 @@ html {
 body,
 #root,
 #root__layout {
-  /* font-family: "Inter", sans-serif; */
+  font-family: var(--font-inter), system-ui, sans-serif;
 
   display: flex;
   flex: 1 1 auto;
@@ -178,13 +180,16 @@ input[type="number"]::-webkit-inner-spin-button {
   animation: slideInRight 0.5s ease-out forwards;
 }
 
-/* Smooth transitions for all interactive elements */
-button,
-a,
-.MuiCard-root,
-.MuiButton-root,
-.MuiIconButton-root {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+/* Every hover eases in and out. In the base layer, so a component's own
+   transition utility can still set a different duration. */
+@layer base {
+  :is(a, button, [role="button"], summary, input, select, textarea, tr, .glass:not([style])),
+  :is(a, button, [role="button"]) svg {
+    transition-property: color, background-color, border-color, fill, stroke,
+      box-shadow, opacity, filter, transform, translate, scale, rotate;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-in-out;
+  }
 }
 
 /* Enhanced focus styles for accessibility */
@@ -256,14 +261,6 @@ footer {
   width: 100%;
 }
 
-@font-face {
-  font-family: "Inter";
-  src: local("Arial");
-  size-adjust: 107%;
-  ascent-override: 90%;
-  descent-override: 22%;
-  line-gap-override: 0%;
-}
 
 /** **************************************
 * Product description (rich text from admin editor)
@@ -474,7 +471,7 @@ footer {
   }
 
   .hover-zoom {
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease-in-out;
   }
 
   .hover-zoom:hover {
@@ -499,5 +496,12 @@ footer {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* One heading face across every page */
+@layer base {
+  :is(h1, h2, h3) {
+    font-family: var(--font-display);
   }
 }

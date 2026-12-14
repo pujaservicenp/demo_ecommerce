@@ -141,7 +141,7 @@ export function RHFSwitch({
               onChange={(e) => field.onChange(e.target.checked)}
               className={[
                 "w-10 h-5 rounded-full appearance-none relative",
-                "bg-gray-300 checked:bg-blue-600 transition",
+                "bg-line checked:bg-primary transition",
                 "before:content-[''] before:absolute before:top-0.5 before:left-0.5",
                 "before:w-4 before:h-4 before:bg-white before:rounded-full",
                 "before:transition-transform checked:before:translate-x-5",
@@ -152,12 +152,12 @@ export function RHFSwitch({
             />
 
             {label && (
-              <span className="text-sm text-gray-700">{label}</span>
+              <span className="text-sm text-muted">{label}</span>
             )}
           </label>
 
           {(error?.message || helperText) && (
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-1 text-xs text-muted">
               {error?.message || helperText}
             </p>
           )}
@@ -196,7 +196,7 @@ export function RHFMultiSwitch({
           <div {...slotProps?.wrapper} className="w-full">
             {/* LABEL */}
             {label && (
-              <p className="mb-2 text-sm font-medium text-gray-700">
+              <p className="mb-2 text-sm font-medium text-muted">
                 {label}
               </p>
             )}
@@ -211,7 +211,7 @@ export function RHFMultiSwitch({
                     key={option.value}
                     className="flex items-center justify-between cursor-pointer"
                   >
-                    <span className="text-sm text-gray-700">
+                    <span className="text-sm text-muted">
                       {option.label}
                     </span>
 
@@ -225,7 +225,7 @@ export function RHFMultiSwitch({
                       }
                       className={[
                         "w-10 h-5 rounded-full appearance-none relative",
-                        "bg-gray-300 checked:bg-blue-600 transition",
+                        "bg-line checked:bg-primary transition",
                         "before:content-[''] before:absolute before:top-0.5 before:left-0.5",
                         "before:w-4 before:h-4 before:bg-white before:rounded-full",
                         "before:transition-transform checked:before:translate-x-5",
@@ -240,7 +240,7 @@ export function RHFMultiSwitch({
             </div>
 
             {(error?.message || helperText) && (
-              <p className="mt-2 text-xs text-gray-500">
+              <p className="mt-2 text-xs text-muted">
                 {error?.message || helperText}
               </p>
             )}

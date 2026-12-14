@@ -156,7 +156,7 @@ export function MultiFilePreview({
         if (thumbnail) {
           return (
             <li key={name} className="inline-flex">
-              <div className="overflow-hidden rounded-lg border border-gray-200">
+              <div className="overflow-hidden rounded-lg border border-line">
                 <FileThumbnail
                   tooltip
                   imageView
@@ -178,22 +178,22 @@ export function MultiFilePreview({
         return (
           <li
             key={name}
-            className="flex items-center gap-3 rounded-lg border border-gray-200 px-4 py-2"
+            className="flex items-center gap-3 rounded-lg border border-line px-4 py-2"
           >
             <FileThumbnail file={file} {...slotProps?.thumbnail} />
 
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-gray-900">
+              <p className="truncate text-sm font-medium text-ink">
                 {name}
               </p>
-              <p className="text-xs text-gray-500">{fData(size)}</p>
+              <p className="text-xs text-muted">{fData(size)}</p>
             </div>
 
             {onRemove && (
               <button
                 type="button"
                 onClick={() => onRemove(file)}
-                className="rounded p-1 hover:bg-gray-100"
+                className="rounded p-1 hover:bg-canvas"
               >
                 <Iconify
                   width={16}

@@ -215,8 +215,8 @@ import { Iconify } from "@/components/iconify";
 export function ServiceCta() {
   const { vendor } = useAppSelector((state) => state.vendor);
 
-  const primaryColor = vendor?.primary_color || "#7C3AED";
-  const secondaryColor = vendor?.secondary_color || "#5B21B6";
+  const primaryColor = "var(--primary)";
+  const secondaryColor = "var(--secondary)";
 
   return (
     <section className="py-6 md:py-10">
@@ -283,7 +283,7 @@ export function ServiceCta() {
             <div className="flex flex-col gap-3 pt-2 sm:flex-row">
               <RouterLink
                 href={paths.category}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 font-bold shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-surface px-6 py-3 font-bold shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
                 style={{
                   color: primaryColor,
                 }}
@@ -294,7 +294,7 @@ export function ServiceCta() {
 
               <RouterLink
                 href={paths.about}
-                className="inline-flex items-center justify-center rounded-xl border-2 border-white px-6 py-3 font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10"
+                className="inline-flex items-center justify-center rounded-xl border-2 border-line px-6 py-3 font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10"
               >
                 Learn More
               </RouterLink>

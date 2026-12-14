@@ -53,13 +53,13 @@ export function FiltersBlock({
     <div
       className={clsx(
         "flex overflow-hidden gap-2 p-2",
-        "rounded-md border border-dashed border-gray-300",
+        "rounded-md border border-dashed border-line",
         className
       )}
       {...other}
     >
       {/* Label */}
-      <span className="h-6 leading-6 text-sm font-medium text-gray-700 whitespace-nowrap">
+      <span className="h-6 leading-6 text-sm font-medium text-muted whitespace-nowrap">
         {label}
       </span>
 

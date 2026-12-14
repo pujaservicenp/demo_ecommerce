@@ -1,6 +1,7 @@
 import axios from "axios";
 
 import { CONFIG } from "@/global-config";
+import { withDemo } from "@/demo";
 
 // ----------------------------------------------------------------------
 
@@ -83,6 +84,9 @@ axiosInstance.interceptors.response.use(
 );
 
 // ----------------------------------------------------------------------
+
+// Registered last, so it runs first and the Vendor header is still added for live calls
+if (CONFIG.isDemo) withDemo(axiosInstance);
 
 export default axiosInstance;
 

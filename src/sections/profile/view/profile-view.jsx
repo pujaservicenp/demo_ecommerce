@@ -175,6 +175,7 @@ import { ProfileAddress } from "../profile-address";
 import { OrderView } from "../../order/view";
 
 import { signOut } from "@/api/auth";
+import { PageHero } from "@/components/page-hero";
 
 // ----------------------------------------------------------------------
 
@@ -249,12 +250,13 @@ export function ProfileView() {
 
   return (
     <div className="w-full container mx-auto px-4 sm:px-6 lg:px-8 my-5">
+      <PageHero eyebrow="Your details" title="My Account" description="Manage your profile, addresses and password." />
+
       {/* CustomBreadcrumbs with logout action */}
       <div className="mb-0">
         <div className="flex items-center justify-between gap-4 w-full">
           {/* Breadcrumb */}
           <CustomBreadcrumbs
-            heading="Profile"
             links={[
               { name: "Profile", href: paths.profile.root },
               { name: "Account" },
@@ -264,7 +266,7 @@ export function ProfileView() {
           {/* Action */}
           <button
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-600 transition-colors hover:bg-red-100"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-red-500/10 px-3 py-2 text-sm font-medium text-red-600 dark:text-red-300 transition-colors hover:bg-red-500/10"
           >
             <Iconify icon="solar:logout-3-bold" className="h-4 w-4" />
             Logout
@@ -276,14 +278,14 @@ export function ProfileView() {
 
       {/* Tabs */}
       <div className="mb-2 md:mb-2">
-        <div className="flex border-b border-gray-200 mb-4">
+        <div className="flex border-b border-line mb-4">
           {TABS.map((tab) => (
             <button
               key={tab.value}
               onClick={() => handleTab(tab.value)}
               className={`inline-flex items-center gap-2 px-2 py-2 text-sm font-medium border-b-2 -mb-px transition-colors ${selectedTab === tab.value
-                ? "border-gray-900 text-gray-900"
-                : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                ? "border-primary text-ink"
+                : "border-transparent text-muted hover:text-muted hover:border-line"
                 }`}
             >
               {tab.icon}

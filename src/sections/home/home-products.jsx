@@ -82,7 +82,7 @@ export function HomeProducts({ vendor }) {
           </div>
 
           {/* Title */}
-          <h2 className="max-w-[700px] text-[2rem] font-extrabold leading-[1.15] tracking-tight text-gray-900 md:text-[2.75rem]">
+          <h2 className="max-w-[700px] text-[2rem] font-extrabold leading-[1.15] tracking-tight text-ink md:text-[2.75rem]">
             Our Featured{" "}
             <span className="relative inline-block" style={{ color: secondaryColor }}>
               Products
@@ -95,7 +95,7 @@ export function HomeProducts({ vendor }) {
           </h2>
 
           {/* Subtitle */}
-          <p className="max-w-[550px] text-[1.05rem] leading-[1.75] text-gray-500">
+          <p className="max-w-[550px] text-[1.05rem] leading-[1.75] text-muted">
             Discover our carefully curated selection of premium health and wellness products
           </p>
         </div>
@@ -121,7 +121,7 @@ function ProductCard({ product, secondaryColor }) {
   const slides = [{ src: image, title: product_name }];
 
   return (
-    <div className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border bg-white transition-all duration-400 ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-2 hover:scale-[1.02]"
+    <div className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border bg-surface transition-all duration-400 ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-2 hover:scale-[1.02]"
       style={{
         borderColor: "rgba(145,158,171,0.08)",
         boxShadow: "0 4px 24px rgba(0,0,0,0.06)",

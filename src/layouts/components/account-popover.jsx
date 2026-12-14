@@ -339,8 +339,8 @@ export function AccountPopover({
             min-w-[260px]
             overflow-hidden
             rounded-2xl
-            border border-gray-200
-            bg-white
+            border border-line
+            bg-surface
             shadow-[0_20px_50px_rgba(0,0,0,0.12)]
             animate-in fade-in zoom-in-95
             duration-150
@@ -352,24 +352,24 @@ export function AccountPopover({
               absolute -top-2 right-6
               h-4 w-4
               rotate-45
-              border-l border-t border-gray-200
-              bg-white
+              border-l border-t border-line
+              bg-surface
             "
           />
 
           {/* User Info */}
           <div className="relative px-4 py-4">
-            <p className="truncate text-sm font-semibold text-gray-900">
+            <p className="truncate text-sm font-semibold text-ink">
               {profile?.full_name || "User"}
             </p>
 
-            <p className="mt-0.5 truncate text-xs text-gray-500">
+            <p className="mt-0.5 truncate text-xs text-muted">
               {profile?.email}
             </p>
           </div>
 
           {/* Divider */}
-          <div className="border-t border-dashed border-gray-200" />
+          <div className="border-t border-dashed border-line" />
 
           {/* Menu */}
           <div className="p-2">
@@ -383,10 +383,10 @@ export function AccountPopover({
                   rounded-xl
                   px-3 py-2.5
                   text-sm font-medium
-                  text-gray-600
+                  text-muted
                   transition-all duration-150
-                  hover:bg-gray-100
-                  hover:text-gray-900
+                  hover:bg-canvas
+                  hover:text-ink
                 "
               >
                 {/* Icon */}
@@ -427,7 +427,7 @@ export function AccountPopover({
           </div>
 
           {/* Divider */}
-          <div className="border-t border-dashed border-gray-200" />
+          <div className="border-t border-dashed border-line" />
 
           {/* Logout */}
           <div className="p-2">
@@ -435,7 +435,7 @@ export function AccountPopover({
               className="
                 rounded-xl
                 transition-colors
-                hover:bg-gray-100
+                hover:bg-canvas
               "
             >
               <SignOutButton
@@ -445,7 +445,7 @@ export function AccountPopover({
                   justify-start
                   px-3 py-2.5
                   text-sm font-medium
-                  text-gray-600
+                  text-muted
                 "
               />
             </div>

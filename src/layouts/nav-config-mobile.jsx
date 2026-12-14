@@ -58,4 +58,39 @@ export const mobileNavData = [
     path: paths.contact,
     icon: <Iconify width={22} icon="solar:phone-bold-duotone" />,
   },
+  {
+    title: "Upload Design",
+    path: paths.uploadDesign,
+    icon: <Iconify width={22} icon="solar:upload-bold-duotone" />,
+  },
+  {
+    title: "My Orders",
+    path: paths.order.root,
+    icon: <Iconify width={22} icon="solar:box-bold-duotone" />,
+  },
+  {
+    title: "FAQ",
+    path: paths.faqs,
+    icon: <Iconify width={22} icon="solar:question-circle-bold-duotone" />,
+  },
+  {
+    title: "Return and Refund",
+    path: paths.refund,
+    icon: <Iconify width={22} icon="solar:refresh-circle-bold-duotone" />,
+  },
+  {
+    title: "Privacy Policy",
+    path: paths.policy,
+    icon: <Iconify width={22} icon="solar:shield-check-bold-duotone" />,
+  },
+  {
+    title: "Terms and Conditions",
+    path: paths.terms,
+    icon: <Iconify width={22} icon="solar:document-text-bold-duotone" />,
+  },
+  {
+    title: "Wishlist",
+    path: paths.wishlist,
+    icon: <Iconify width={22} icon="solar:heart-bold-duotone" />,
+  },
 ];

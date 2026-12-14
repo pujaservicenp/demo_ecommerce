@@ -59,7 +59,7 @@ export function CarouselProgressBar({
         overflow-hidden
         rounded-md
         bg-black/20
-        text-black
+        text-ink
         ${className}
       `}
       {...other}

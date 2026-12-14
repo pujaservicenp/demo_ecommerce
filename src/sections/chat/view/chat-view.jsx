@@ -111,7 +111,7 @@ export function ChatView() {
               </div>
 
               {/* Input fixed at bottom */}
-              <div className="border-t border-gray-200">
+              <div className="border-t border-line">
                 <ChatMessageInput />
               </div>
             </div>

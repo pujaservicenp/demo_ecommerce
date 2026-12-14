@@ -37,14 +37,14 @@ export function OrderTableRow({ row, detailsHref }) {
   // ----------------------------------------------------------------------
 
   const statusStyles = {
-    completed: "bg-emerald-50 text-emerald-600",
-    delivered: "bg-emerald-50 text-emerald-600",
-    pending: "bg-amber-50 text-amber-600",
-    cancelled: "bg-red-50 text-red-600",
+    completed: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300",
+    delivered: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300",
+    pending: "bg-amber-500/10 text-amber-600 dark:text-amber-300",
+    cancelled: "bg-red-500/10 text-red-600 dark:text-red-300",
   };
 
   const statusColor =
-    statusStyles[status] || "bg-gray-100 text-gray-600";
+    statusStyles[status] || "bg-canvas text-muted";
 
   const handleAction = (newStatus) => {
     setUpdateStatus(newStatus);
@@ -57,7 +57,7 @@ export function OrderTableRow({ row, detailsHref }) {
   return (
     <>
       {/* ROW */}
-      <tr className="group border-b border-gray-100 transition hover:bg-gray-50/60">
+      <tr className="group border-b border-line transition hover:bg-canvas/60">
 
         {/* ORDER ID */}
         <td className="px-4 py-3">
@@ -79,21 +79,21 @@ export function OrderTableRow({ row, detailsHref }) {
 
         {/* DATE */}
         <td className="px-4 py-3">
-          <div className="text-sm font-medium text-gray-900">
+          <div className="text-sm font-medium text-ink">
             {fDate(order_date)}
           </div>
-          <div className="text-xs text-gray-500">
+          <div className="text-xs text-muted">
             {fTime(created_at)}
           </div>
         </td>
 
         {/* ITEMS */}
-        <td className="px-4 py-3 text-center text-sm text-gray-600">
+        <td className="px-4 py-3 text-center text-sm text-muted">
           {order_items.length}
         </td>
 
         {/* TOTAL */}
-        <td className="px-4 py-3 text-sm font-semibold text-gray-900">
+        <td className="px-4 py-3 text-sm font-semibold text-ink">
           {fCurrency(total_amount)}
         </td>
 
@@ -116,7 +116,7 @@ export function OrderTableRow({ row, detailsHref }) {
             {/* VIEW */}
             <RouterLink
               href={detailsHref}
-              className="rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-200"
+              className="rounded-lg bg-canvas px-3 py-1.5 text-xs font-medium text-muted transition hover:bg-line"
             >
               View
             </RouterLink>
@@ -124,7 +124,7 @@ export function OrderTableRow({ row, detailsHref }) {
             {/* TOGGLE DETAILS */}
             <button
               onClick={collapseRow.onToggle}
-              className="rounded-lg bg-gray-100 px-2.5 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-200"
+              className="rounded-lg bg-canvas px-2.5 py-1.5 text-xs font-medium text-muted transition hover:bg-line"
             >
               Details
             </button>
@@ -134,7 +134,7 @@ export function OrderTableRow({ row, detailsHref }) {
               <div className="relative">
                 <button
                   onClick={menuActions.onOpen}
-                  className="rounded-lg bg-gray-100 px-2.5 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-200"
+                  className="rounded-lg bg-canvas px-2.5 py-1.5 text-xs font-medium text-muted transition hover:bg-line"
                 >
                   ⋯
                 </button>
@@ -144,8 +144,8 @@ export function OrderTableRow({ row, detailsHref }) {
                   <div
                     className="
                       absolute right-0 mt-2 w-44
-                      rounded-xl border border-gray-200
-                      bg-white p-1
+                      rounded-xl border border-line
+                      bg-surface p-1
                       shadow-[0_20px_50px_rgba(0,0,0,0.12)]
                       backdrop-blur
                       z-50
@@ -157,7 +157,7 @@ export function OrderTableRow({ row, detailsHref }) {
                           openOrderAddressUpdateForm.onTrue();
                           menuActions.onClose();
                         }}
-                        className="w-full rounded-lg px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-100"
+                        className="w-full rounded-lg px-3 py-2 text-left text-sm text-muted hover:bg-canvas"
                       >
                         Change Address
                       </button>
@@ -166,18 +166,18 @@ export function OrderTableRow({ row, detailsHref }) {
                     {isFinalStatus && (
                       <button
                         onClick={() => handleAction("returned")}
-                        className="w-full rounded-lg px-3 py-2 text-left text-sm text-red-600 hover:bg-gray-100"
+                        className="w-full rounded-lg px-3 py-2 text-left text-sm text-red-600 dark:text-red-300 hover:bg-canvas"
                       >
                         Return
                       </button>
                     )}
 
-                    <div className="my-1 h-px bg-gray-100" />
+                    <div className="my-1 h-px bg-canvas" />
 
                     {!isFinalStatus && (
                       <button
                         onClick={() => handleAction("cancelled")}
-                        className="w-full rounded-lg px-3 py-2 text-left text-sm text-red-600 hover:bg-gray-100"
+                        className="w-full rounded-lg px-3 py-2 text-left text-sm text-red-600 dark:text-red-300 hover:bg-canvas"
                       >
                         Cancel Order
                       </button>
@@ -193,14 +193,14 @@ export function OrderTableRow({ row, detailsHref }) {
       {/* COLLAPSE */}
       {collapseRow.value && (
         <tr>
-          <td colSpan={6} className="bg-gray-50/60 px-4 py-3">
+          <td colSpan={6} className="bg-canvas/60 px-4 py-3">
             <div className="space-y-2">
               {order_items.map((item) => {
                 const { productName, variantName } = getItemNames(item);
                 return (
                 <div
                   key={item.order_item_id ?? item.item_sku}
-                  className="flex items-center gap-3 rounded-lg bg-white px-3 py-2 shadow-sm"
+                  className="flex items-center gap-3 rounded-lg bg-surface px-3 py-2 shadow-sm"
                 >
                   <img
                     src={fixImageUrl(item.item_image)}
@@ -209,24 +209,24 @@ export function OrderTableRow({ row, detailsHref }) {
                   />
 
                   <div className="flex-1">
-                    <div className="text-sm font-medium text-gray-900">
+                    <div className="text-sm font-medium text-ink">
                       {productName}
                     </div>
                     {variantName && (
-                      <div className="text-xs text-gray-500">
-                        Variant: <span className="font-medium text-gray-700">{variantName}</span>
+                      <div className="text-xs text-muted">
+                        Variant: <span className="font-medium text-muted">{variantName}</span>
                       </div>
                     )}
-                    <div className="text-xs text-gray-500">
+                    <div className="text-xs text-muted">
                       {item.item_sku}
                     </div>
                   </div>
 
-                  <div className="text-sm text-gray-600">
+                  <div className="text-sm text-muted">
                     x{item.quantity}
                   </div>
 
-                  <div className="w-24 text-right text-sm font-semibold text-gray-900">
+                  <div className="w-24 text-right text-sm font-semibold text-ink">
                     {fCurrency(
                       Number(item.price) *
                       Number(item.quantity)

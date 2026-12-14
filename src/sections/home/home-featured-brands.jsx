@@ -37,22 +37,22 @@ export function HomeFeaturedBrands({ brands }) {
 
   return (
     <section className="container mx-auto px-4 lg:px-0 my-8 lg:my-12">
-      <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#d4a983]/30 to-[#d4a983]/5 p-6 md:p-10 shadow-[0_8px_30px_rgba(0,0,0,0.02)] border border-[#d4a983]/20">
+      <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-primary/30 to-secondary/5 p-6 md:p-10 shadow-[0_8px_30px_rgba(0,0,0,0.02)] border border-primary/20">
 
         {/* Decorative background glows for a premium feel */}
-        <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-white/60 blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-surface/60 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-white/40 blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-10">
           <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-[1.25rem] bg-white shadow-sm text-[blue] border border-white/60">
+            <div className="flex h-14 w-14 items-center justify-center rounded-[1.25rem] bg-surface shadow-sm text-[blue] border border-line/60">
               <Iconify icon="solar:verified-check-bold" width={28} />
             </div>
             <div>
-              <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 tracking-tight">
+              <h2 className="text-2xl md:text-3xl font-extrabold text-ink tracking-tight">
                 Trusted Brands
               </h2>
-              <p className="text-sm md:text-base text-gray-700 mt-1 font-medium">
+              <p className="text-sm md:text-base text-muted mt-1 font-medium">
                 Brands and materials we work with
               </p>
             </div>
@@ -83,7 +83,7 @@ function HomeFeaturedBrandItem({ item, onView }) {
   return (
     <div
       onClick={onView}
-      className="group relative flex flex-none min-w-[40%] sm:min-w-[35%] md:min-w-[25%] lg:min-w-[12%] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-[1.5rem] bg-white/70 backdrop-blur-md p-2 transition-all duration-500 ease-out hover:-translate-y-2 hover:bg-white hover:shadow-[0_20px_40px_-12px_rgba(212,169,131,0.4)] border border-white"
+      className="group relative flex flex-none min-w-[40%] sm:min-w-[35%] md:min-w-[25%] lg:min-w-[12%] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-[1.5rem] bg-surface/70 backdrop-blur-md p-2 transition-all duration-500 ease-out hover:-translate-y-2 hover:bg-surface hover:shadow-[0_20px_40px_-12px_rgba(212,169,131,0.4)] border border-line"
     >
       <div className="flex h-16 md:h-20 w-[50] items-center justify-center">
         <img

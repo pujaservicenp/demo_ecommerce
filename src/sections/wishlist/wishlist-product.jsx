@@ -114,20 +114,20 @@ export function WishlistProduct({ row, onMoveToCart, onDelete }) {
           <img
             alt={productName}
             src={`${product_image}`}
-            className="w-16 h-16 rounded-lg object-cover flex-shrink-0 bg-gray-100"
+            className="w-16 h-16 rounded-lg object-cover flex-shrink-0 bg-canvas"
           />
 
           <div className="flex flex-col gap-1">
             <RouterLink
               href={paths.product.details(slug)}
-              className="text-sm font-semibold text-gray-900 hover:underline line-clamp-2 max-w-[240px]"
+              className="text-sm font-semibold text-ink hover:underline line-clamp-2 max-w-[240px]"
             >
               {productName}
             </RouterLink>
 
             {variantName && (
-              <span className="text-xs text-gray-500">
-                Variant: <span className="font-medium text-gray-700">{variantName}</span>
+              <span className="text-xs text-muted">
+                Variant: <span className="font-medium text-muted">{variantName}</span>
               </span>
             )}
           </div>
@@ -136,14 +136,14 @@ export function WishlistProduct({ row, onMoveToCart, onDelete }) {
 
       {/* Price */}
       <td className="px-4 py-2">
-        <span className="text-sm text-gray-800">{fCurrency(price)}</span>
+        <span className="text-sm text-ink">{fCurrency(price)}</span>
       </td>
 
       {/* Add to Cart */}
       <td className="px-4 py-2 text-right">
         <button
           onClick={() => onMoveToCart(row)}
-          className="inline-flex items-center justify-center px-2 py-1 text-sm font-medium border border-black-400 text-black-600 rounded-lg hover:bg-blue-50 transition-colors"
+          className="inline-flex items-center justify-center px-2 py-1 text-sm font-medium border border-black-400 text-black-600 rounded-lg hover:bg-primary/10 transition-colors"
         >
           Add to Cart
         </button>
@@ -153,7 +153,7 @@ export function WishlistProduct({ row, onMoveToCart, onDelete }) {
       <td className="px-1 py-2 text-right last:pr-6">
         <button
           onClick={() => onDelete(wishlist_id)}
-          className="inline-flex items-center justify-center w-9 h-9 rounded-full text-red-500 hover:bg-red-50 transition-colors"
+          className="inline-flex items-center justify-center w-9 h-9 rounded-full text-red-500 hover:bg-red-500/10 transition-colors"
         >
           <Iconify icon="solar:trash-bin-trash-bold" className="w-5 h-5" />
         </button>

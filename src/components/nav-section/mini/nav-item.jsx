@@ -303,7 +303,7 @@ export const NavItem = forwardRef(function NavItem(props, ref) {
 
         // SUB ITEM
         variant === 'sub' &&
-        'flex-row items-center justify-start text-left px-[var(--nav-item-sub-padding)] min-h-[var(--nav-item-sub-height)] text-gray-500',
+        'flex-row items-center justify-start text-left px-[var(--nav-item-sub-padding)] min-h-[var(--nav-item-sub-height)] text-muted',
 
         variant === 'sub' &&
         open &&
@@ -360,7 +360,7 @@ export const NavItem = forwardRef(function NavItem(props, ref) {
             width={16}
             icon="eva:info-outline"
             className={clsx(
-              'text-gray-400',
+              'text-muted',
               variant === 'root' && 'absolute top-[11px] left-[6px]'
             )}
           />
@@ -384,7 +384,7 @@ export const NavItem = forwardRef(function NavItem(props, ref) {
 
       {/* INFO (sub only) */}
       {info && navItem.subItem && (
-        <span className="ml-auto text-xs text-gray-400">
+        <span className="ml-auto text-xs text-muted">
           {navItem.renderInfo}
         </span>
       )}

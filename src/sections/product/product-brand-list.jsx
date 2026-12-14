@@ -181,7 +181,7 @@ function ProductBrandItem({ item, onFilter }) {
       onClick={onFilter}
       className="
         p-4 md:p-4 cursor-pointer flex items-center justify-center
-        min-h-[100px] overflow-visible rounded-xl bg-white 
+        min-h-[100px] overflow-visible rounded-xl bg-surface 
         transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]
         hover:-translate-y-1 shadow-[0_4px_15px_rgba(0,0,0,0.09)]
         group

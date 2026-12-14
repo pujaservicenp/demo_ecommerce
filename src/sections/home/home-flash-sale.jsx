@@ -20,8 +20,8 @@ import Link from "next/link";
 export function HomeFlashSale({ flashSale }) {
   const { vendor } = useAppSelector((state) => state.vendor);
 
-  const primaryColor = vendor?.primary_color || "#FF5630";
-  const secondaryColor = vendor?.secondary_color || "#FFAB00";
+  const primaryColor = "var(--primary)";
+  const secondaryColor = "var(--secondary)";
   if (!flashSale?.length) return null;
 
   return (
@@ -33,7 +33,7 @@ export function HomeFlashSale({ flashSale }) {
         </div>
         <div>
           <h4 className="font-bold text-xl md:text-2xl">Flash Sale</h4>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <p className="text-sm text-muted ">
             Limited time deals - Don't miss out!
           </p>
         </div>
@@ -111,7 +111,7 @@ function HomeFlashSaleItem({ sale, primaryColor, secondaryColor }) {
   );
 
   return (
-    <div className="bg-[#fffcfc] rounded-[2.5rem] p-4 md:p-4 lg:p-5 border border-red-50 relative overflow-hidden shadow-sm">
+    <div className="bg-canvas rounded-[2.5rem] p-4 md:p-4 lg:p-5 border border-red-500/30 relative overflow-hidden shadow-sm">
       <div className="flex flex-col gap-4">
         <Carousel carousel={carousel}>
           {products?.map((product) => (
@@ -161,7 +161,7 @@ function HomeFlashSaleItemProduct({ item, timeLeft, title, primaryColor, seconda
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1">
           <Iconify icon="solar:fire-bold" className="text-red-500" />
-          <span className="font-bold text-sm text-gray-900 ">
+          <span className="font-bold text-sm text-ink ">
             {title || "Flash Sale"}
           </span>
         </div>
@@ -174,7 +174,7 @@ function HomeFlashSaleItemProduct({ item, timeLeft, title, primaryColor, seconda
         href={paths.product.details(product.slug)}
       >
         {/* Product Image */}
-        <div className="group p-3 rounded-xl bg-gray-500/[0.04] hover:bg-gray-500/[0.08] transition-colors duration-300">
+        <div className="group p-3 rounded-xl bg-muted/[0.04] hover:bg-muted/[0.08] transition-colors duration-300">
           <img
             alt={product?.name || "Product"}
             title={product?.name || "Product"}
@@ -184,26 +184,26 @@ function HomeFlashSaleItemProduct({ item, timeLeft, title, primaryColor, seconda
         </div>
 
         {/* Product Name */}
-        <p className="text-center font-semibold text-sm text-gray-900  line-clamp-2">
+        <p className="text-center font-semibold text-sm text-ink line-clamp-2">
           {product?.name}
         </p>
 
         {/* Pricing */}
         <div className="flex items-center justify-center gap-3">
           {pricing.hasDiscount && (
-            <span className="text-gray-400 line-through text-sm">Rs. {pricing.originalPrice}</span>
+            <span className="text-muted line-through text-sm">Rs. {pricing.originalPrice}</span>
           )}
           <span className="text-red-500 font-bold text-xl">Rs. {pricing.finalPrice}</span>
         </div>
 
         {/* Stock Info */}
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
+          <div className="flex items-center justify-between text-sm text-muted ">
             <span className="flex items-center gap-1">
               <Iconify
                 icon="solar:box-bold-duotone"
                 width={16}
-                className={isLowStock ? "text-red-500" : "text-gray-400"}
+                className={isLowStock ? "text-red-500" : "text-muted"}
               />
               Available:{" "}
               <strong className={isLowStock ? "text-red-500" : ""}>{sale_quantity}</strong>
@@ -216,7 +216,7 @@ function HomeFlashSaleItemProduct({ item, timeLeft, title, primaryColor, seconda
 
           {/* Progress Bar */}
           <div className="relative">
-            <div className="h-2.5 w-full rounded-full bg-gray-500/[0.16] overflow-hidden">
+            <div className="h-2.5 w-full rounded-full bg-muted/[0.16] overflow-hidden">
               <div
                 className="h-full rounded-full transition-all duration-300"
                 style={{ width: `${availableProgress}%`, background: progressColor }}
@@ -239,7 +239,7 @@ function HomeFlashSaleItemProduct({ item, timeLeft, title, primaryColor, seconda
 
         {/* Countdown */}
         <div className="flex flex-col items-center gap-3">
-          <p className="text-sm text-gray-500 flex items-center gap-1">
+          <p className="text-sm text-muted flex items-center gap-1">
             <Iconify icon="solar:alarm-bold" width={16} />
             Hurry Up! Offer ends in:
           </p>
@@ -268,12 +268,12 @@ function TimeUnit({ value, label, primaryColor, secondaryColor }) {
         className="min-w-[48px] p-2 rounded-xl text-center text-base font-bold text-white shadow-lg"
         style={{
           background: `linear-gradient(135deg, ${secondaryColor} 0%, ${primaryColor} 100%)`,
-          boxShadow: `0 4px 12px ${primaryColor}4D`,
+          boxShadow: `0 4px 12px color-mix(in srgb, ${primaryColor} 30%, transparent)`,
         }}
       >
         {String(value).padStart(2, "0")}
       </div>
-      <span className="text-[0.65rem] font-semibold text-gray-500 dark:text-gray-400">
+      <span className="text-[0.65rem] font-semibold text-muted ">
         {label}
       </span>
     </div>

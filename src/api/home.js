@@ -4,6 +4,8 @@ import useSWR from "swr";
 
 import { endpoints } from "./endpoints";
 
+import { CONFIG } from "@/global-config";
+
 import { fetcher } from "@/lib/axios-server";
 
 export const useGetHomeSliders = () => {
@@ -132,4 +134,11 @@ export const useGetHomeFaqs = () => {
     error,
     isLoading,
   };
+};
+
+// Headline numbers exist only as demo content; the CMS has no field for them yet
+export const useGetHomeStats = () => {
+  const { data } = useSWR(CONFIG.isDemo ? "demo/stats" : null, fetcher);
+
+  return { stats: data?.data || [] };
 };

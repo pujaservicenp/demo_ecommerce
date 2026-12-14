@@ -153,7 +153,7 @@ export function CustomPopover({
           rounded-xl
           border
           border-black/10
-          bg-white
+          bg-surface
           shadow-xl
 
           [&_li]:gap-2

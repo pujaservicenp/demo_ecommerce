@@ -82,60 +82,10 @@ export function HomeFaq() {
     };
 
     return (
-        <section
-            className="relative overflow-hidden rounded-3xl py-8 lg:my-6 lg:mb-16 my-2 md:py-12"
-            style={{
-                background: `linear-gradient(135deg, ${hexAlpha(primaryColor, 0.02)} 0%, ${hexAlpha(secondaryColor, 0.02)} 100%)`,
-            }}
-        >
-            {/* Decorative blobs */}
-            <div
-                className="pointer-events-none absolute -right-[100px] -top-[100px] h-[300px] w-[300px] rounded-full"
-                style={{ background: `radial-gradient(circle, ${hexAlpha(primaryColor, 0.1)} 0%, transparent 70%)` }}
-            />
-            <div
-                className="pointer-events-none absolute -bottom-[150px] -left-[100px] h-[400px] w-[400px] rounded-full"
-                style={{ background: `radial-gradient(circle, ${hexAlpha(secondaryColor, 0.08)} 0%, transparent 70%)` }}
-            />
-
+        <section className="pb-12">
             {/* Content */}
             <div className="relative z-10 mx-auto max-w-6xl px-4">
                 <div className="flex flex-col gap-5">
-
-                    {/* ── Header ── */}
-                    <m.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
-                        viewport={{ once: true }}
-                        className="text-center"
-                    >
-                        {/* Badge */}
-                        <div
-                            className="mb-3 inline-flex items-center gap-2 rounded-full px-4 py-2"
-                            style={{ backgroundColor: hexAlpha(secondaryColor, 0.08), color: secondaryColor }}
-                        >
-                            <QuestionCircleIcon size={20} />
-                            <span className="text-sm font-semibold">FAQ</span>
-                        </div>
-
-                        {/* Title */}
-                        <h2
-                            className="mb-2 text-[2rem] font-extrabold md:text-[2.5rem]"
-                            style={{
-                                background: `linear-gradient(135deg, ${secondaryColor} 0%, ${secondaryColor} 100%)`,
-                                WebkitBackgroundClip: "text",
-                                WebkitTextFillColor: "transparent",
-                            }}
-                        >
-                            Frequently Asked Questions
-                        </h2>
-
-                        {/* Description */}
-                        <p className="mx-auto max-w-[600px] text-[0.95rem] text-gray-500 md:text-[1.05rem]">
-                            Find answers to common questions about our products, shipping, returns, and more.
-                        </p>
-                    </m.div>
 
                     {/* ── FAQ list ── */}
                     <m.div
@@ -158,7 +108,7 @@ export function HomeFaq() {
                                         viewport={{ once: true }}
                                     >
                                         <div
-                                            className="overflow-hidden rounded-2xl border bg-white transition-all duration-300"
+                                            className="overflow-hidden rounded-2xl border bg-surface transition-all duration-300"
                                             style={{
                                                 borderColor: isOpen ? hexAlpha(secondaryColor, 0.2) : "rgba(145,158,171,0.12)",
                                                 boxShadow: isOpen
@@ -192,7 +142,7 @@ export function HomeFaq() {
                                                     {/* Question text */}
                                                     <h3
                                                         className="text-[0.95rem] font-semibold transition-colors duration-300 md:text-[1.05rem]"
-                                                        style={{ color: isOpen ? secondaryColor : "#1c252e" }}
+                                                        style={{ color: isOpen ? "var(--primary-ink)" : "var(--ink)" }}
                                                     >
                                                         {faq.question}
                                                     </h3>
@@ -224,7 +174,7 @@ export function HomeFaq() {
                                                         className="overflow-hidden"
                                                     >
                                                         <div className="px-4 pb-3 sm:px-5">
-                                                            <div className="text-[0.9rem] leading-8 text-gray-500 md:text-[0.95rem]">
+                                                            <div className="text-[0.9rem] leading-8 text-muted md:text-[0.95rem]">
                                                                 <Markdown>{faq.answer}</Markdown>
                                                             </div>
                                                         </div>

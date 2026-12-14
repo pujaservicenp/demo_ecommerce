@@ -337,14 +337,14 @@ export function HomeHighlightFeatures({ sliders }) {
 
       {/* ── Section Header ── */}
       <div className="flex items-center gap-3">
-        <div className="flex items-center justify-center rounded-xl p-3 bg-cyan-100">
-          <SaleIcon size={28} className="text-cyan-600" />
+        <div className="flex items-center justify-center rounded-xl p-3 bg-primary/10">
+          <SaleIcon size={28} className="text-primary-ink" />
         </div>
         <div>
-          <h2 className="text-[1.25rem] font-bold text-gray-900 md:text-[1.5rem]">
+          <h2 className="text-[1.25rem] font-bold text-ink md:text-[1.5rem]">
             Special Offers
           </h2>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-muted">
             Exclusive deals you don't want to miss
           </p>
         </div>
@@ -395,7 +395,7 @@ export function HomeHighlightFeatures({ sliders }) {
                   <button
                     type="button"
                     onClick={(e) => e.preventDefault()}
-                    className="mt-auto inline-flex items-center gap-2 rounded-xl bg-white px-6 py-2.5 text-sm font-semibold whitespace-nowrap transition-all duration-300 hover:translate-x-1"
+                    className="mt-auto inline-flex items-center gap-2 rounded-xl bg-surface px-6 py-2.5 text-sm font-semibold whitespace-nowrap transition-all duration-300 hover:translate-x-1"
                     style={{ color: primaryColor }}
                   >
                     Shop Now <ArrowRightIcon size={16} />
@@ -441,7 +441,7 @@ export function HomeHighlightFeatures({ sliders }) {
           <Link
             key={index}
             href={product_url}
-            className="group flex flex-col items-center rounded-3xl border p-6 text-center no-underline transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-1 hover:bg-white hover:shadow-lg"
+            className="group flex flex-col items-center rounded-3xl border p-6 text-center no-underline transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-1 hover:bg-surface hover:shadow-lg"
             style={{
               backgroundColor: "rgba(145,158,171,0.04)",
               borderColor: "rgba(145,158,171,0.08)",
@@ -473,7 +473,7 @@ export function HomeHighlightFeatures({ sliders }) {
             </span>
 
             {/* Title */}
-            <h4 className="text-[0.9rem] font-semibold text-gray-900 md:text-[1rem]">
+            <h4 className="text-[0.9rem] font-semibold text-ink md:text-[1rem]">
               {title}
             </h4>
           </Link>

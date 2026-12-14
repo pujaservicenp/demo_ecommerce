@@ -389,6 +389,7 @@ import { OrderTableToolbar } from "../order-table-toolbar";
 import { OrderTableFiltersResult } from "../order-table-filters-result";
 
 import { useGetOrders } from "@/api";
+import { PageHero } from "@/components/page-hero";
 
 // ----------------------------------------------------------------------
 
@@ -513,20 +514,16 @@ export function OrderView() {
     <>
       {/* Container */}
       <div className="container mx-auto mb-5">
-        <CustomBreadcrumbs
-          heading="List"
-          links={[{ name: "Order", href: paths.order.root }, { name: "List" }]}
-          className="mb-1 md:mb-0"
-        />
+        <PageHero eyebrow="Your history" title="My Orders" description="Every order you have placed and its current status." />
 
         <EmailVerificationBanner />
 
         {/* Card */}
-        <div className="rounded-2xl bg-white  shadow-sm overflow-hidden">
+        <div className="rounded-2xl bg-surface shadow-sm overflow-hidden">
 
           {/* Tabs */}
-          <div className="px-1 border-b border-gray-500/[0.08] overflow-x-auto overflow-y-hidden">
-            <div className="flex flex-nowrap items-center gap-2 rounded-2xl bg-gray-50 p-2">
+          <div className="px-1 border-b border-line/[0.08] overflow-x-auto overflow-y-hidden">
+            <div className="flex flex-nowrap items-center gap-2 rounded-2xl bg-canvas p-2">
               {STATUS_OPTIONS.map((tab) => {
                 const isActive =
                   currentFilters.status === tab.value;
@@ -548,8 +545,8 @@ export function OrderView() {
                       "flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium",
                       "transition-all duration-200 whitespace-nowrap",
                       isActive
-                        ? "bg-white text-gray-900 shadow-sm"
-                        : "text-gray-500 hover:bg-white/70 hover:text-gray-900",
+                        ? "bg-surface text-ink shadow-sm"
+                        : "text-muted hover:bg-surface/70 hover:text-ink",
                     ].join(" ")}
                   >
                     {/* Label */}
@@ -560,8 +557,8 @@ export function OrderView() {
                       className={[
                         "flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-[11px] font-semibold",
                         isActive
-                          ? "bg-gray-900 text-white"
-                          : "bg-gray-200 text-gray-600",
+                          ? "bg-primary text-on-primary"
+                          : "bg-line text-muted",
                       ].join(" ")}
                     >
                       {count}
@@ -614,7 +611,7 @@ export function OrderView() {
             />
 
             <Scrollbar>
-              <table className="min-w-[800px] w-full border-collapse">
+              <table className="order-table min-w-[800px] w-full border-collapse">
                 <TableHeadCustom
                   order={table.order}
                   orderBy={table.orderBy}

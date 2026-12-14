@@ -67,8 +67,8 @@ export function WishlistOverview() {
   const renderLoading = () => (
     <div className="h-[340px] flex items-center justify-center">
       <div className="w-full max-w-[320px]">
-        <div className="h-1 w-full bg-gray-200 rounded overflow-hidden">
-          <div className="h-full bg-gray-800 rounded animate-[loading_1.5s_ease-in-out_infinite]" />
+        <div className="h-1 w-full bg-line rounded overflow-hidden">
+          <div className="h-full bg-primary rounded animate-[loading_1.5s_ease-in-out_infinite]" />
         </div>
       </div>
     </div>
@@ -86,12 +86,12 @@ export function WishlistOverview() {
   return (
     <>
       {/* Card */}
-      <div className="bg-white w-full rounded-2xl shadow-sm mb-6">
+      <div className="bg-surface w-full rounded-2xl shadow-sm mb-6">
         {/* CardHeader */}
         <div className="p-4">
           <h2 className="text-sm font-semibold leading-snug">
             {"Wishlist "}
-            <span className="text-gray-500 font-normal">
+            <span className="text-muted font-normal">
               ({totalItems} items)
             </span>
           </h2>
@@ -117,7 +117,7 @@ export function WishlistOverview() {
       {/* Continue Shopping Button */}
       <RouterLink
         href={paths.product.root}
-        className="inline-flex items-center gap-1 text-sm font-medium text-gray-800 hover:text-gray-600 transition-colors"
+        className="inline-flex items-center gap-1 text-sm font-medium text-ink hover:text-muted transition-colors"
       >
         <Iconify icon="eva:arrow-ios-back-fill" className="w-4 h-4" />
         Continue shopping

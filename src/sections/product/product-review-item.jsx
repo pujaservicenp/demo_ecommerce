@@ -98,11 +98,11 @@ export function ProductReviewItem({ review }) {
         />
 
         <div className="min-w-0">
-          <h4 className="truncate text-sm font-semibold text-gray-900">
+          <h4 className="truncate text-sm font-semibold text-ink">
             {customer?.name}
           </h4>
 
-          <p className="mt-1 truncate text-xs text-gray-500">
+          <p className="mt-1 truncate text-xs text-muted">
             {fDate(created_at)}
           </p>
         </div>
@@ -131,12 +131,12 @@ export function ProductReviewItem({ review }) {
         </div>
 
         {/* TITLE */}
-        <h3 className="text-sm font-semibold text-gray-900">
+        <h3 className="text-sm font-semibold text-ink">
           {title}
         </h3>
 
         {/* DESCRIPTION */}
-        <p className="text-sm leading-6 text-gray-600">
+        <p className="text-sm leading-6 text-muted">
           {description}
         </p>
       </div>

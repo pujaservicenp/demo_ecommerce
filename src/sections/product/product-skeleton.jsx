@@ -14,30 +14,30 @@ export function ProductItemSkeleton({
       {Array.from({ length: itemCount }, (_, index) => (
         <div
           key={index}
-          className={`overflow-hidden container mx-auto rounded-2xl border border-gray-200 bg-white ${className}`}
+          className={`overflow-hidden container mx-auto rounded-2xl border border-line bg-surface ${className}`}
           {...other}
         >
           {/* Image Skeleton */}
           <div className="p-2">
-            <div className="aspect-square w-full animate-pulse rounded-xl bg-gray-200" />
+            <div className="aspect-square w-full animate-pulse rounded-xl bg-line" />
           </div>
 
           {/* Content */}
           <div className="space-y-4 p-4">
             {/* Title */}
-            <div className="h-4 w-1/2 animate-pulse rounded bg-gray-200" />
+            <div className="h-4 w-1/2 animate-pulse rounded bg-line" />
 
             {/* Bottom Row */}
             <div className="flex items-center justify-between">
               {/* Rating Circles */}
               <div className="flex items-center gap-1">
-                <div className="h-4 w-4 animate-pulse rounded-full bg-gray-200" />
-                <div className="h-4 w-4 animate-pulse rounded-full bg-gray-200" />
-                <div className="h-4 w-4 animate-pulse rounded-full bg-gray-200" />
+                <div className="h-4 w-4 animate-pulse rounded-full bg-line" />
+                <div className="h-4 w-4 animate-pulse rounded-full bg-line" />
+                <div className="h-4 w-4 animate-pulse rounded-full bg-line" />
               </div>
 
               {/* Price */}
-              <div className="h-4 w-10 animate-pulse rounded bg-gray-200" />
+              <div className="h-4 w-10 animate-pulse rounded bg-line" />
             </div>
           </div>
         </div>
@@ -56,20 +56,20 @@ export function ProductDetailsSkeleton({ className = "", ...other }) {
     >
       {/* Left Image Section */}
       <div className="lg:col-span-7">
-        <div className="aspect-square w-full animate-pulse rounded-2xl bg-gray-200" />
+        <div className="aspect-square w-full animate-pulse rounded-2xl bg-line" />
       </div>
 
       {/* Right Content Section */}
       <div className="space-y-5 lg:col-span-5">
-        <div className="h-4 w-12 animate-pulse rounded bg-gray-200" />
+        <div className="h-4 w-12 animate-pulse rounded bg-line" />
 
-        <div className="h-4 w-20 animate-pulse rounded bg-gray-200" />
+        <div className="h-4 w-20 animate-pulse rounded bg-line" />
 
-        <div className="h-4 w-1/2 animate-pulse rounded bg-gray-200" />
+        <div className="h-4 w-1/2 animate-pulse rounded bg-line" />
 
-        <div className="h-4 w-3/4 animate-pulse rounded bg-gray-200" />
+        <div className="h-4 w-3/4 animate-pulse rounded bg-line" />
 
-        <div className="h-32 w-full animate-pulse rounded-2xl bg-gray-200" />
+        <div className="h-32 w-full animate-pulse rounded-2xl bg-line" />
       </div>
 
       {/* Bottom Features / Reviews Section */}
@@ -81,13 +81,13 @@ export function ProductDetailsSkeleton({ className = "", ...other }) {
               className="flex w-full flex-col items-center justify-center gap-3"
             >
               {/* Circle */}
-              <div className="h-20 w-20 animate-pulse rounded-full bg-gray-200" />
+              <div className="h-20 w-20 animate-pulse rounded-full bg-line" />
 
               {/* Title */}
-              <div className="h-4 w-40 animate-pulse rounded bg-gray-200" />
+              <div className="h-4 w-40 animate-pulse rounded bg-line" />
 
               {/* Subtitle */}
-              <div className="h-4 w-20 animate-pulse rounded bg-gray-200" />
+              <div className="h-4 w-20 animate-pulse rounded bg-line" />
             </div>
           ))}
         </div>

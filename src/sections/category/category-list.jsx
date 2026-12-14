@@ -65,7 +65,7 @@ export function CategoryList({ categories, className = "", ...other }) {
       {selectedCategory && (
         <button
           onClick={handleBack}
-          className="inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+          className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-sm font-medium text-muted transition hover:bg-canvas"
         >
           <Iconify icon="eva:arrow-ios-back-fill" />
           Back to Main Categories
@@ -95,7 +95,7 @@ export function CategoryList({ categories, className = "", ...other }) {
       {/* Products */}
       {selectedCategory && !!products?.length && (
         <>
-          <h2 className="text-xl font-bold text-gray-900">
+          <h2 className="text-xl font-bold text-ink">
             {selectedCategory.name} Products
           </h2>
 
@@ -125,18 +125,18 @@ export function CategoryList({ categories, className = "", ...other }) {
 function CategoryItem({ category, index = 0, onClick }) {
   const { name, web_image } = category;
   const ACCENT_COLORS = [
-    { blob: "#d1fae5", ring: "from-green-300 to-teal-200" },
-    { blob: "#ede9fe", ring: "from-purple-400 to-violet-300" },
-    { blob: "#e0f2fe", ring: "from-cyan-300 to-blue-200" },
+    { blob: "#d1fae5", ring: "from-green-300 to-secondary/10" },
+    { blob: "#ede9fe", ring: "from-primary to-secondary" },
+    { blob: "#e0f2fe", ring: "from-primary to-secondary/10" },
     { blob: "#fef9c3", ring: "from-yellow-300 to-amber-200" },
-    { blob: "#fee2e2", ring: "from-red-300 to-pink-200" },
-    { blob: "#dbeafe", ring: "from-blue-300 to-indigo-200" },
+    { blob: "#fee2e2", ring: "from-red-300 to-secondary/10" },
+    { blob: "#dbeafe", ring: "from-primary to-secondary/10" },
   ];
   const accent = ACCENT_COLORS[index % ACCENT_COLORS.length];
   return (
     <div
       onClick={onClick}
-      className="relative bg-white rounded-2xl p-3 flex flex-col items-center gap-4 shadow-sm border border-gray-100 cursor-pointer overflow-hidden hover:shadow-md hover:-translate-y-1 transition-all duration-300 min-h-[120px]"
+      className="relative bg-surface rounded-2xl p-3 flex flex-col items-center gap-4 shadow-sm border border-line cursor-pointer overflow-hidden hover:shadow-md hover:-translate-y-1 transition-all duration-300 min-h-[120px]"
     >
       {/* Decorative background blob — top right */}
       <div
@@ -151,7 +151,7 @@ function CategoryItem({ category, index = 0, onClick }) {
 
       {/* Avatar with gradient ring */}
       <div className={`p-[3px] rounded-full bg-gradient-to-br ${accent.ring} shadow-md mt-2 relative z-10`}>
-        <div className="bg-white rounded-full p-2 w-20 h-20 flex items-center justify-center">
+        <div className="bg-surface rounded-full p-2 w-20 h-20 flex items-center justify-center">
           <img
             alt={name}
             title={name}
@@ -164,7 +164,7 @@ function CategoryItem({ category, index = 0, onClick }) {
       </div>
 
       {/* Label */}
-      <p className="text-sm font-semibold text-gray-800 text-center leading-snug line-clamp-2 relative z-10">
+      <p className="text-sm font-semibold text-ink text-center leading-snug line-clamp-2 relative z-10">
         {name}
       </p>
     </div>

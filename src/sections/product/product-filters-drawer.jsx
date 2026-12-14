@@ -75,15 +75,15 @@ export function ProductFiltersDrawer({
 
   const renderHead = () => (
     <>
-      <div className="flex items-center py-4 pr-2 pl-5 border-b border-dashed border-gray-200">
-        <h6 className="flex-1 text-lg font-semibold text-gray-900">
+      <div className="flex items-center py-4 pr-2 pl-5 border-b border-dashed border-line">
+        <h6 className="flex-1 text-lg font-semibold text-ink">
           Filters
         </h6>
 
         <button
           type="button"
           onClick={() => resetFilters()}
-          className="relative p-2 rounded-full hover:bg-gray-100 transition"
+          className="relative p-2 rounded-full hover:bg-canvas transition"
         >
           {canReset && (
             <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500" />
@@ -95,7 +95,7 @@ export function ProductFiltersDrawer({
         <button
           type="button"
           onClick={onClose}
-          className="p-2 rounded-full hover:bg-gray-100 transition"
+          className="p-2 rounded-full hover:bg-canvas transition"
         >
           <Iconify icon="mingcute:close-line" width={20} />
         </button>
@@ -107,7 +107,7 @@ export function ProductFiltersDrawer({
 
   const renderBrand = () => (
     <div className="flex flex-col">
-      <h6 className="mb-3 text-sm font-semibold text-gray-900">Brand</h6>
+      <h6 className="mb-3 text-sm font-semibold text-ink">Brand</h6>
 
       <div className="space-y-2">
         {options.brands?.map((brand) => (
@@ -120,10 +120,10 @@ export function ProductFiltersDrawer({
               checked={currentFilters.brand.includes(brand.brand_id)}
               onChange={() => handleFilterBrand(brand.brand_id)}
               id={`${brand.brand_id}-checkbox`}
-              className="h-4 w-4 rounded border-gray-300 text-black focus:ring-0"
+              className="h-4 w-4 rounded border-line text-ink focus:ring-0"
             />
 
-            <span className="text-sm text-gray-700">
+            <span className="text-sm text-muted">
               {brand.brand_name}
             </span>
           </label>
@@ -143,10 +143,10 @@ export function ProductFiltersDrawer({
             checked={category.category_id === currentFilters.category}
             onChange={() => handleFilterCategory(category.category_id)}
             id={`${category.category_id}-radio`}
-            className="h-4 w-4 border-gray-300 text-black focus:ring-0"
+            className="h-4 w-4 border-line text-ink focus:ring-0"
           />
 
-          <span className="text-sm text-gray-700">{category.name}</span>
+          <span className="text-sm text-muted">{category.name}</span>
         </label>
 
         {category.has_sub_cat && (
@@ -162,7 +162,7 @@ export function ProductFiltersDrawer({
 
   const renderCategory = () => (
     <div className="flex flex-col">
-      <h6 className="mb-3 text-sm font-semibold text-gray-900">
+      <h6 className="mb-3 text-sm font-semibold text-ink">
         Category
       </h6>
 
@@ -176,7 +176,7 @@ export function ProductFiltersDrawer({
 
   const renderPrice = () => (
     <div className="flex flex-col">
-      <h6 className="text-sm font-semibold text-gray-900">Price</h6>
+      <h6 className="text-sm font-semibold text-ink">Price</h6>
 
       <div className="my-5 flex gap-5">
         <InputRange
@@ -203,7 +203,7 @@ export function ProductFiltersDrawer({
         className="w-full accent-black"
       />
 
-      <div className="mt-2 flex justify-between text-[11px] text-gray-400">
+      <div className="mt-2 flex justify-between text-[11px] text-muted">
         {marksLabel.map((mark) => (
           <span key={mark.value}>{mark.label}</span>
         ))}
@@ -220,7 +220,7 @@ export function ProductFiltersDrawer({
       <button
         type="button"
         onClick={onOpen}
-        className="inline-flex items-center gap-2 text-sm font-medium text-gray-800"
+        className="inline-flex items-center gap-2 text-sm font-medium text-ink"
       >
         <div className="relative">
           {canReset && (
@@ -250,7 +250,7 @@ export function ProductFiltersDrawer({
         {/* Drawer Panel */}
 
         <div
-          className={`absolute top-0 right-0 h-full w-[320px] z-[60] bg-white shadow-2xl transition-transform duration-300 ${open ? "translate-x-0" : "translate-x-full"
+          className={`absolute top-0 right-0 h-full w-[320px] z-[60] bg-surface shadow-2xl transition-transform duration-300 ${open ? "translate-x-0" : "translate-x-full"
             }`}
         >
           {renderHead()}
@@ -288,7 +288,7 @@ function InputRange({ type, value, onChange: onFilters, maxPrice }) {
 
   return (
     <div className="flex w-full items-center">
-      <span className="flex-1 text-xs font-semibold capitalize text-gray-400">
+      <span className="flex-1 text-xs font-semibold capitalize text-muted">
         {type} (Rs.)
       </span>
 

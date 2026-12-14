@@ -12,6 +12,7 @@ import { useAppSelector } from "@/redux/hooks";
 import { BuyNowProductDisplay } from "../buy-now-product-display";
 import { CartItemsDisplay } from "../cart-items-display";
 import { QuickOrderForm } from "../quick-order-form";
+import { PageHero } from "@/components/page-hero";
 
 // ----------------------------------------------------------------------
 
@@ -118,11 +119,11 @@ export function CheckoutView() {
                     <div
                         className="
               h-10 w-10 animate-spin rounded-full
-              border-4 border-gray-200 border-t-black
+              border-4 border-line border-t-primary
             "
                     />
 
-                    <p className="mt-4 text-sm text-gray-500">
+                    <p className="mt-4 text-sm text-muted">
                         Loading checkout...
                     </p>
                 </div>
@@ -137,9 +138,9 @@ export function CheckoutView() {
                 <div className="mx-auto max-w-4xl px-4">
                     <div
                         className="
-              rounded-xl border border-red-200
-              bg-red-50 px-4 py-3
-              text-sm text-red-700
+              rounded-xl border border-red-500/30
+              bg-red-500/10 px-4 py-3
+              text-sm text-red-700 dark:text-red-300
             "
                     >
                         {error}
@@ -152,10 +153,7 @@ export function CheckoutView() {
     return (
         <div className="py-6">
             <div className="mx-auto max-w-5xl px-4">
-                {/* Heading */}
-                <h1 className="mb-8 text-3xl font-bold tracking-tight">
-                    Checkout
-                </h1>
+                <PageHero eyebrow="Last step" title="Secure Checkout" description="Add your contact and delivery details, then choose how to pay." />
 
                 {/* Buy Now */}
                 {checkoutMode === "buyNow" && buyNowProduct && (

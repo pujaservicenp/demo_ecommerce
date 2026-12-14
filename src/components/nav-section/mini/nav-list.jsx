@@ -244,8 +244,8 @@ export function NavList({
         <div
           className={clsx(
             'absolute z-50 min-w-[180px]',
-            'rounded-md border border-gray-200 dark:border-gray-800',
-            'bg-white dark:bg-gray-900 shadow-lg p-2',
+            'rounded-md border border-line ',
+            'bg-surface shadow-lg p-2',
 
             // positioning logic (MUI Popover replacement)
             isRootLevel

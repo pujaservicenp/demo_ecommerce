@@ -224,8 +224,8 @@ export function EmailChangeVerificationView() {
             {/* LOADING */}
             {isProcessing && (
                 <>
-                    <div className="h-12 w-12 border-4 border-gray-300 border-t-black rounded-full animate-spin" />
-                    <p className="text-gray-600 font-medium">
+                    <div className="h-12 w-12 border-4 border-line border-t-primary rounded-full animate-spin" />
+                    <p className="text-muted font-medium">
                         Verifying your new email...
                     </p>
                 </>
@@ -236,24 +236,24 @@ export function EmailChangeVerificationView() {
                 <>
                     <Iconify
                         icon="eva:checkmark-circle-2-fill"
-                        className="text-green-600 text-[80px]"
+                        className="text-green-600 dark:text-green-300 text-[80px]"
                     />
 
                     <h1 className="text-2xl font-bold">
                         Email Changed Successfully!
                     </h1>
 
-                    <p className="text-gray-600">
+                    <p className="text-muted">
                         {decodeURIComponent(
                             message || "Your email has been updated successfully."
                         )}
                     </p>
 
-                    <p className="text-gray-500">
+                    <p className="text-muted">
                         Please sign in with your new email address.
                     </p>
 
-                    <p className="text-gray-400 text-sm">
+                    <p className="text-muted text-sm">
                         Redirecting to sign in page...
                     </p>
                 </>
@@ -264,14 +264,14 @@ export function EmailChangeVerificationView() {
                 <>
                     <Iconify
                         icon="eva:alert-circle-fill"
-                        className="text-red-600 text-[80px]"
+                        className="text-red-600 dark:text-red-300 text-[80px]"
                     />
 
                     <h1 className="text-2xl font-bold">
                         Verification Failed
                     </h1>
 
-                    <p className="text-gray-600">
+                    <p className="text-muted">
                         {decodeURIComponent(
                             message || "Verification link is invalid or expired"
                         )}
@@ -280,7 +280,7 @@ export function EmailChangeVerificationView() {
                     <div className="flex gap-3 mt-4 flex-wrap justify-center">
                         <a
                             href={paths.profile.root}
-                            className="px-4 py-2 bg-black text-white rounded-md text-sm"
+                            className="px-4 py-2 bg-primary text-on-primary rounded-md text-sm"
                         >
                             Go to Profile Settings
                         </a>
@@ -300,21 +300,21 @@ export function EmailChangeVerificationView() {
                 <>
                     <Iconify
                         icon="eva:email-outline"
-                        className="text-blue-600 text-[80px]"
+                        className="text-primary-ink text-[80px]"
                     />
 
                     <h1 className="text-2xl font-bold">
                         Invalid Link
                     </h1>
 
-                    <p className="text-gray-600">
+                    <p className="text-muted">
                         This verification link is invalid or expired.
                     </p>
 
                     <div className="flex gap-3 mt-4 flex-wrap justify-center">
                         <a
                             href={paths.profile.root}
-                            className="px-4 py-2 bg-black text-white rounded-md text-sm"
+                            className="px-4 py-2 bg-primary text-on-primary rounded-md text-sm"
                         >
                             Go to Profile Settings
                         </a>

@@ -146,121 +146,16 @@
 // }
 "use client";
 
-import { useAppSelector } from "@/redux/hooks";
-import { Iconify } from "@/components/iconify";
+import { PageHero } from "@/components/page-hero";
+
+// ----------------------------------------------------------------------
 
 export function ServiceHero() {
-  const { vendor } = useAppSelector((state) => state.vendor);
-
-  const primaryColor = vendor?.primary_color || "#2563eb";
-  const secondaryColor = vendor?.secondary_color || "#7c3aed";
-
   return (
-    <section
-      className="relative flex min-h-[350px] md:min-h-[450px] items-center justify-center overflow-hidden rounded-[32px]"
-      style={{
-        background: `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`,
-      }}
-    >
-      {/* Grid Pattern */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)
-          `,
-          backgroundSize: "40px 40px",
-        }}
-      />
-
-      {/* Glow Effect */}
-      <div
-        className="pointer-events-none absolute -left-1/2 -top-1/2 h-[200%] w-[200%]"
-        style={{
-          background:
-            "radial-gradient(circle at 30% 30%, rgba(255,255,255,0.15) 0%, transparent 50%)",
-        }}
-      />
-
-      {/* Floating Icon 1 */}
-      <div
-        className="absolute right-[10%] top-[15%] opacity-15"
-        style={{
-          animation: "float 6s ease-in-out infinite",
-        }}
-      >
-        <Iconify
-          icon="solar:settings-bold-duotone"
-          width={100}
-          className="text-white"
-        />
-      </div>
-
-      {/* Floating Icon 2 */}
-      <div
-        className="absolute bottom-[20%] left-[8%] opacity-10"
-        style={{
-          animation: "float 5s ease-in-out infinite 0.5s",
-        }}
-      >
-        <Iconify
-          icon="solar:wrench-bold-duotone"
-          width={80}
-          className="text-white"
-        />
-      </div>
-
-      {/* Floating Icon 3 */}
-      <div
-        className="absolute left-[15%] top-[40%] opacity-10"
-        style={{
-          animation: "float 7s ease-in-out infinite 1s",
-        }}
-      >
-        <Iconify
-          icon="solar:widget-5-bold-duotone"
-          width={50}
-          className="text-white"
-        />
-      </div>
-
-      {/* Content */}
-      <div className="relative z-10 mx-auto max-w-3xl px-6 text-center text-white">
-        <div className="flex flex-col items-center gap-6">
-          <span className="text-xs font-semibold uppercase tracking-[3px] opacity-90 md:text-sm">
-            What We Offer
-          </span>
-
-          <h1
-            className="text-[2.5rem] font-extrabold leading-tight sm:text-[3rem] md:text-[4rem]"
-            style={{
-              textShadow: "0 4px 30px rgba(0,0,0,0.2)",
-            }}
-          >
-            Our Services
-          </h1>
-
-          <p
-            className="max-w-[600px] text-base leading-7 opacity-90 md:text-lg"
-          >
-            Flex printing, signboards, stickers, number plates and personalised photo frames, made to your size and design.
-          </p>
-        </div>
-      </div>
-
-      {/* Floating Animation */}
-      <style jsx>{`
-        @keyframes float {
-          0%,
-          100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-20px);
-          }
-        }
-      `}</style>
-    </section>
+    <PageHero
+      eyebrow="What we offer"
+      title="Our Services"
+      description="Flex printing, signboards, stickers, number plates and personalised photo frames, made to your size and design."
+    />
   );
 }

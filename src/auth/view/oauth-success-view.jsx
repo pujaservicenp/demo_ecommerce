@@ -164,9 +164,9 @@ export function OAuthSuccessView() {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-6 px-4 text-center">
       {/* Spinner */}
-      <div className="h-12 w-12 animate-spin rounded-full border-4 border-gray-300 border-t-blue-600" />
+      <div className="h-12 w-12 animate-spin rounded-full border-4 border-line border-t-primary" />
 
-      <p className="text-lg text-gray-600">
+      <p className="text-lg text-muted">
         {error ? "Redirecting..." : "Completing sign in..."}
       </p>
     </div>

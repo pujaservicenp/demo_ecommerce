@@ -196,7 +196,7 @@ export function ChatMessageInput() {
   }, [sendMessageToServer]);
 
   return (
-    <div className="flex items-center h-14 flex-shrink-0 px-2 border-t border-gray-200 bg-white">
+    <div className="flex items-center h-14 flex-shrink-0 px-2 border-t border-line bg-surface">
       {/* INPUT */}
       <input
         id="chat-message-input"
@@ -211,7 +211,7 @@ export function ChatMessageInput() {
       {/* SEND BUTTON */}
       <button
         onClick={handleClickSend}
-        className="p-2 rounded-md hover:bg-gray-100 transition"
+        className="p-2 rounded-md hover:bg-canvas transition"
       >
         <Iconify icon="mingcute:send-fill" />
       </button>

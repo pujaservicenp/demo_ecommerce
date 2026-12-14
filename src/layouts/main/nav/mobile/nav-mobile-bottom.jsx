@@ -155,7 +155,7 @@ export function NavMobileBottom({ className }) {
         // Position
         "fixed bottom-0 left-0 z-[1100]",
         // Visuals
-        "bg-white",
+        "bg-surface",
         "backdrop-blur-[10px]",
         "shadow-[0_-4px_20px_rgba(0,0,0,0.08)]",
         "",
@@ -205,7 +205,7 @@ const NavItem = forwardRef(({ nav }, ref) => {
           !isActive && "text-[var(--text-secondary)]",
           // Active colour
           isActive &&
-          "text-[var(--vendor-primary-color,var(--palette-primary-main))]",
+          "text-primary-ink",
         ],
         {
           [navSectionClasses.state.active]: isActive,

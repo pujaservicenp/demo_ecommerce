@@ -37,14 +37,12 @@
 // }
 "use client";
 
-import { paths } from "@/routes/paths";
-
-import { CustomBreadcrumbs } from "@/components/custom-breadcrumbs";
 import { EmptyContent } from "@/components/empty-content";
 
 import { BlogList } from "../blog-list";
 
 import { useGetBlogs } from "@/api";
+import { PageHero } from "@/components/page-hero";
 
 export function BlogView() {
   const { blogs, isLoading } = useGetBlogs();
@@ -57,11 +55,7 @@ export function BlogView() {
 
   return (
     <div className="mx-auto container max-w-8xl px-4 sm:px-6 my-10">
-      <CustomBreadcrumbs
-        heading="Blogs"
-        links={[{ name: "Blog", href: paths.blog.root }, { name: "Posts" }]}
-        sx={{ mb: { xs: 3, md: 5 } }}
-      />
+      <PageHero eyebrow="Ideas and updates" title="Our Blog" description="News, tips and recent work from the shop." />
 
       {isBlogsNotFound && renderNotFound()}
 

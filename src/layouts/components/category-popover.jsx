@@ -210,7 +210,7 @@ export function CategoryPopover({ categories }) {
     */
     <div
       onClick={onOpen}
-      className="flex w-[200px] cursor-pointer items-center justify-between rounded-xl bg-gray-500/[0.08] p-2"
+      className="flex w-[200px] cursor-pointer items-center justify-between rounded-xl bg-muted/[0.08] p-2"
     >
       {/* gap: 0.5 (4px) → gap-1 */}
       <div className="flex items-center gap-2">
@@ -229,7 +229,7 @@ export function CategoryPopover({ categories }) {
         </button>
 
         {/* Typography variant="p", fontWeight 600, fontSize 14px */}
-        <span className="text-[14px] font-semibold leading-none text-[#000000]">Categories</span>
+        <span className="text-[14px] font-semibold leading-none text-ink">Categories</span>
       </div>
 
       <Iconify icon="eva:chevron-right-outline" className="h-5 w-5 shrink-0" />
@@ -277,7 +277,7 @@ function CategoryDropdown({ anchorEl, onClose, children }) {
 
       <div
         style={{ top, left }}
-        className="fixed z-[1300] overflow-hidden rounded-xl border border-black/[0.06] bg-white shadow-[0_8px_16px_0_rgba(145,158,171,0.24)] border-white/[0.08] bg-neutral-800"
+        className="fixed z-[1300] overflow-hidden rounded-xl border border-black/[0.06] bg-surface shadow-[0_8px_16px_0_rgba(145,158,171,0.24)] border-white/[0.08]"
       >
         {children}
       </div>
@@ -359,7 +359,7 @@ function CategoryItem({ category }) {
       <span className="grow text-sm font-medium">{category.name}</span>
 
       {has_sub_cat && (
-        <Iconify icon="mingcute:right-line" className="h-4 w-4 shrink-0 text-gray-400" />
+        <Iconify icon="mingcute:right-line" className="h-4 w-4 shrink-0 text-muted" />
       )}
     </li>
   );
@@ -386,7 +386,7 @@ function SubCategoryDropdown({ anchorEl, onMouseEnter, onMouseLeave, children })
       style={{ top, left }}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-      className="fixed z-[1400] min-w-[180px] overflow-hidden rounded-xl border border-black/[0.06] bg-white shadow-[0_8px_16px_0_rgba(145,158,171,0.24)] bg-neutral-800"
+      className="fixed z-[1400] min-w-[180px] overflow-hidden rounded-xl border border-black/[0.06] bg-surface shadow-[0_8px_16px_0_rgba(145,158,171,0.24)]"
     >
       {children}
     </div>

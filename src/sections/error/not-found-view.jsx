@@ -24,7 +24,7 @@ export function NotFoundView() {
 
           {/* Description */}
           <m.div variants={varBounce("in")}>
-            <p className="text-gray-500 text-sm md:text-base mb-6">
+            <p className="text-muted text-sm md:text-base mb-6">
               Sorry, we couldn’t find the page you’re looking for. Perhaps
               you’ve mistyped the URL? Be sure to check your spelling.
             </p>
@@ -40,7 +40,7 @@ export function NotFoundView() {
           {/* Button */}
           <m.div variants={varBounce("in")}>
             <RouterLink href={paths.home}>
-              <button className="px-6 py-3 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition">
+              <button className="px-6 py-3 rounded-lg bg-primary text-on-primary font-medium hover:brightness-110 transition">
                 Go to home
               </button>
             </RouterLink>

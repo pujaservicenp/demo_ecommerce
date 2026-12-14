@@ -94,7 +94,7 @@ export function CartSteps({ steps = [], activeStep = 0, className = "" }) {
       <div className="flex items-center justify-between relative">
 
         {/* CONNECTOR LINE */}
-        <div className="absolute top-3 left-0 right-0 h-[2px] bg-gray-200 z-0" />
+        <div className="absolute top-3 left-0 right-0 h-[2px] bg-line z-0" />
 
         {steps.map((label, index) => {
           const isActive = index === activeStep;
@@ -111,20 +111,20 @@ export function CartSteps({ steps = [], activeStep = 0, className = "" }) {
                   w-6 h-6 flex items-center justify-center rounded-full
                   transition-colors
                   ${isActive
-                    ? "text-blue-600"
+                    ? "text-primary-ink"
                     : isCompleted
-                      ? "text-blue-600"
-                      : "text-gray-400"
+                      ? "text-primary-ink"
+                      : "text-muted"
                   }
                 `}
               >
                 {isCompleted ? (
-                  <Iconify icon="eva:checkmark-fill" className="text-blue-600" />
+                  <Iconify icon="eva:checkmark-fill" className="text-primary-ink" />
                 ) : (
                   <span
                     className={`
                       w-2 h-2 rounded-full
-                      ${isActive ? "bg-blue-600" : "bg-gray-400"}
+                      ${isActive ? "bg-primary" : "bg-muted"}
                     `}
                   />
                 )}
@@ -135,8 +135,8 @@ export function CartSteps({ steps = [], activeStep = 0, className = "" }) {
                 className={`
                   mt-2 text-sm font-semibold
                   ${isActive || isCompleted
-                    ? "text-gray-900"
-                    : "text-gray-400"
+                    ? "text-ink"
+                    : "text-muted"
                   }
                 `}
               >

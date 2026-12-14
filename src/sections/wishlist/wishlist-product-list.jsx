@@ -63,7 +63,7 @@ export function WishlistProductList({ items, onMoveToCart, onDelete }) {
               {TABLE_HEAD.map((col) => (
                 <th
                   key={col.id}
-                  className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 bg-gray-50 border-b border-gray-200 first:pl-6 last:pr-6"
+                  className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted bg-canvas border-b border-line first:pl-6 last:pr-6"
                 >
                   {col.label ?? ""}
                 </th>
@@ -71,7 +71,7 @@ export function WishlistProductList({ items, onMoveToCart, onDelete }) {
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-gray-200">
+          <tbody className="divide-y divide-line">
             {items?.map((row) => (
               <WishlistProduct
                 key={row.wishlist_id}

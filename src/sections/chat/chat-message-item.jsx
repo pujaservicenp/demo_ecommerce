@@ -117,7 +117,7 @@ export function ChatMessageItem({ message }) {
       <div className={`flex flex-col ${me ? "items-end" : "items-start"}`}>
         {/* INFO (NAME + TIME) */}
         <p
-          className={`text-xs text-gray-400 mb-1 truncate ${me ? "text-right" : "text-left"
+          className={`text-xs text-muted mb-1 truncate ${me ? "text-right" : "text-left"
             }`}
         >
           {!me && `${firstName}, `} {fToNow(timestamp)}
@@ -128,8 +128,8 @@ export function ChatMessageItem({ message }) {
           <div
             className={`px-4 py-2 text-sm rounded-md max-w-[320px] break-words
             ${me
-                ? "bg-blue-100 text-gray-800 rounded-br-sm"
-                : "bg-gray-100 text-gray-800 rounded-bl-sm"
+                ? "bg-primary/10 text-ink rounded-br-sm"
+                : "bg-canvas text-ink rounded-bl-sm"
               }`}
           >
             {text}

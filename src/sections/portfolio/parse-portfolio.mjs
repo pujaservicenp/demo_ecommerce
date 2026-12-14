@@ -25,8 +25,9 @@ export function parsePortfolio(html, assetsDir = "") {
     }
 
     let src = decode(attribute(match[0], "src"));
-    if (src.startsWith("/")) src = assetsDir.replace(/\/$/, "") + src;
-    if (!/^https?:\/\//i.test(src) || seen.has(src)) continue;
+    const local = src.startsWith("/demo/");
+    if (src.startsWith("/") && !local) src = assetsDir.replace(/\/$/, "") + src;
+    if (!(local || /^https?:\/\//i.test(src)) || seen.has(src)) continue;
 
     seen.add(src);
     items.push({ src, category, title: decode(attribute(match[0], "alt")) });

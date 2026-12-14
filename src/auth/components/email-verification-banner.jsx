@@ -170,7 +170,7 @@ export function EmailVerificationBanner() {
     if (!shouldShow) return null;
 
     return (
-        <div className="mb-4 flex items-start justify-between gap-4 rounded-md border border-yellow-200 bg-yellow-50 px-4 py-3 text-yellow-800">
+        <div className="mb-4 flex items-start justify-between gap-4 rounded-md border border-yellow-500/30 bg-yellow-500/10 px-4 py-3 text-yellow-800 dark:text-yellow-300">
             <div className="text-sm leading-relaxed">
                 Please verify your email to access your complete order history and all
                 features.
@@ -181,7 +181,7 @@ export function EmailVerificationBanner() {
                     onClick={handleResendVerification}
                     disabled={!canResend}
                     className={`rounded border px-3 py-1 text-sm transition ${canResend
-                        ? "border-yellow-400 hover:bg-yellow-100"
+                        ? "border-yellow-400 hover:bg-yellow-500/10"
                         : "cursor-not-allowed border-yellow-300 opacity-60"
                         }`}
                 >
@@ -192,7 +192,7 @@ export function EmailVerificationBanner() {
 
                 <button
                     onClick={handleDismiss}
-                    className="rounded p-1 text-yellow-700 hover:bg-yellow-100"
+                    className="rounded p-1 text-yellow-700 dark:text-yellow-300 hover:bg-yellow-500/10"
                     aria-label="close"
                 >
                     <svg

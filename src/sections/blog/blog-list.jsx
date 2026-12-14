@@ -79,7 +79,7 @@ export function BlogList({ blogs, loading }) {
             {Array.from({ length: 8 }).map((_, index) => (
               <button
                 key={index}
-                className="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-300 text-sm transition hover:bg-gray-100"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-line text-sm transition hover:bg-canvas"
               >
                 {index + 1}
               </button>

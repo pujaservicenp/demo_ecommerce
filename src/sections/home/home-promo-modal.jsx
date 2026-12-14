@@ -67,20 +67,20 @@ export function HomePromoModal({
       onClick={goToNext}
     >
       <div
-        className="relative w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-2xl"
+        className="relative w-full max-w-lg overflow-hidden rounded-3xl bg-surface shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         <button
           type="button"
           onClick={goToNext}
           aria-label="Close"
-          className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-gray-700 shadow-md transition hover:bg-white hover:text-gray-900"
+          className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-muted shadow-md transition hover:bg-surface hover:text-ink"
         >
           <CloseIcon className="h-5 w-5" />
         </button>
 
         {popups.length > 1 && (
-          <div className="absolute left-3 top-3 z-10 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-gray-700 shadow-md">
+          <div className="absolute left-3 top-3 z-10 rounded-full bg-surface/90 px-2.5 py-1 text-xs font-medium text-muted shadow-md">
             {currentIndex + 1}/{popups.length}
           </div>
         )}
@@ -99,7 +99,7 @@ export function HomePromoModal({
             <a
               href={currentPopup.link}
               onClick={onClose}
-              className="group flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#D4A983] to-[#B98A5E] px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.15em] text-white shadow-lg shadow-[#B98A5E]/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#B98A5E]/40 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#D4A983]/50 active:translate-y-0"
+              className="group flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-secondary px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.15em] text-white shadow-lg shadow-[#B98A5E]/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#B98A5E]/40 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50 active:translate-y-0"
             >
               {currentPopup?.button_text || "Learn More"}
               <svg

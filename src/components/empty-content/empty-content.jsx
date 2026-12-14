@@ -116,7 +116,7 @@ export function EmptyContent({
       className={clsx(
         "flex flex-col items-center justify-center flex-1 h-full p-5",
         filled &&
-        "rounded-2xl bg-gray-50 border border-dashed border-gray-200",
+        "rounded-2xl bg-canvas border border-dashed border-line",
         className
       )}
       {...other}
@@ -136,7 +136,7 @@ export function EmptyContent({
       {title && (
         <p
           className={clsx(
-            "mt-2 text-center text-lg font-semibold text-gray-400",
+            "mt-2 text-center text-lg font-semibold text-muted",
             slotProps?.title?.className
           )}
           {...slotProps?.title}
@@ -149,7 +149,7 @@ export function EmptyContent({
       {description && (
         <p
           className={clsx(
-            "mt-2 text-center text-sm text-gray-400",
+            "mt-2 text-center text-sm text-muted",
             slotProps?.description?.className
           )}
           {...slotProps?.description}

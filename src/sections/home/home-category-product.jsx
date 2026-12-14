@@ -42,12 +42,12 @@ function CategoryIcon({ index, className = "", size = 28 }) {
 // ----------------------------------------------------------------------
 
 const COLOR_VARIANTS = [
-  { bg: "bg-blue-100", text: "text-blue-600" }, // primary
-  { bg: "bg-purple-100", text: "text-purple-600" }, // secondary
-  { bg: "bg-cyan-100", text: "text-cyan-600" }, // info
-  { bg: "bg-green-100", text: "text-green-600" }, // success
-  { bg: "bg-amber-100", text: "text-amber-600" }, // warning
-  { bg: "bg-red-100", text: "text-red-600" }, // error
+  { bg: "bg-primary/10", text: "text-primary-ink" }, // primary
+  { bg: "bg-primary/10", text: "text-primary-ink" }, // secondary
+  { bg: "bg-primary/10", text: "text-primary-ink" }, // info
+  { bg: "bg-green-500/10", text: "text-green-600 dark:text-green-300" }, // success
+  { bg: "bg-amber-500/10", text: "text-amber-600 dark:text-amber-300" }, // warning
+  { bg: "bg-red-500/10", text: "text-red-600 dark:text-red-300" }, // error
 ];
 
 // ----------------------------------------------------------------------
@@ -81,7 +81,7 @@ function HomeCategoryProductItem({ categoryProduct, index }) {
             <CategoryIcon index={index} className={text} size={28} />
           </div>
 
-          <h2 className="text-[1.1rem] sm:text-[1.25rem] md:text-[1.5rem] font-bold text-gray-900 leading-tight">
+          <h2 className="text-[1.1rem] sm:text-[1.25rem] md:text-[1.5rem] font-bold text-ink leading-tight">
             {name}
           </h2>
         </div>
@@ -89,7 +89,7 @@ function HomeCategoryProductItem({ categoryProduct, index }) {
         {/* Right: View All link */}
         <Link
           href={paths.category}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-700 transition-all duration-300 hover:translate-x-1 hover:text-gray-900"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted transition-all duration-300 hover:translate-x-1 hover:text-ink"
         >
           View All
           <ArrowRightIcon size={16} />

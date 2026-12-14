@@ -1,6 +1,8 @@
 
 import "@/global.css";
 
+import { Caveat, Inter, Plus_Jakarta_Sans } from "next/font/google";
+
 import { CONFIG } from "@/global-config";
 
 import { Snackbar } from "@/components/snackbar";
@@ -18,6 +20,10 @@ import { AuthLayout } from "@/auth/layouts";
 import { MainLayout } from "@/layouts/main";
 
 import { getVendorDetails } from "@/api";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
+const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat", display: "swap" });
 
 export async function generateMetadata() {
   const defaultMetadata = {
@@ -43,7 +49,11 @@ export async function generateMetadata() {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${jakarta.variable} ${caveat.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         {/* Applies the saved theme before the first paint, so dark mode does not flash white */}
         <script

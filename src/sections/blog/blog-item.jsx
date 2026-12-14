@@ -226,7 +226,7 @@ export function BlogItem({ blog, detailsHref }) {
   const { vendor } = useAppSelector((state) => state.vendor);
   const { title, featured_image, created_at, short_description, category, reading_time } = blog || {};
 
-  const primaryColor = vendor?.primary_color || "#1976d2";
+  const primaryColor = "var(--primary)";
 
   return (
     <div
@@ -315,7 +315,7 @@ export function BlogItem({ blog, detailsHref }) {
         {/* Description */}
         {short_description && (
           <p
-            className="text-sm text-gray-500 leading-[1.7] mb-4"
+            className="text-sm text-muted leading-[1.7] mb-4"
             style={{
               display: "-webkit-box",
               WebkitLineClamp: 2,
@@ -331,7 +331,7 @@ export function BlogItem({ blog, detailsHref }) {
         <RouterLink
           href={detailsHref}
           className="inline-flex items-center gap-1 text-sm font-bold no-underline transition-all duration-300 hover:gap-2"
-          style={{ color: primaryColor }}
+          style={{ color: "var(--primary-ink)" }}
         >
           Read Article
           <Iconify icon="solar:arrow-right-bold" width={18} />

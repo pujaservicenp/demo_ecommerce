@@ -61,7 +61,7 @@ export function BrandList({ brands, className = "", ...other }) {
             {selectedBrand && (
                 <button
                     onClick={handleBack}
-                    className="inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                    className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-sm font-medium text-muted transition hover:bg-canvas"
                 >
                     <Iconify icon="eva:arrow-ios-back-fill" />
                     Back to Main Brands
@@ -91,7 +91,7 @@ export function BrandList({ brands, className = "", ...other }) {
             {/* Products */}
             {selectedBrand && !!products?.length && (
                 <>
-                    <h2 className="text-xl font-bold text-gray-900">
+                    <h2 className="text-xl font-bold text-ink">
                         {selectedBrand.brand_name} Products
                     </h2>
 
@@ -124,7 +124,7 @@ function BrandItem({ brand, onClick }) {
     return (
         <div
             onClick={onClick}
-            className="group relative aspect-square cursor-pointer overflow-hidden rounded-3xl bg-gray-100 shadow-sm ring-1 ring-gray-950/5 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-gray-900/20 hover:ring-gray-950/10"
+            className="group relative aspect-square cursor-pointer overflow-hidden rounded-3xl bg-canvas shadow-sm ring-1 ring-line/5 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-gray-900/20 hover:ring-line/10"
         >
             {/* Brand image */}
             <img

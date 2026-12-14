@@ -55,8 +55,8 @@ export function RHFSlider({ name, helperText, slotProps, ...other }) {
                 field.onChange(Number(e.target.value))
               }
               className={[
-                "w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer",
-                "accent-blue-600",
+                "w-full h-2 bg-line rounded-lg appearance-none cursor-pointer",
+                "accent-primary",
                 "focus:outline-none",
                 slotProps?.className || "",
               ].join(" ")}
@@ -64,7 +64,7 @@ export function RHFSlider({ name, helperText, slotProps, ...other }) {
             />
 
             {/* VALUE DISPLAY (like MUI valueLabelDisplay="auto") */}
-            <div className="mt-1 text-xs text-gray-600">
+            <div className="mt-1 text-xs text-muted">
               Value: {value}
             </div>
 
@@ -73,7 +73,7 @@ export function RHFSlider({ name, helperText, slotProps, ...other }) {
               <p
                 className={[
                   "mt-1 text-xs",
-                  error?.message ? "text-red-500" : "text-gray-500",
+                  error?.message ? "text-red-500" : "text-muted",
                 ].join(" ")}
                 {...slotProps?.helperText}
               >

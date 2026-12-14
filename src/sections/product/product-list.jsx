@@ -109,8 +109,8 @@ export function ProductList({ products = [], loading, pagination, onPageChange, 
               onClick={() => handlePageChange(page)}
               className={`mx-1 w-5 h-5 rounded-full text-sm font-medium transition-colors
                 ${page === pagination.current_page
-                  ? "bg-gray-900 text-white"
-                  : "text-gray-600 hover:bg-gray-100"
+                  ? "bg-primary text-on-primary"
+                  : "text-muted hover:bg-canvas"
                 }`}
             >
               {page}

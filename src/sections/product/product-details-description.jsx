@@ -62,7 +62,7 @@ export function ProductDetailsDescription({ description, className = '' }) {
 
   if (!hasContent) {
     return (
-      <p className="py-6 text-center text-sm text-gray-500">
+      <p className="py-6 text-center text-sm text-muted">
         No description available for this product.
       </p>
     );

@@ -95,14 +95,14 @@ export function HomeTestimonials() {
             <div className="mb-3 flex items-center justify-between">
                 {/* Left */}
                 <div className="flex items-center gap-2">
-                    <span className="flex items-center justify-center rounded-2xl bg-green-100 p-3">
+                    <span className="flex items-center justify-center rounded-2xl bg-green-500/10 p-3">
                         <ChatLikeIcon size={24} />
                     </span>
                     <div className="flex flex-col">
                         <h2 className="text-2xl font-bold" style={{ color: primaryColor }}>
                             What Our Customers Say
                         </h2>
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm text-muted">
                             What our customers say
                         </p>
                     </div>
@@ -114,7 +114,7 @@ export function HomeTestimonials() {
                         type="button"
                         onClick={() => emblaApi?.scrollPrev()}
                         disabled={!prevEnabled}
-                        className="flex h-7 w-7 items-center justify-center rounded-full border border-gray-200 shadow-xl hover:bg-gray-50 disabled:opacity-50"
+                        className="flex h-7 w-7 items-center justify-center rounded-full border border-line shadow-xl hover:bg-canvas disabled:opacity-50"
                     >
                         <ChevronLeftIcon size={16} />
                     </button>
@@ -122,7 +122,7 @@ export function HomeTestimonials() {
                         type="button"
                         onClick={() => emblaApi?.scrollNext()}
                         disabled={!nextEnabled}
-                        className="flex h-7 w-7 items-center justify-center rounded-full border border-gray-200 shadow-lg hover:bg-gray-50 disabled:opacity-50"
+                        className="flex h-7 w-7 items-center justify-center rounded-full border border-line shadow-lg hover:bg-canvas disabled:opacity-50"
                     >
                         <ChevronRightIcon size={16} />
                     </button>
@@ -160,7 +160,7 @@ function TestimonialCard({ testimonial, primaryColor }) {
         .toUpperCase() || "👤";
 
     return (
-        <div className="relative flex h-full flex-col overflow-visible rounded-3xl border border-gray-100 bg-white p-4 shadow-sm">
+        <div className="relative flex h-full flex-col overflow-visible rounded-3xl border border-line bg-surface p-4 shadow-sm">
             {/* Quote badge */}
             <div
                 className="absolute -top-4 left-4 z-50 flex h-10 w-10 items-center justify-center rounded-full text-white"
@@ -179,7 +179,7 @@ function TestimonialCard({ testimonial, primaryColor }) {
             </div>
 
             {/* Comment */}
-            <div className="mb-1 flex-1 italic text-gray-600">
+            <div className="mb-1 flex-1 italic text-muted">
                 <Markdown>{comment}</Markdown>
             </div>
 
@@ -202,7 +202,7 @@ function TestimonialCard({ testimonial, primaryColor }) {
                     </div>
                 )}
                 <div>
-                    <h4 className="text-sm font-bold text-gray-800">{name}</h4>
+                    <h4 className="text-sm font-bold text-ink">{name}</h4>
                     <span className="mt-1 flex items-center text-[10px] font-bold text-green-500">
                         <span className="mr-1">✓</span> {designation}
                     </span>

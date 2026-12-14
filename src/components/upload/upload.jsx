@@ -183,10 +183,10 @@ export function Upload({
         {...getRootProps()}
         className={mergeClasses([
           "relative overflow-hidden rounded-lg border border-dashed p-5 outline-none transition-all",
-          "cursor-pointer bg-gray-500/10",
+          "cursor-pointer bg-muted/10",
           hasError
             ? "border-red-500 bg-red-500/10 text-red-500"
-            : "border-gray-300",
+            : "border-line",
           isDragActive && "opacity-70",
           disabled && "pointer-events-none opacity-50",
           hasFile && "py-[28%] px-0",
@@ -212,7 +212,7 @@ export function Upload({
         <p
           className={mergeClasses([
             "mx-2 mt-1 text-sm",
-            error ? "text-red-500" : "text-gray-500",
+            error ? "text-red-500" : "text-muted",
           ])}
         >
           {helperText}
@@ -241,7 +241,7 @@ export function Upload({
                 <button
                   type="button"
                   onClick={onRemoveAll}
-                  className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium hover:bg-gray-100"
+                  className="rounded-md border border-line px-3 py-1.5 text-sm font-medium hover:bg-canvas"
                 >
                   Remove all
                 </button>

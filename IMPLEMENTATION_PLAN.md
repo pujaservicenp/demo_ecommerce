@@ -41,11 +41,11 @@ Keep the stack. Additions:
 
 | Library | Use | Licence |
 |---------|-----|---------|
-| `lenis` | Smooth scrolling, desktop only | MIT |
 | `lucide-react` | One icon set for new components | ISC |
 | `react-colorful` | Admin colour picker | MIT |
 | `@playwright/test`, `@axe-core/playwright` (dev) | Screenshots and accessibility checks | Apache-2.0, MPL-2.0 (test only, not shipped) |
 
+- **Lenis: tried and removed.** It stopped the page short of the bottom and felt laggy. Native scrolling is used.
 - **GSAP: not added.** framer-motion covers the list, and GSAP has its own licence rather than an open-source one.
 - **shadcn/ui: not added as a whole.** Headless UI is already installed and covers dialogs and menus.
 - **Fonts** (self-hosted with `next/font`, all OFL): Plus Jakarta Sans for headings, Inter for body, Caveat for small highlights.

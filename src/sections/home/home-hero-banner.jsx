@@ -48,21 +48,21 @@ export function HomeHeroBanner({ sliders }) {
       >
         {slidesData.map((slide, index) => (
           <SwiperSlide key={index}>
-            <div className="relative flex flex-col lg:flex-row items-stretch rounded-[2.5rem] bg-[#fcfaf8] min-h-auto lg:min-h-[500px] shadow-sm">
+            <div className="relative flex flex-col lg:flex-row items-stretch rounded-[2.5rem] bg-canvas min-h-auto lg:min-h-[500px] shadow-sm">
 
               {/* Text Section (Left) */}
               <div className="w-full lg:w-5/12 hidden lg:flex min-w-0 flex-col justify-center p-8 md:p-12 lg:p-20 relative z-10">
-                <span className="inline-block text-xs md:text-sm font-semibold tracking-[0.25em] uppercase mb-6 text-gray-500">
+                <span className="inline-block text-xs md:text-sm font-semibold tracking-[0.25em] uppercase mb-6 text-muted">
                   {appName}
                 </span>
 
                 <h2
-                  className="text-4xl md:text-5xl lg:text-5xl font-bold tracking-tight leading-[1.15] mb-6 text-gray-900 break-words"
+                  className="text-4xl md:text-5xl lg:text-5xl font-bold tracking-tight leading-[1.15] mb-6 text-ink break-words"
                   dangerouslySetInnerHTML={{ __html: normalizeSpaces(slide.title) }}
                 />
 
                 <div
-                  className="text-base md:text-lg font-light mb-10 text-gray-600 leading-relaxed max-w-md break-words"
+                  className="text-base md:text-lg font-light mb-10 text-muted leading-relaxed max-w-md break-words"
                   dangerouslySetInnerHTML={{ __html: normalizeSpaces(slide.description) }}
                 />
 
@@ -76,9 +76,9 @@ export function HomeHeroBanner({ sliders }) {
                   </Link>
                   <Link
                     href={paths.category}
-                    className="group px-6 py-4 rounded-full text-sm font-medium tracking-wide text-gray-900 transition-all duration-300 flex items-center"
+                    className="group px-6 py-4 rounded-full text-sm font-medium tracking-wide text-ink transition-all duration-300 flex items-center"
                   >
-                    <span className="border-b border-gray-300 pb-1 group-hover:border-gray-900 transition-colors">
+                    <span className="border-b border-line pb-1 group-hover:border-primary transition-colors">
                       Explore All
                     </span>
                   </Link>

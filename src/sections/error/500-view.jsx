@@ -22,7 +22,7 @@ export function View500() {
 
           {/* Description */}
           <m.div variants={varBounce("in")}>
-            <p className="text-gray-500 text-sm md:text-base mb-6">
+            <p className="text-muted text-sm md:text-base mb-6">
               There was an error, please try again later.
             </p>
           </m.div>
@@ -37,7 +37,7 @@ export function View500() {
           {/* Button */}
           <m.div variants={varBounce("in")}>
             <RouterLink href="/">
-              <button className="px-6 py-3 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition">
+              <button className="px-6 py-3 rounded-lg bg-primary text-on-primary font-medium hover:brightness-110 transition">
                 Go to home
               </button>
             </RouterLink>

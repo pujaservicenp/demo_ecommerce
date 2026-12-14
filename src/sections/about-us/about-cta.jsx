@@ -179,10 +179,10 @@ export function AboutCta() {
   );
 
   const primaryColor =
-    vendor?.primary_color || "#2563eb";
+    "var(--primary)";
 
   const secondaryColor =
-    vendor?.secondary_color || "#7c3aed";
+    "var(--secondary)";
 
   return (
     <section className="pt-4 py-6 md:py-10 lg:mb-10 mb-5">
@@ -278,7 +278,7 @@ export function AboutCta() {
               {/* Secondary Button */}
               <Link
                 href={paths.auth.signUp}
-                className="rounded-2xl border-2 border-white px-3 py-2 text-sm font-bold text-white transition-all duration-300"
+                className="rounded-2xl border-2 border-line px-3 py-2 text-sm font-bold text-white transition-all duration-300"
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform =
                     "translateY(-2px)";

@@ -271,18 +271,18 @@ export function PaymentResultView({ resultType }) {
                 <div className="mx-auto max-w-md px-4 text-center">
                     <Iconify
                         icon="solar:lock-keyhole-bold"
-                        className="mx-auto mb-4 h-12 w-12 text-gray-400"
+                        className="mx-auto mb-4 h-12 w-12 text-muted"
                     />
-                    <h1 className="mb-2 text-xl font-semibold text-gray-900">
+                    <h1 className="mb-2 text-xl font-semibold text-ink">
                         Sign in to view this payment
                     </h1>
-                    <p className="mb-6 text-sm text-gray-500">
+                    <p className="mb-6 text-sm text-muted">
                         We need to confirm it's your order before showing the payment
                         result.
                     </p>
                     <RouterLink
                         href={paths.auth.signIn}
-                        className="inline-flex items-center justify-center rounded-xl bg-gray-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-gray-700"
+                        className="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-on-primary hover:bg-gray-700"
                     >
                         Sign in
                     </RouterLink>
@@ -297,18 +297,18 @@ export function PaymentResultView({ resultType }) {
                 <div className="mx-auto max-w-md px-4 text-center">
                     <Iconify
                         icon="solar:question-circle-bold"
-                        className="mx-auto mb-4 h-12 w-12 text-gray-400"
+                        className="mx-auto mb-4 h-12 w-12 text-muted"
                     />
-                    <h1 className="mb-2 text-xl font-semibold text-gray-900">
+                    <h1 className="mb-2 text-xl font-semibold text-ink">
                         We couldn't find this payment
                     </h1>
-                    <p className="mb-6 text-sm text-gray-500">
+                    <p className="mb-6 text-sm text-muted">
                         {callbackReason ||
                             "This link is missing order details. Check your order history instead."}
                     </p>
                     <RouterLink
                         href={paths.order.root}
-                        className="inline-flex items-center justify-center rounded-xl bg-gray-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-gray-700"
+                        className="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-on-primary hover:bg-gray-700"
                     >
                         View order history
                     </RouterLink>
@@ -323,7 +323,7 @@ export function PaymentResultView({ resultType }) {
     return (
         <div className="py-16">
             <div className="mx-auto max-w-md px-4">
-                <div className="rounded-2xl border border-gray-100 bg-white p-8 text-center shadow-sm">
+                <div className="rounded-2xl border border-line bg-surface p-8 text-center shadow-sm">
                     <div
                         className={[
                             "mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full",
@@ -333,11 +333,11 @@ export function PaymentResultView({ resultType }) {
                         <Iconify icon={content.icon} className="h-8 w-8" />
                     </div>
 
-                    <h1 className="mb-2 text-xl font-semibold text-gray-900">
+                    <h1 className="mb-2 text-xl font-semibold text-ink">
                         {isLoading && !result ? "Confirming your payment..." : content.title}
                     </h1>
 
-                    <p className="mb-6 text-sm text-gray-500">
+                    <p className="mb-6 text-sm text-muted">
                         {isLoading && !result
                             ? `eSewa redirected you to the ${resultType === "success" ? "success" : "failure"
                             } page — we're verifying the real status with the server before showing a result.`
@@ -345,7 +345,7 @@ export function PaymentResultView({ resultType }) {
                     </p>
 
                     {errorMessage && (
-                        <div className="mb-6 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">
+                        <div className="mb-6 rounded-lg bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-300">
                             {errorMessage}
                         </div>
                     )}
@@ -354,7 +354,7 @@ export function PaymentResultView({ resultType }) {
                         {orderId && (
                             <RouterLink
                                 href={paths.order.details(orderId)}
-                                className="inline-flex items-center justify-center rounded-xl bg-gray-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-gray-700"
+                                className="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-on-primary hover:bg-gray-700"
                             >
                                 View order
                             </RouterLink>
@@ -366,7 +366,7 @@ export function PaymentResultView({ resultType }) {
                                     type="button"
                                     onClick={handleRetryPayment}
                                     disabled={isRetrying}
-                                    className="inline-flex items-center justify-center rounded-xl border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-60"
+                                    className="inline-flex items-center justify-center rounded-xl border border-line px-5 py-2.5 text-sm font-medium text-muted hover:bg-canvas disabled:opacity-60"
                                 >
                                     {isRetrying ? "Starting new payment..." : "Retry payment"}
                                 </button>
@@ -379,7 +379,7 @@ export function PaymentResultView({ resultType }) {
                                     type="button"
                                     onClick={handleManualCheck}
                                     disabled={isLoading}
-                                    className="inline-flex items-center justify-center rounded-xl border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-60"
+                                    className="inline-flex items-center justify-center rounded-xl border border-line px-5 py-2.5 text-sm font-medium text-muted hover:bg-canvas disabled:opacity-60"
                                 >
                                     {isLoading ? "Checking..." : "Check payment status"}
                                 </button>
@@ -388,7 +388,7 @@ export function PaymentResultView({ resultType }) {
                         {!orderId && (
                             <RouterLink
                                 href={paths.order.root}
-                                className="inline-flex items-center justify-center rounded-xl border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                                className="inline-flex items-center justify-center rounded-xl border border-line px-5 py-2.5 text-sm font-medium text-muted hover:bg-canvas"
                             >
                                 View order history
                             </RouterLink>
