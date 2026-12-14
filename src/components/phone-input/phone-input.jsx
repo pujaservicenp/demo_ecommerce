@@ -235,7 +235,7 @@ export const PhoneInput = forwardRef((props, ref) => {
           onChange={(e) => onChange?.(e.target.value)}
           placeholder={placeholder ?? "Enter phone number"}
           className={`w-full border rounded-md px-3 py-2 text-sm outline-none
-            focus:ring-2 focus:ring-blue-500
+            focus:ring-2 focus:ring-primary
             ${!disableSelect ? "pl-[90px]" : ""}
           `}
           {...other}

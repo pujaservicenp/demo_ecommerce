@@ -48,17 +48,17 @@ export function ConfirmDialog({
       />
 
       {/* Dialog */}
-      <div className="relative w-full max-w-xs mx-4 overflow-hidden rounded-[4px] bg-white shadow-[0px_11px_15px_-7px_rgba(0,0,0,0.2),0px_24px_38px_3px_rgba(0,0,0,0.14),0px_9px_46px_8px_rgba(0,0,0,0.12)]">
+      <div className="relative w-full max-w-xs mx-4 overflow-hidden rounded-[4px] bg-surface shadow-[0px_11px_15px_-7px_rgba(0,0,0,0.2),0px_24px_38px_3px_rgba(0,0,0,0.14),0px_9px_46px_8px_rgba(0,0,0,0.12)]">
         {/* Title */}
         <div className="px-6 pt-5 pb-2">
-          <h2 className="text-xl font-medium text-gray-900">
+          <h2 className="text-xl font-medium text-ink">
             {title}
           </h2>
         </div>
 
         {/* Content */}
         {content && (
-          <div className="px-6 pb-5 text-sm text-gray-700">
+          <div className="px-6 pb-5 text-sm text-muted">
             {content}
           </div>
         )}
@@ -72,7 +72,7 @@ export function ConfirmDialog({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center justify-center rounded-md border border-gray-300 px-4 py-[6px] text-sm font-medium text-gray-700 transition hover:bg-gray-100"
+            className="inline-flex items-center justify-center rounded-md border border-line px-4 py-[6px] text-sm font-medium text-muted transition hover:bg-canvas"
           >
             Cancel
           </button>

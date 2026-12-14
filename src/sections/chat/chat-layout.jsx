@@ -73,7 +73,7 @@
 export function ChatLayout({ slots = {}, sx = "", ...other }) {
   return (
     <div
-      className={`flex flex-1 min-h-0 relative rounded-2xl bg-white shadow-md ${sx}`}
+      className={`flex flex-1 min-h-0 relative rounded-2xl bg-surface shadow-md ${sx}`}
       {...other}
     >
       {/* NAV */}
@@ -84,7 +84,7 @@ export function ChatLayout({ slots = {}, sx = "", ...other }) {
       {/* MAIN CONTAINER */}
       <div className="flex flex-col flex-1 min-w-0">
         {/* HEADER */}
-        <div className="flex items-center h-[72px] flex-shrink-0 px-2 pl-10 border-b border-gray-200">
+        <div className="flex items-center h-[72px] flex-shrink-0 px-2 pl-10 border-b border-line">
           {slots.header}
         </div>
 

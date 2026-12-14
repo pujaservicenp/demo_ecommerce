@@ -63,7 +63,7 @@ export function PaymentMethodSelector({ value, onChange, vendor }) {
 
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-sm font-semibold text-gray-900">
+      <span className="text-sm font-semibold text-ink">
         Payment Method
       </span>
 
@@ -71,7 +71,7 @@ export function PaymentMethodSelector({ value, onChange, vendor }) {
         {availableOptions.map((option) => {
           const isSelected = value === option.value;
           // COD has no gateway branding, so it follows the vendor's theme
-          const accentColor = option.accentColor || vendor?.primary_color || "#111827";
+          const accentColor = option.accentColor || "var(--primary)";
 
           return (
             <button
@@ -82,19 +82,19 @@ export function PaymentMethodSelector({ value, onChange, vendor }) {
               className={[
                 "group flex items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-all duration-150",
                 isSelected
-                  ? "bg-gray-50 shadow-sm"
-                  : "border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50/60",
+                  ? "bg-canvas shadow-sm"
+                  : "border-line bg-surface hover:border-line hover:bg-canvas/60",
               ].join(" ")}
               style={isSelected ? { borderColor: accentColor } : undefined}
             >
               <span
                 className={[
                   "flex h-10 w-20 shrink-0 items-center justify-center rounded-lg  transition-colors",
-                  option.image ? "bg-white" : "border-transparent",
+                  option.image ? "bg-surface" : "border-transparent",
                   !option.image &&
                   (isSelected
                     ? "text-white"
-                    : "bg-gray-100 text-gray-500 group-hover:text-gray-700"),
+                    : "bg-canvas text-muted group-hover:text-muted"),
                 ].join(" ")}
                 style={!option.image && isSelected ? { backgroundColor: accentColor } : undefined}
               >
@@ -123,10 +123,10 @@ export function PaymentMethodSelector({ value, onChange, vendor }) {
               </span>
 
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-medium text-gray-900">
+                <span className="block text-sm font-medium text-ink">
                   {option.label}
                 </span>
-                <span className="block truncate text-xs text-gray-500">
+                <span className="block truncate text-xs text-muted">
                   {option.description}
                 </span>
               </span>
@@ -134,7 +134,7 @@ export function PaymentMethodSelector({ value, onChange, vendor }) {
               <span
                 className={[
                   "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors",
-                  !isSelected && "border-gray-300",
+                  !isSelected && "border-line",
                 ].join(" ")}
                 style={
                   isSelected
@@ -143,7 +143,7 @@ export function PaymentMethodSelector({ value, onChange, vendor }) {
                 }
               >
                 {isSelected && (
-                  <span className="h-2 w-2 rounded-full bg-white" />
+                  <span className="h-2 w-2 rounded-full bg-surface" />
                 )}
               </span>
             </button>
@@ -298,7 +298,7 @@ export function CartSummary({
     extractDiscountCode(discount?.code);
 
   return (
-    <div className="bg-white rounded-xl shadow-sm mb-1 pb-3">
+    <div className="bg-surface rounded-xl shadow-sm mb-1 pb-3">
       {/* Card Header */}
       <div className="p-3">
         <h6 className="text-base font-semibold">Order summary</h6>
@@ -309,13 +309,13 @@ export function CartSummary({
 
         {/* Sub Total */}
         <div className="flex items-center">
-          <span className="flex-1 text-sm text-gray-500">Sub Total</span>
+          <span className="flex-1 text-sm text-muted">Sub Total</span>
           <span className="text-sm font-semibold">{fCurrency(subtotalAmount)}</span>
         </div>
 
         {/* Discount */}
         <div className="flex items-center">
-          <span className="flex-1 text-sm text-gray-500">Discount</span>
+          <span className="flex-1 text-sm text-muted">Discount</span>
           <span className="text-sm font-semibold">
             {discountAmount ? fCurrency(-discountAmount) : "-"}
           </span>
@@ -324,7 +324,7 @@ export function CartSummary({
         {/* Tax */}
         {calculation?.tax?.applied && (
           <div className="flex items-center">
-            <span className="flex-1 text-sm text-gray-500">
+            <span className="flex-1 text-sm text-muted">
               {calculation.tax.tax_name} ({calculation.tax.percentage}%)
               {calculation.tax.price_includes_tax ? " (Included)" : ""}
             </span>
@@ -337,7 +337,7 @@ export function CartSummary({
         {/* Shipping */}
         {isAddressSelected && (
           <div className="flex items-center">
-            <span className="flex-1 text-sm text-gray-500">Shipping</span>
+            <span className="flex-1 text-sm text-muted">Shipping</span>
             <span className="text-sm font-semibold">
               {shippingAmount || fCurrency(shippingAmount)}
             </span>
@@ -347,12 +347,12 @@ export function CartSummary({
         {/* Flash Sale */}
         {calculation?.flash_sale?.has_flash_sale_items &&
           calculation?.flash_sale?.total_flash_sale_savings > 0 && (
-            <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-red-50 border border-dashed border-red-500">
-              <Iconify icon="solar:fire-bold" className="w-5 h-5 text-red-600 shrink-0" />
-              <span className="flex-1 text-sm font-semibold text-red-800">
+            <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-red-500/10 border border-dashed border-red-500">
+              <Iconify icon="solar:fire-bold" className="w-5 h-5 text-red-600 dark:text-red-300 shrink-0" />
+              <span className="flex-1 text-sm font-semibold text-red-800 dark:text-red-300">
                 Flash Sale Savings
               </span>
-              <span className="text-sm font-bold text-red-600">
+              <span className="text-sm font-bold text-red-600 dark:text-red-300">
                 {fCurrency(calculation.flash_sale.total_flash_sale_savings)}
               </span>
             </div>
@@ -360,19 +360,19 @@ export function CartSummary({
 
         {/* Automatic product discounts */}
         {automaticSavings > 0 && (
-          <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-green-50 border border-dashed border-green-500">
-            <Iconify icon="solar:tag-price-bold" className="w-5 h-5 text-green-600 shrink-0" />
-            <span className="flex-1 text-sm font-semibold text-green-800">
+          <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-green-500/10 border border-dashed border-green-500">
+            <Iconify icon="solar:tag-price-bold" className="w-5 h-5 text-green-600 dark:text-green-300 shrink-0" />
+            <span className="flex-1 text-sm font-semibold text-green-800 dark:text-green-300">
               Product Discount Savings
             </span>
-            <span className="text-sm font-bold text-green-600">
+            <span className="text-sm font-bold text-green-600 dark:text-green-300">
               {fCurrency(automaticSavings)}
             </span>
           </div>
         )}
 
         {/* Divider */}
-        <div className="border-t border-dashed border-gray-300" />
+        <div className="border-t border-dashed border-line" />
 
         {/* Payment Method — chosen on the billing step only, not the cart page */}
         {typeof onPaymentMethodChange === "function" &&
@@ -383,9 +383,9 @@ export function CartSummary({
               vendor={vendor}
             />
           ) : (
-            <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-green-50 border border-dashed border-green-500">
-              <Iconify icon="solar:wallet-money-bold" className="w-6 h-6 text-green-600 shrink-0" />
-              <span className="text-sm font-semibold text-green-800">
+            <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-green-500/10 border border-dashed border-green-500">
+              <Iconify icon="solar:wallet-money-bold" className="w-6 h-6 text-green-600 dark:text-green-300 shrink-0" />
+              <span className="text-sm font-semibold text-green-800 dark:text-green-300">
                 Cash on Delivery
               </span>
             </div>
@@ -394,7 +394,7 @@ export function CartSummary({
         {/* Total */}
         <div className="flex items-center">
           <span className="flex-1 text-md font-bold">Total</span>
-          <span className="text-md font-bold text-red-700">
+          <span className="text-md font-bold text-red-700 dark:text-red-300">
             {fCurrency(totalAmount)}
           </span>
         </div>
@@ -405,12 +405,12 @@ export function CartSummary({
             {appliedDiscountCode ? (
               <div className="flex flex-col gap-2">
                 {/* Success Alert */}
-                <div className="flex items-start gap-2 px-3 py-2.5 rounded-lg bg-green-50 border border-green-200">
+                <div className="flex items-start gap-2 px-3 py-2.5 rounded-lg bg-green-500/10 border border-green-500/30">
                   <Iconify
                     icon="eva:checkmark-circle-2-fill"
-                    className="w-5 h-5 text-green-600 shrink-0 mt-0.5"
+                    className="w-5 h-5 text-green-600 dark:text-green-300 shrink-0 mt-0.5"
                   />
-                  <div className="flex-1 text-sm text-green-800">
+                  <div className="flex-1 text-sm text-green-800 dark:text-green-300">
                     Discount code &quot;{appliedDiscountCode}&quot; applied!
                     {discountAmount > 0 && (
                       <p className="text-xs mt-0.5">
@@ -420,7 +420,7 @@ export function CartSummary({
                   </div>
                   <button
                     onClick={handleRemoveDiscount}
-                    className="text-xs font-medium text-green-800 hover:text-green-900 underline shrink-0"
+                    className="text-xs font-medium text-green-800 dark:text-green-300 hover:text-green-900 underline shrink-0"
                   >
                     Remove
                   </button>
@@ -429,14 +429,14 @@ export function CartSummary({
                 {/* Discount applies to product */}
                 {calculation?.discount_code?.applies_to === "product" &&
                   calculation?.discount_info?.target && (
-                    <div className="flex items-center gap-3 p-3 rounded-lg bg-gray-100">
+                    <div className="flex items-center gap-3 p-3 rounded-lg bg-canvas">
                       <Iconify
                         icon="solar:tag-price-bold"
-                        className="w-4 h-4 text-green-600 shrink-0"
+                        className="w-4 h-4 text-green-600 dark:text-green-300 shrink-0"
                       />
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-muted">
                         Discount applied on{" "}
-                        <span className="font-bold text-gray-800">
+                        <span className="font-bold text-ink">
                           {calculation.discount_info.target.name}
                         </span>{" "}
                         ({fCurrency(discountAmount)} off)
@@ -446,12 +446,12 @@ export function CartSummary({
 
                 {/* Discount applies to category */}
                 {calculation?.discount_code?.applies_to === "category" && (
-                  <div className="flex items-center gap-3 p-3 rounded-lg bg-gray-100">
+                  <div className="flex items-center gap-3 p-3 rounded-lg bg-canvas">
                     <Iconify
                       icon="solar:tag-price-bold"
-                      className="w-4 h-4 text-green-600 shrink-0"
+                      className="w-4 h-4 text-green-600 dark:text-green-300 shrink-0"
                     />
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-muted">
                       Discount applied on category items (
                       {fCurrency(discountAmount)} off)
                     </p>
@@ -477,7 +477,7 @@ export function CartSummary({
                           <button
                             type="submit"
                             disabled={isSubmitting || isCalculating}
-                            className="px-3 py-1.5 text-sm font-medium bg-black text-white rounded-lg hover:bg-[#d6ad89]! pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                            className="px-3 py-1.5 text-sm font-medium bg-primary text-on-primary rounded-lg hover:brightness-110! pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                           >
                             {isSubmitting || isCalculating ? (
                               <span className="flex items-center gap-1">

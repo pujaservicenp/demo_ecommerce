@@ -265,7 +265,7 @@ export function CountrySelect({
     <div ref={containerRef} className="w-full relative">
       {/* Label */}
       {label && (
-        <label className="block text-sm font-medium mb-1 text-gray-700">
+        <label className="block text-sm font-medium mb-1 text-muted">
           {label}
         </label>
       )}
@@ -273,7 +273,7 @@ export function CountrySelect({
       {/* Input */}
       <div
         onClick={() => setOpen(true)}
-        className="flex flex-wrap items-center gap-2 w-full min-h-[44px] px-3 py-2 border border-gray-300 rounded-xl cursor-text focus-within:ring-2 focus-within:ring-black"
+        className="flex flex-wrap items-center gap-2 w-full min-h-[44px] px-3 py-2 border border-line rounded-xl cursor-text focus-within:ring-2 focus-within:ring-black"
       >
         {multiple && value?.length > 0 ? (
           value.map((v) => {
@@ -281,7 +281,7 @@ export function CountrySelect({
             return (
               <span
                 key={v}
-                className="flex items-center gap-1 px-2 py-1 bg-gray-100 rounded-lg text-sm"
+                className="flex items-center gap-1 px-2 py-1 bg-canvas rounded-lg text-sm"
               >
                 <FlagIcon code={c.code} className="w-4 h-4 rounded-full" />
                 {c.label}
@@ -290,7 +290,7 @@ export function CountrySelect({
                     e.stopPropagation();
                     toggleValue(v);
                   }}
-                  className="ml-1 text-gray-500 hover:text-red-500"
+                  className="ml-1 text-muted hover:text-red-500"
                 >
                   ×
                 </button>
@@ -298,7 +298,7 @@ export function CountrySelect({
             );
           })
         ) : (
-          <span className="text-gray-400">
+          <span className="text-muted">
             {value ? getCountry(value).label : placeholder}
           </span>
         )}
@@ -306,7 +306,7 @@ export function CountrySelect({
 
       {/* Dropdown */}
       {open && (
-        <div className="absolute z-50 mt-2 w-full bg-white border border-gray-200 rounded-xl shadow-lg max-h-60 overflow-auto">
+        <div className="absolute z-50 mt-2 w-full bg-surface border border-line rounded-xl shadow-lg max-h-60 overflow-auto">
           {/* Search */}
           <input
             value={query}
@@ -326,8 +326,8 @@ export function CountrySelect({
                   key={opt}
                   onClick={() => toggleValue(opt)}
                   className={clsx(
-                    'flex items-center gap-2 px-3 py-2 cursor-pointer text-sm hover:bg-gray-100',
-                    active && 'bg-gray-100 font-medium'
+                    'flex items-center gap-2 px-3 py-2 cursor-pointer text-sm hover:bg-canvas',
+                    active && 'bg-canvas font-medium'
                   )}
                 >
                   <FlagIcon
@@ -339,14 +339,14 @@ export function CountrySelect({
                   </span>
 
                   {active && (
-                    <span className="text-green-600 text-xs">✓</span>
+                    <span className="text-green-600 dark:text-green-300 text-xs">✓</span>
                   )}
                 </li>
               );
             })}
 
             {filteredOptions.length === 0 && (
-              <li className="px-3 py-2 text-sm text-gray-400">
+              <li className="px-3 py-2 text-sm text-muted">
                 No results found
               </li>
             )}

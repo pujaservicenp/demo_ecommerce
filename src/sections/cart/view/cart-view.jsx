@@ -8,6 +8,7 @@ import { getProfileRequest } from "@/redux/actions";
 import { CartOverview } from "../cart-overview";
 import { CartSteps } from "../cart-steps";
 import { CartBillingAddress } from "../cart-billing-address";
+import { PageHero } from "@/components/page-hero";
 
 // ----------------------------------------------------------------------
 
@@ -27,9 +28,7 @@ export function CartView() {
 
   return (
     <div className="container max-w-7xl mx-auto mt-0 mb-20">
-      <h1 className="text-lg sm:text-xl md:text-2xl my-0 md:my-10 font-bold">
-        Cart
-      </h1>
+      <PageHero eyebrow="Almost there" title="Your Cart" description="Check your items and quantities before you order." />
 
       {/* <div className="flex justify-start">
         <div className="w-full md:w-2/3">

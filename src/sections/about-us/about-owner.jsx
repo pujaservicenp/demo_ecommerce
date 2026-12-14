@@ -34,10 +34,10 @@ export function AboutOwner() {
   const appName = vendor?.vendor_name || CONFIG.appName;
 
   const primaryColor =
-    vendor?.primary_color || "#2563eb";
+    "var(--primary)";
 
   const secondaryColor =
-    vendor?.secondary_color || "#7c3aed";
+    "var(--secondary)";
 
   // If no messages, don't render the section
   if (!messages.length) return null;
@@ -78,11 +78,11 @@ export function AboutOwner() {
                         <img
                           src={person.featured_image}
                           alt={person.name}
-                          className="h-[220px] w-[220px] rounded-full border-4 border-white object-cover md:h-[280px] md:w-[280px]"
+                          className="h-[220px] w-[220px] rounded-full border-4 border-line object-cover md:h-[280px] md:w-[280px]"
                         />
                       ) : (
                         <div
-                          className="flex h-[220px] w-[220px] items-center justify-center rounded-full border-4 border-white bg-white text-5xl font-extrabold md:h-[280px] md:w-[280px] md:text-7xl"
+                          className="flex h-[220px] w-[220px] items-center justify-center rounded-full border-4 border-line bg-surface text-5xl font-extrabold md:h-[280px] md:w-[280px] md:text-7xl"
                           style={{
                             color: primaryColor,
                           }}
@@ -94,7 +94,7 @@ export function AboutOwner() {
 
                     {/* Floating Icon 1 */}
                     <div
-                      className={`absolute top-[10%] animate-float rounded-xl bg-white p-3 shadow-xl ${isReversed
+                      className={`absolute top-[10%] animate-float rounded-xl bg-surface p-3 shadow-xl ${isReversed
                         ? "right-[10%]"
                         : "left-[10%]"
                         }`}
@@ -108,7 +108,7 @@ export function AboutOwner() {
 
                     {/* Floating Icon 2 */}
                     <div
-                      className={`absolute bottom-[15%] animate-float-delay rounded-xl bg-white p-3 shadow-xl ${isReversed
+                      className={`absolute bottom-[15%] animate-float-delay rounded-xl bg-surface p-3 shadow-xl ${isReversed
                         ? "left-[5%]"
                         : "right-[5%]"
                         }`}
@@ -122,7 +122,7 @@ export function AboutOwner() {
 
                     {/* Floating Icon 3 */}
                     <div
-                      className={`absolute top-[60%] animate-float-slow rounded-xl bg-white p-3 shadow-xl ${isReversed
+                      className={`absolute top-[60%] animate-float-slow rounded-xl bg-surface p-3 shadow-xl ${isReversed
                         ? "right-[5%]"
                         : "left-[5%]"
                         }`}
@@ -130,7 +130,7 @@ export function AboutOwner() {
                       <Iconify
                         icon="solar:cup-star-bold-duotone"
                         width={24}
-                        className="text-sky-500"
+                        className="text-primary-ink"
                       />
                     </div>
                   </div>
@@ -152,7 +152,7 @@ export function AboutOwner() {
                           : "Leadership Team"}
                       </p>
 
-                      <h2 className="mt-1 text-3xl font-extrabold leading-tight text-gray-900 md:text-5xl">
+                      <h2 className="mt-1 text-3xl font-extrabold leading-tight text-ink md:text-5xl">
                         {index === 0
                           ? "The Visionary Behind"
                           : "Driving Excellence at"}
@@ -175,7 +175,7 @@ export function AboutOwner() {
 
                     {/* Name & Designation */}
                     <div>
-                      <h3 className="text-2xl font-bold text-gray-900">
+                      <h3 className="text-2xl font-bold text-ink">
                         {person.name ||
                           "Team Member"}
                       </h3>
@@ -193,7 +193,7 @@ export function AboutOwner() {
 
                     {/* Message */}
                     <Markdown
-                      className="border-l-4 pl-4 text-[1.05rem] italic leading-[1.9] text-gray-600"
+                      className="border-l-4 pl-4 text-[1.05rem] italic leading-[1.9] text-muted"
                       style={{
                         borderColor: primaryColor,
                       }}

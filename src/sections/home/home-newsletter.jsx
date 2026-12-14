@@ -126,7 +126,7 @@ export function HomeNewsletter() {
         >
           {/* Input */}
           <div className="relative w-full">
-            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-muted">
               <MailboxIcon size={20} />
             </div>
             <input
@@ -134,7 +134,7 @@ export function HomeNewsletter() {
               placeholder="Enter your email address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="h-[56px] w-full rounded-2xl border-0 bg-white pl-12 pr-4 text-sm outline-none placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-white/40"
+              className="h-[56px] w-full rounded-2xl border-0 bg-surface pl-12 pr-4 text-sm outline-none placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-white/40"
             />
           </div>
 
@@ -142,7 +142,7 @@ export function HomeNewsletter() {
           <button
             type="submit"
             disabled={isLoading}
-            className="flex h-[56px] items-center justify-center gap-2 whitespace-nowrap rounded-2xl bg-white px-6 font-bold shadow-[0_8px_24px_rgba(0,0,0,0.15)] transition-all duration-300 ease-in-out hover:-translate-y-[2px] hover:shadow-[0_12px_32px_rgba(0,0,0,0.2)] disabled:cursor-not-allowed disabled:opacity-70"
+            className="flex h-[56px] items-center justify-center gap-2 whitespace-nowrap rounded-2xl bg-surface px-6 font-bold shadow-[0_8px_24px_rgba(0,0,0,0.15)] transition-all duration-300 ease-in-out hover:-translate-y-[2px] hover:shadow-[0_12px_32px_rgba(0,0,0,0.2)] disabled:cursor-not-allowed disabled:opacity-70"
             style={{ color: primaryColor }}
           >
             Subscribe

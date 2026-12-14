@@ -68,7 +68,7 @@ export function AddressItem({
       className={[
         "relative flex flex-col gap-2",
         "md:flex-row md:items-end",
-        "p-4 rounded-lg border border-gray-200 bg-white",
+        "p-4 rounded-lg border border-line bg-surface",
         className,
       ].join(" ")}
       {...other}
@@ -76,7 +76,7 @@ export function AddressItem({
       {/* Left content */}
       <div className="flex-1 space-y-1">
         <div className="flex items-center">
-          <p className="text-sm font-semibold text-gray-900">
+          <p className="text-sm font-semibold text-ink">
             {address}, {district?.district_name}
           </p>
 
@@ -87,7 +87,7 @@ export function AddressItem({
           )}
         </div>
 
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-muted">
           {state?.state_name}
         </p>
       </div>

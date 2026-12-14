@@ -44,7 +44,7 @@ export function MoreLinks({ links = [], className = '', ...props }) {
             target="_blank"
             rel="noopener noreferrer"
             className="
-              text-sm text-blue-600 hover:text-blue-800
+              text-sm text-primary-ink hover:text-primary-ink
               transition-colors
               break-all
             "

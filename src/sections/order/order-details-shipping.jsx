@@ -38,22 +38,22 @@ import { Iconify } from "@/components/iconify";
 
 export function OrderDetailsShipping({ address }) {
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100">
+    <div className="bg-surface rounded-xl shadow-sm border border-line">
       {/* Header (CardHeader replacement) */}
       <div className="px-4 py-3 border-b">
-        <h3 className="text-base font-semibold text-gray-800">
+        <h3 className="text-base font-semibold text-ink">
           Shipping
         </h3>
       </div>
 
       {/* Content */}
-      <div className="p-4 space-y-3 text-sm text-gray-700">
+      <div className="p-4 space-y-3 text-sm text-muted">
         {/* Address */}
         <div className="flex">
-          <span className="w-[120px] flex-shrink-0 text-gray-500">
+          <span className="w-[120px] flex-shrink-0 text-muted">
             Address
           </span>
-          <span className="text-gray-800">
+          <span className="text-ink">
             {address?.address}
             {address?.district && `, ${address?.district}`}
           </span>
@@ -61,10 +61,10 @@ export function OrderDetailsShipping({ address }) {
 
         {/* State */}
         <div className="flex">
-          <span className="w-[120px] flex-shrink-0 text-gray-500">
+          <span className="w-[120px] flex-shrink-0 text-muted">
             State
           </span>
-          <span className="text-gray-800">
+          <span className="text-ink">
             {address?.state}
           </span>
         </div>

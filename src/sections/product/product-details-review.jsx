@@ -200,11 +200,11 @@ export function ProductDetailsReview({ productId }) {
 
   const renderSummary = () => (
     <div className="flex flex-col items-center justify-center gap-2">
-      <h6 className="text-sm font-semibold text-gray-800">
+      <h6 className="text-sm font-semibold text-ink">
         Average rating
       </h6>
 
-      <h2 className="text-4xl font-bold text-gray-900">
+      <h2 className="text-4xl font-bold text-ink">
         {averageRating.toFixed(1)}
         <span className="text-2xl font-medium">/5</span>
       </h2>
@@ -227,7 +227,7 @@ export function ProductDetailsReview({ productId }) {
         ))}
       </div>
 
-      <p className="text-xs text-gray-500">
+      <p className="text-xs text-muted">
         ({fShortenNumber(totalReviews)} reviews)
       </p>
     </div>
@@ -241,7 +241,7 @@ export function ProductDetailsReview({ productId }) {
         py-10 px-5
         border-y md:border-y-0
         md:border-l md:border-r
-        border-dashed border-gray-300
+        border-dashed border-line
         flex flex-col gap-6
       "
     >
@@ -254,12 +254,12 @@ export function ProductDetailsReview({ productId }) {
             key={rating.star}
             className="flex items-center"
           >
-            <span className="w-[42px] text-sm font-semibold text-gray-700">
+            <span className="w-[42px] text-sm font-semibold text-muted">
               {rating.star}
             </span>
 
             {/* Progress */}
-            <div className="mx-4 flex-1 h-2 rounded-full bg-gray-200 overflow-hidden">
+            <div className="mx-4 flex-1 h-2 rounded-full bg-line overflow-hidden">
               <div
                 className="h-full bg-gray-700 rounded-full transition-all"
                 style={{
@@ -268,7 +268,7 @@ export function ProductDetailsReview({ productId }) {
               />
             </div>
 
-            <span className="min-w-[48px] text-sm text-gray-500">
+            <span className="min-w-[48px] text-sm text-muted">
               {fShortenNumber(rating.count)}
             </span>
           </div>
@@ -286,12 +286,12 @@ export function ProductDetailsReview({ productId }) {
         className="
           inline-flex items-center gap-2
           rounded-xl
-          bg-gray-100
-          hover:bg-gray-200
+          bg-canvas
+          hover:bg-line
           transition-colors
           px-5 py-3
           text-sm font-semibold
-          text-gray-800
+          text-ink
         "
       >
         <Iconify
@@ -324,7 +324,7 @@ export function ProductDetailsReview({ productId }) {
       </div>
 
       {/* Divider */}
-      <div className="border-t border-dashed border-gray-300 my-8" />
+      <div className="border-t border-dashed border-line my-8" />
 
       {/* Review List */}
       <ProductReviewList reviews={reviews} />

@@ -49,10 +49,10 @@ export function BuyNowProductDisplay({
 
     const { vendor } = useAppSelector((state) => state.vendor);
 
-    const primaryColor = vendor?.primary_color || "#7C3AED";
+    const primaryColor = "var(--primary)";
 
     return (
-        <div className="rounded-xl bg-white shadow-md border border-gray-100">
+        <div className="rounded-xl bg-surface shadow-md border border-line">
             <div className="p-5">
 
                 <div className="flex flex-col gap-4">
@@ -61,7 +61,7 @@ export function BuyNowProductDisplay({
                     <div className="flex items-center gap-4">
 
                         {/* IMAGE */}
-                        <div className="w-[100px] h-[100px] flex-shrink-0 rounded-lg overflow-hidden bg-gray-100">
+                        <div className="w-[100px] h-[100px] flex-shrink-0 rounded-lg overflow-hidden bg-canvas">
                             <img
                                 alt={name}
                                 title={name}
@@ -72,14 +72,14 @@ export function BuyNowProductDisplay({
 
                         {/* INFO */}
                         <div className="flex-1">
-                            <h3 className="text-base font-semibold text-gray-900">
+                            <h3 className="text-base font-semibold text-ink">
                                 {name}
                             </h3>
 
                             {variant?.variant_name && (
-                                <p className="mt-1 text-sm text-gray-500">
+                                <p className="mt-1 text-sm text-muted">
                                     Variant:{" "}
-                                    <span className="font-medium text-gray-700">
+                                    <span className="font-medium text-muted">
                                         {variant.variant_name}
                                     </span>
                                 </p>
@@ -87,12 +87,12 @@ export function BuyNowProductDisplay({
 
                             <div className="flex items-center gap-2 mt-2">
                                 {isOnSale && (
-                                    <span className="text-sm text-gray-400 line-through">
+                                    <span className="text-sm text-muted line-through">
                                         {fCurrency(regularPrice)}
                                     </span>
                                 )}
 
-                                <span className="text-lg font-bold text-red-600">
+                                <span className="text-lg font-bold text-red-600 dark:text-red-300">
                                     {fCurrency(finalPrice)}
                                 </span>
                             </div>
@@ -100,11 +100,11 @@ export function BuyNowProductDisplay({
                     </div>
 
                     {/* DIVIDER */}
-                    <div className="border-t border-gray-200" />
+                    <div className="border-t border-line" />
 
                     {/* QUANTITY */}
                     <div className="flex items-center justify-between">
-                        <span className="text-sm text-gray-500">
+                        <span className="text-sm text-muted">
                             Quantity:
                         </span>
 
@@ -121,11 +121,11 @@ export function BuyNowProductDisplay({
                     </div>
 
                     {/* DIVIDER */}
-                    <div className="border-t border-gray-200" />
+                    <div className="border-t border-line" />
 
                     {/* SUBTOTAL */}
                     <div className="flex items-center justify-between">
-                        <span className="text-base font-semibold text-gray-900">
+                        <span className="text-base font-semibold text-ink">
                             Subtotal:
                         </span>
 

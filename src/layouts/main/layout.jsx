@@ -2,6 +2,7 @@
 
 import { useBoolean } from "minimal-shared/hooks";
 import { useAppSelector } from "@/redux/hooks";
+import { readableOn } from "@/theme/color.mjs";
 
 import { Logo } from "@/components/logo";
 
@@ -22,7 +23,6 @@ import { WishlistButton } from "../components/wishlist-button";
 import { ProductSearchbar } from "../components/product-searchbar";
 import { OrderButton } from "../components/order-button";
 import { AccountPopover } from "../components/account-popover";
-import { ProductSearchButton } from "../components/product-search-button";
 import { ThemeToggleButton } from "../components/theme-toggle-button";
 import { DarkBrandColors } from "../components/dark-brand-colors";
 import { WhatsAppButton } from "../components/whatsapp-button";
@@ -48,12 +48,21 @@ export function MainLayout({
 
   const mobileNavigationData = [...mobileNavData, ...pages];
 
+  // Lighter version of a CMS colour, so it stays readable on the dark page
+  const tint = (color) => (color ? `color-mix(in srgb, ${color} 40%, white)` : "");
+
   const vendorCssVars = {
     ...cssVars,
     "--vendor-primary-color": vendor?.primary_color || "",
     "--vendor-secondary-color": vendor?.secondary_color || "",
     "--palette-primary-main": vendor?.primary_color || "",
     "--palette-secondary-main": vendor?.secondary_color || "",
+    "--brand-primary": vendor?.primary_color || "",
+    "--brand-on-primary": readableOn(vendor?.primary_color) || "",
+    "--brand-primary-dark": tint(vendor?.primary_color),
+    "--brand-secondary": vendor?.secondary_color || "",
+    "--brand-on-secondary": readableOn(vendor?.secondary_color) || "",
+    "--brand-secondary-dark": tint(vendor?.secondary_color),
   };
 
   const renderHeader = () => {
@@ -63,7 +72,7 @@ export function MainLayout({
           {/* Mobile menu button */}
           <MenuButton
             onClick={onOpen}
-            className="mr-2 -ml-1 md:hidden"
+            className="mr-2 -ml-1 lg:hidden"
           />
 
           {/* Mobile nav drawer */}
@@ -75,47 +84,53 @@ export function MainLayout({
           />
 
           {/* Logo */}
-          <Logo className="h-[45px] w-[45px] lg:h-[70px] lg:w-[70px]" />
+          <Logo className="h-[45px] w-[45px] lg:h-24 lg:w-24" />
+
+          {/* <Link href={paths.home} className="ml-3 hidden whitespace-nowrap leading-tight 2xl:block">
+            <span className="block font-display text-lg font-extrabold tracking-tight text-ink">
+              {vendor?.vendor_name}
+            </span>
+            <span className="text-gradient block text-xs font-bold uppercase tracking-[0.25em]">
+              Print · Signs · Cutting
+            </span>
+          </Link> */}
         </div>
       ),
 
       centerArea: (
-        <div className="hidden sm:block w-full max-w-xl">
-          <ProductSearchbar />
-        </div>
+        <>
+          <div className="hidden shrink-0 lg:block">
+            <NavDesktop
+              categories={categories}
+              mainNavData={mainNavData}
+              secondaryNavData={pages}
+            />
+          </div>
+        </>
       ),
 
       rightArea: (
-        <div className="flex items-center gap-2">
-          {/* Mobile search */}
-          <div className="sm:hidden">
-            <ProductSearchButton />
-          </div>
+        <div className="flex items-center gap-1.5 pl-2 sm:gap-2">
+          <ProductSearchbar />
 
           <ThemeToggleButton />
 
-          {isLogin && <WishlistButton />}
+          {isLogin && (
+            <span className="hidden sm:contents">
+              <WishlistButton />
+            </span>
+          )}
 
           <CartButton />
-          <OrderButton />
+          <span className="hidden sm:contents">
+            <OrderButton />
+          </span>
 
           {isLogin ? (
             <AccountPopover data={accountNavData} />
           ) : (
             <SignInButton />
           )}
-        </div>
-      ),
-
-      bottomArea: (
-        <div className="hidden md:flex">
-          <NavDesktop
-            categories={categories}
-            mainNavData={mainNavData}
-            secondaryNavData={pages}
-          />
-
-
         </div>
       ),
     };

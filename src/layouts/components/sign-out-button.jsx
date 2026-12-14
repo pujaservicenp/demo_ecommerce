@@ -109,9 +109,9 @@ export function SignOutButton({ onClose, className = "", ...other }) {
         w-full
         px-4 py-3
         rounded-md
-        text-red-600
-        bg-red-50
-        hover:bg-red-100
+        text-red-600 dark:text-red-300
+        bg-red-500/10
+        hover:bg-red-500/10
         active:bg-red-200
         font-medium
         text-sm

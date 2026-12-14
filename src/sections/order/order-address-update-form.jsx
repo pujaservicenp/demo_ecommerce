@@ -116,18 +116,18 @@ export function OrderAddressUpdateForm({
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 backdrop-blur-sm">
 
         {/* MODAL CARD */}
-        <div className="w-full max-w-md rounded-2xl bg-white shadow-2xl">
+        <div className="w-full max-w-md rounded-2xl bg-surface shadow-2xl">
 
           {/* HEADER */}
-          <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4">
-            <h2 className="text-lg font-semibold text-gray-900">
+          <div className="flex items-center justify-between border-b border-line px-5 py-4">
+            <h2 className="text-lg font-semibold text-ink">
               Change Delivery Address
             </h2>
 
             <button
               type="button"
               onClick={openAddressForm.onTrue}
-              className="flex items-center gap-1 rounded-lg bg-gray-50 px-3 py-1.5 text-sm text-gray-700 transition hover:bg-gray-100"
+              className="flex items-center gap-1 rounded-lg bg-canvas px-3 py-1.5 text-sm text-muted transition hover:bg-canvas"
             >
               <Iconify icon="mingcute:add-line" />
               Add new
@@ -139,7 +139,7 @@ export function OrderAddressUpdateForm({
 
             {/* SELECT CARD */}
             <div className="space-y-2">
-              <label className="text-xs font-medium text-gray-500">
+              <label className="text-xs font-medium text-muted">
                 Select Address
               </label>
 
@@ -151,7 +151,7 @@ export function OrderAddressUpdateForm({
                     e.target.value
                   )
                 }
-                className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm text-gray-700 outline-none transition focus:border-gray-300 focus:bg-white"
+                className="w-full rounded-xl border border-line bg-canvas px-3 py-2.5 text-sm text-muted outline-none transition focus:border-line focus:bg-surface"
               >
                 <option value="">Choose address</option>
 
@@ -183,7 +183,7 @@ export function OrderAddressUpdateForm({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl bg-gray-100 px-4 py-2 text-sm text-gray-700 transition hover:bg-gray-200"
+                className="rounded-xl bg-canvas px-4 py-2 text-sm text-muted transition hover:bg-line"
               >
                 Cancel
               </button>

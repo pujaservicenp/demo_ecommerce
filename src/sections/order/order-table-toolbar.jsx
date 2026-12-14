@@ -267,14 +267,14 @@ export function OrderTableToolbar({
   // ----------------------------------------------------------------------
 
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm md:flex-row md:items-center md:justify-between">
+    <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-4 shadow-sm md:flex-row md:items-center md:justify-between">
 
       {/* LEFT: Date filters */}
       <div className="flex flex-col gap-3 md:flex-row md:items-center">
 
         {/* Start */}
         <div className="w-full md:w-[180px]">
-          <label className="mb-1 ml-1 block text-[11px] font-medium text-gray-500">
+          <label className="mb-1 ml-1 block text-[11px] font-medium text-muted">
             Start date
           </label>
 
@@ -282,13 +282,13 @@ export function OrderTableToolbar({
             selected={currentFilters.startDate}
             onChange={handleFilterStartDate}
             placeholderText="Start date"
-            className="w-full rounded-xl bg-gray-50 px-3 py-2.5 text-sm text-gray-800 outline-none transition focus:bg-white focus:ring-2 focus:ring-gray-200"
+            className="w-full rounded-xl bg-canvas px-3 py-2.5 text-sm text-ink outline-none transition focus:bg-surface focus:ring-2 focus:ring-line"
           />
         </div>
 
         {/* End */}
         <div className="relative w-full md:w-[180px]">
-          <label className="mb-1 ml-1 block text-[11px] font-medium text-gray-500">
+          <label className="mb-1 ml-1 block text-[11px] font-medium text-muted">
             End date
           </label>
 
@@ -298,8 +298,8 @@ export function OrderTableToolbar({
             placeholderText="End date"
             minDate={currentFilters.startDate}
             className={[
-              "w-full rounded-xl bg-gray-50 px-3 py-2.5 text-sm text-gray-800 outline-none transition",
-              "focus:bg-white focus:ring-2 focus:ring-gray-200",
+              "w-full rounded-xl bg-canvas px-3 py-2.5 text-sm text-ink outline-none transition",
+              "focus:bg-surface focus:ring-2 focus:ring-line",
               dateError ? "ring-1 ring-red-400" : "",
             ].join(" ")}
           />
@@ -316,7 +316,7 @@ export function OrderTableToolbar({
       <div className="relative w-full md:max-w-sm">
         <Iconify
           icon="eva:search-fill"
-          className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400"
+          className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted"
         />
 
         <input
@@ -324,7 +324,7 @@ export function OrderTableToolbar({
           value={currentFilters.name}
           onChange={handleFilterName}
           placeholder="Search order number..."
-          className="w-full rounded-xl bg-gray-50 py-2.5 pl-10 pr-4 text-sm text-gray-800 outline-none transition focus:bg-white focus:ring-2 focus:ring-gray-200"
+          className="w-full rounded-xl bg-canvas py-2.5 pl-10 pr-4 text-sm text-ink outline-none transition focus:bg-surface focus:ring-2 focus:ring-line"
         />
       </div>
     </div>

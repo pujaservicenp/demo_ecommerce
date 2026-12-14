@@ -257,7 +257,7 @@ export function AboutMission() {
             return (
               <div
                 key={item.id || index}
-                className="group h-full rounded-3xl border bg-white p-4 text-center transition-all duration-500"
+                className="group h-full rounded-3xl border bg-surface p-4 text-center transition-all duration-500"
                 style={{
                   borderColor:
                     "rgba(145, 158, 171, 0.12)",
@@ -295,11 +295,11 @@ export function AboutMission() {
                     />
                   </div>
 
-                  <h2 className="text-[1rem] font-bold text-gray-900 md:text-[1.3rem]">
+                  <h2 className="text-[1rem] font-bold text-ink md:text-[1.3rem]">
                     {item.title}
                   </h2>
 
-                  <p className="leading-[1.8] text-gray-600">
+                  <p className="leading-[1.8] text-muted">
                     {item.description}
                   </p>
                 </div>

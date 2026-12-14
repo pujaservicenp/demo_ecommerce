@@ -261,26 +261,30 @@ const PROCESS_STEPS = [
 
 const colorClasses = {
   blue: {
-    bg: "bg-blue-100",
-    text: "text-blue-600",
-    hoverBg: "group-hover:bg-blue-600",
+    bg: "bg-primary/10",
+    text: "text-primary-ink",
+    badge: "bg-primary text-on-primary",
+    hoverBg: "group-hover:bg-primary",
     shadow: "group-hover:shadow-blue-300",
   },
   cyan: {
-    bg: "bg-cyan-100",
-    text: "text-cyan-600",
-    hoverBg: "group-hover:bg-cyan-600",
+    bg: "bg-primary/10",
+    text: "text-primary-ink",
+    badge: "bg-primary text-on-primary",
+    hoverBg: "group-hover:bg-primary",
     shadow: "group-hover:shadow-cyan-300",
   },
   amber: {
-    bg: "bg-amber-100",
-    text: "text-amber-600",
+    bg: "bg-amber-500/10",
+    text: "text-amber-700 dark:text-amber-300",
+    badge: "bg-amber-700 text-white",
     hoverBg: "group-hover:bg-amber-600",
     shadow: "group-hover:shadow-amber-300",
   },
   green: {
-    bg: "bg-green-100",
-    text: "text-green-600",
+    bg: "bg-green-500/10",
+    text: "text-green-700 dark:text-green-300",
+    badge: "bg-green-700 text-white",
     hoverBg: "group-hover:bg-green-600",
     shadow: "group-hover:shadow-green-300",
   },
@@ -289,10 +293,10 @@ const colorClasses = {
 export function ServiceProcess() {
   const { vendor } = useAppSelector((state) => state.vendor);
 
-  const primaryColor = vendor?.primary_color || "#2563eb";
+  const primaryColor = "var(--primary)";
 
   return (
-    <section className="bg-gray-50 py-6 md:py-10">
+    <section className="bg-canvas py-6 md:py-10">
       <div className="mx-auto max-w-7xl px-4">
         <div className="space-y-12">
           {/* Header */}
@@ -314,7 +318,7 @@ export function ServiceProcess() {
               </span>
             </h2>
 
-            <p className="mt-4 max-w-lg text-gray-600 leading-7">
+            <p className="mt-4 max-w-lg text-muted leading-7">
               Four simple steps from your idea to the finished print.
             </p>
           </div>
@@ -338,7 +342,7 @@ export function ServiceProcess() {
                           background: `linear-gradient(to right, ${primaryColor}, rgba(156,163,175,0.3))`,
                         }}
                       >
-                        <span className="absolute right-0 top-[-4px] h-2.5 w-2.5 rounded-full bg-gray-300" />
+                        <span className="absolute right-0 top-[-4px] h-2.5 w-2.5 rounded-full bg-line" />
                       </div>
                     </div>
                   )}
@@ -365,11 +369,9 @@ export function ServiceProcess() {
                     <div
                       className={`
                         absolute -right-1 -top-1 flex h-8 w-8 items-center justify-center
-                        rounded-full text-xs font-extrabold text-white
+                        rounded-full text-xs font-extrabold
                         transition-all duration-300
-                        ${colors.text.replace("text-", "bg-")}
-                        group-hover:bg-white
-                        ${colors.text}
+                        ${colors.badge}
                       `}
                     >
                       {step.number}
@@ -382,7 +384,7 @@ export function ServiceProcess() {
                   </h3>
 
                   {/* Description */}
-                  <p className="mt-3 text-sm leading-7 text-gray-600">
+                  <p className="mt-3 text-sm leading-7 text-muted">
                     {step.description}
                   </p>
                 </div>

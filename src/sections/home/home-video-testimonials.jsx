@@ -8,7 +8,7 @@ import { useGetHomeYoutubeShorts } from "@/api";
 
 export function HomeVideoTestimonials() {
     const { vendor } = useAppSelector((state) => state.vendor);
-    const primaryColor = vendor?.primary_color || "#ef4444";
+    const primaryColor = "var(--primary)";
     const { youtubeShorts } = useGetHomeYoutubeShorts();
     const scrollRef = useRef(null);
 
@@ -29,15 +29,15 @@ export function HomeVideoTestimonials() {
                         <Iconify icon="solar:videocamera-record-bold-duotone" width={24} className="text-red-500" />
                     </div>
                     <div>
-                        <h2 className="text-xl font-bold text-gray-900 md:text-2xl">Customer Video Stories</h2>
-                        <p className="text-sm text-gray-500">Real experiences from our customers</p>
+                        <h2 className="text-xl font-bold text-ink md:text-2xl">Customer Video Stories</h2>
+                        <p className="text-sm text-muted">Real experiences from our customers</p>
                     </div>
                 </div>
                 <div className="flex items-center gap-2">
-                    <button onClick={() => scroll("prev")} className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-700 shadow-md transition hover:bg-gray-100">
+                    <button onClick={() => scroll("prev")} className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-muted shadow-md transition hover:bg-canvas">
                         <Iconify icon="solar:arrow-left-linear" />
                     </button>
-                    <button onClick={() => scroll("next")} className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-700 shadow-md transition hover:bg-gray-100">
+                    <button onClick={() => scroll("next")} className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-muted shadow-md transition hover:bg-canvas">
                         <Iconify icon="solar:arrow-right-linear" />
                     </button>
                 </div>
@@ -107,7 +107,7 @@ function VideoTestimonialCard({ testimonial, primaryColor }) {
         >
             <div
                 className="absolute inset-0 rounded-[28px] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                style={{ boxShadow: `0 12px 32px ${primaryColor}40` }}
+                style={{ boxShadow: `0 12px 32px color-mix(in srgb, ${primaryColor} 25%, transparent)` }}
             />
 
             {/* Show thumbnail until clicked — avoids ytimg preconnect on load */}
@@ -122,7 +122,7 @@ function VideoTestimonialCard({ testimonial, primaryColor }) {
                     )}
                     {/* Play button overlay */}
                     <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 shadow-lg">
+                        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-surface/90 shadow-lg">
                             <svg viewBox="0 0 24 24" className="w-7 h-7 text-red-500 fill-current ml-1">
                                 <path d="M8 5v14l11-7z" />
                             </svg>

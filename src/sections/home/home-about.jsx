@@ -43,7 +43,7 @@ export function HomeAbout({ aboutData }) {
   const displayItems = missionVisions.slice(0, 2);
 
   return (
-    <section className={`container-fluid lg:my-6 my-2 bg-[#d4a983]/20 rounded-3xl lg:p-8 p-4`}>
+    <section className={`container-fluid lg:my-6 my-2 bg-primary/20 rounded-3xl lg:p-8 p-4`}>
       <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-10 gap-6 items-center">
         <div className="relative">
           {featured_image ? (
@@ -58,7 +58,7 @@ export function HomeAbout({ aboutData }) {
             />
           ) : null}
 
-          <div className="absolute bottom-3 left-3 bg-white py-2 px-4 rounded-full shadow-lg flex items-center text-xs font-bold">
+          <div className="absolute bottom-3 left-3 bg-surface py-2 px-4 rounded-full shadow-lg flex items-center text-xs font-bold">
             <span className="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
             Since {estd_year}
           </div>
@@ -79,7 +79,7 @@ export function HomeAbout({ aboutData }) {
             {title}
           </h2>
 
-          <div className="text-gray-600 mb-4 leading-relaxed">
+          <div className="text-muted mb-4 leading-relaxed">
             <Markdown children={description} />
           </div>
 
@@ -128,7 +128,7 @@ export function HomeAbout({ aboutData }) {
 
             <button
               onClick={() => router.push(paths.contact)}
-              className="bg-white border border-gray-200 text-gray-700 px-4 py-3 rounded-xl font-bold flex items-center hover:bg-gray-50 transition"
+              className="bg-surface border border-line text-muted px-4 py-3 rounded-xl font-bold flex items-center hover:bg-canvas transition"
             >
               <Iconify
                 icon="solar:phone-bold-duotone"

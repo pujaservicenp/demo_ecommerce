@@ -63,11 +63,11 @@ export function CartProduct({
   // );
 
   return (
-    <tr className="border-b border-gray-200">
+    <tr className="border-b border-line">
       {/* Product */}
       <td className="px-4 py-4">
         <div className="flex items-center gap-4">
-          <div className="h-16 w-16 overflow-hidden rounded-lg border border-gray-200 bg-white">
+          <div className="h-16 w-16 overflow-hidden rounded-lg border border-line bg-surface">
             <img
               src={productImage || undefined}
               alt={productName}
@@ -88,7 +88,7 @@ export function CartProduct({
               </h2>
 
               {pricing.isAutomatic && (
-                <div className="inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-[11px] font-medium text-green-700">
+                <div className="inline-flex items-center gap-1 rounded-full bg-green-500/10 px-2 py-0.5 text-[11px] font-medium text-green-700 dark:text-green-300">
                   <Iconify icon="solar:tag-price-bold" width={14} />
                   {pricing.activeDiscount?.type === "fixed"
                     ? `${fCurrency(pricing.activeDiscount.value)} off`
@@ -100,8 +100,8 @@ export function CartProduct({
                 <div
                   className="
                     inline-flex items-center gap-1 rounded-full
-                    bg-red-100 px-2 py-0.5 text-[11px]
-                    font-medium text-red-600
+                    bg-red-500/10 px-2 py-0.5 text-[11px]
+                    font-medium text-red-600 dark:text-red-300
                   "
                 >
                   <Iconify
@@ -114,13 +114,13 @@ export function CartProduct({
             </div>
 
             {variantName && (
-              <span className="text-xs text-gray-500">
-                Variant: <span className="font-medium text-gray-700">{variantName}</span>
+              <span className="text-xs text-muted">
+                Variant: <span className="font-medium text-muted">{variantName}</span>
               </span>
             )}
 
             {isFlashSale && flashSaleRemaining > 0 && (
-              <div className="flex items-center gap-1 text-xs text-amber-700">
+              <div className="flex items-center gap-1 text-xs text-amber-700 dark:text-amber-300">
                 <Iconify
                   icon="solar:clock-circle-bold"
                   width={14}
@@ -137,15 +137,15 @@ export function CartProduct({
         <div className="flex flex-col items-start gap-1">
           {pricing.hasDiscount ? (
             <>
-              <span className="text-xs text-gray-400 line-through">
+              <span className="text-xs text-muted line-through">
                 {fCurrency(pricing.originalPrice)}
               </span>
 
-              <span className="text-sm font-bold text-red-600">
+              <span className="text-sm font-bold text-red-600 dark:text-red-300">
                 {fCurrency(pricing.finalPrice)}
               </span>
 
-              <span className="text-xs font-semibold text-green-600">
+              <span className="text-xs font-semibold text-green-600 dark:text-green-300">
                 Save {fCurrency(pricing.discountAmount)}
               </span>
             </>
@@ -184,9 +184,9 @@ export function CartProduct({
               type="button"
               onClick={() => onMoveToWishlist(row)}
               className="
-                whitespace-nowrap rounded-md border border-gray-300
+                whitespace-nowrap rounded-md border border-line
                 px-3 py-1.5 text-sm font-medium
-                transition hover:bg-gray-100
+                transition hover:bg-canvas
               "
             >
               To Wishlist
@@ -198,8 +198,8 @@ export function CartProduct({
             onClick={() => onDeleteCartItem(cart_id)}
             className="
               inline-flex h-10 w-10 items-center justify-center
-              rounded-full text-red-600 transition
-              hover:bg-red-50
+              rounded-full text-red-600 dark:text-red-300 transition
+              hover:bg-red-500/10
             "
           >
             <Iconify icon="solar:trash-bin-trash-bold" />

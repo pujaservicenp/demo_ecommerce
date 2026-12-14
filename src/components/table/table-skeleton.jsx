@@ -22,7 +22,7 @@ export function TableSkeleton({ rowCount = 5, cellCount = 5, className = "" }) {
         <tr key={rowIndex} className={className}>
           {Array.from({ length: cellCount }).map((_, cellIndex) => (
             <td key={cellIndex} className="px-3 py-2">
-              <div className="h-4 w-full rounded bg-gray-200 animate-pulse" />
+              <div className="h-4 w-full rounded bg-line animate-pulse" />
             </td>
           ))}
         </tr>

@@ -109,7 +109,7 @@ function Avatar({ src, alt, children, className = "", fallbackClassName = "" }) 
   // Show initials or icon fallback
   return (
     <span
-      className={`flex items-center justify-center w-full h-full rounded-full bg-gray-200 text-gray-600 text-sm font-medium select-none ${fallbackClassName}`}
+      className={`flex items-center justify-center w-full h-full rounded-full bg-line text-muted text-sm font-medium select-none ${fallbackClassName}`}
     >
       {children || <UserIcon />}
     </span>
@@ -121,7 +121,7 @@ function Avatar({ src, alt, children, className = "", fallbackClassName = "" }) 
 
 function FallbackAvatar() {
   return (
-    <span className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-200 text-gray-600 border-2 border-white">
+    <span className="flex items-center justify-center w-10 h-10 rounded-full bg-line text-muted border-2 border-line">
       <UserIcon />
     </span>
   );
@@ -149,7 +149,7 @@ export function AccountButton({ photoURL, displayName, className = "", ...other 
         whileHover={varHover(1.04)}
         transition={transitionTap()}
         aria-label="Account button"
-        className={`p-0 bg-transparent border-none cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${className}`}
+        className={`p-0 bg-transparent border-none cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${className}`}
         {...other}
       >
         <NoSsr fallback={<FallbackAvatar />}>
@@ -178,7 +178,7 @@ export function AccountButton({ photoURL, displayName, className = "", ...other 
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-gray-900 flex items-center justify-center gap-8">
+    <div className="min-h-screen bg-primary flex items-center justify-center gap-8">
       {/* With photo */}
       <AccountButton
         photoURL="https://i.pravatar.cc/150?img=47"

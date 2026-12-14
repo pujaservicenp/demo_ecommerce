@@ -113,7 +113,7 @@ export function SplashScreen({
         {...slotProps?.wrapper}
       >
         <div
-          className="fixed inset-0 z-[9998] flex h-full w-full items-center justify-center bg-white "
+          className="fixed inset-0 z-[9998] flex h-full w-full items-center justify-center bg-surface "
           {...other}
         >
           <AnimateLogoZoom />

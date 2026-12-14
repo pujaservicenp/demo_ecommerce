@@ -59,8 +59,8 @@ export function ChatMessageList({ messages = [], loading }) {
     return (
       <div className="flex-1 relative">
         {/* TOP LOADING BAR */}
-        <div className="absolute top-0 left-0 w-full h-[2px] bg-gray-200 overflow-hidden">
-          <div className="h-full w-full bg-gray-500 animate-pulse" />
+        <div className="absolute top-0 left-0 w-full h-[2px] bg-line overflow-hidden">
+          <div className="h-full w-full bg-muted animate-pulse" />
         </div>
       </div>
     );

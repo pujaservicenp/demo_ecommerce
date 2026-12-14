@@ -169,13 +169,13 @@ export function ProductFiltersResult({
 
 function FilterChip({ label, onDelete }) {
   return (
-    <div className="inline-flex items-center gap-2 rounded-full bg-gray-100 px-3 py-1 text-sm font-medium text-gray-700">
+    <div className="inline-flex items-center gap-2 rounded-full bg-canvas px-3 py-1 text-sm font-medium text-muted">
       <span>{label}</span>
 
       <button
         type="button"
         onClick={onDelete}
-        className="flex h-4 w-4 items-center justify-center rounded-full hover:bg-gray-200"
+        className="flex h-4 w-4 items-center justify-center rounded-full hover:bg-line"
       >
         ✕
       </button>

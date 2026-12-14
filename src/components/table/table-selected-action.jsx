@@ -81,7 +81,7 @@ export function TableSelectedAction({
     <div
       className={[
         "absolute top-0 left-0 z-10 w-full flex items-center",
-        "bg-blue-50 px-3 pr-4",
+        "bg-primary/10 px-3 pr-4",
         dense ? "h-[38px]" : "h-[58px]",
         className,
       ].join(" ")}
@@ -95,14 +95,14 @@ export function TableSelectedAction({
           if (el) el.indeterminate = isIndeterminate;
         }}
         onChange={(e) => onSelectAllRows?.(e.target.checked)}
-        className="h-4 w-4 cursor-pointer accent-blue-600"
+        className="h-4 w-4 cursor-pointer accent-primary"
         aria-label="Deselect all checkbox"
       />
 
       {/* Selected text */}
       <span
         className={[
-          "ml-4 flex-1 font-medium text-blue-600",
+          "ml-4 flex-1 font-medium text-primary-ink",
           dense ? "ml-6" : "",
         ].join(" ")}
       >

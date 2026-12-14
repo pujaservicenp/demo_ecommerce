@@ -218,6 +218,9 @@ import { useGetAboutData } from "@/api/about";
 // ----------------------------------------------------------------------
 
 const FA_TO_SOLAR_ICON_MAP = {
+  "fa-layer-group": "solar:layers-bold-duotone",
+  "fa-award": "solar:medal-ribbon-bold-duotone",
+  "fa-tags": "solar:tag-price-bold-duotone",
   "fa-star": "solar:star-bold-duotone",
   "fa-lightbulb": "solar:lightbulb-bolt-bold-duotone",
   "fa-headset":
@@ -282,10 +285,11 @@ const COLOR_STYLES = {
   },
 };
 
-const getFeatureStyle = (faIcon, index) => {
-  const solarIcon =
-    FA_TO_SOLAR_ICON_MAP[faIcon] ||
-    "solar:star-bold-duotone";
+export const getFeatureStyle = (faIcon, index) => {
+  // The CMS holds either a Font Awesome name or an Iconify name such as "solar:ruler-linear"
+  const solarIcon = faIcon?.includes(":")
+    ? faIcon
+    : FA_TO_SOLAR_ICON_MAP[faIcon] || "solar:star-bold-duotone";
 
   const color =
     FEATURE_COLORS[index % FEATURE_COLORS.length];
@@ -301,7 +305,7 @@ export function AboutFeatures() {
   const { aboutData } = useGetAboutData();
 
   const primaryColor =
-    vendor?.primary_color || "#2563eb";
+    "var(--primary)";
 
   const whyChooseUs =
     aboutData?.why_choose_us || [];
@@ -320,7 +324,7 @@ export function AboutFeatures() {
               Why Choose Us
             </span>
 
-            <h2 className="max-w-[750px] text-2xl font-extrabold leading-tight text-gray-900 md:text-4xl">
+            <h2 className="max-w-[750px] text-2xl font-extrabold leading-tight text-ink md:text-4xl">
               Everything You Need for a
               <span
                 className="ml-2"
@@ -332,7 +336,7 @@ export function AboutFeatures() {
             </h2>
 
             <p
-              className="max-w-[600px] text-base leading-7 text-gray-500"
+              className="max-w-[600px] text-base leading-7 text-muted"
               style={{ lineHeight: 1.5 }}
             >
               From the first enquiry to the finished piece, we keep ordering simple.
@@ -354,7 +358,7 @@ export function AboutFeatures() {
                 return (
                   <div
                     key={id}
-                    className="group h-full cursor-default rounded-3xl border bg-white p-4 transition-all duration-300"
+                    className="group h-full cursor-default rounded-3xl border bg-surface p-4 transition-all duration-300"
                     style={{
                       borderColor:
                         "rgba(145, 158, 171, 0.12)",
@@ -391,12 +395,12 @@ export function AboutFeatures() {
                         />
                       </div>
 
-                      <h3 className="mb-0 pb-0 text-xl font-bold text-gray-900">
+                      <h3 className="mb-0 pb-0 text-xl font-bold text-ink">
                         {title}
                       </h3>
 
                       <p
-                        className="text-sm leading-7 text-gray-500"
+                        className="text-sm leading-7 text-muted"
                         style={{ lineHeight: 1.5 }}
                       >
                         {description}

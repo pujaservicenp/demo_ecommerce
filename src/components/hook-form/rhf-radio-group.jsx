@@ -95,7 +95,7 @@ export function RHFRadioGroup({
             <p
               id={labelledby}
               className={[
-                "mb-2 text-sm font-medium text-gray-700",
+                "mb-2 text-sm font-medium text-muted",
                 slotProps?.formLabelClassName || "",
               ].join(" ")}
               {...slotProps?.formLabel}
@@ -127,13 +127,13 @@ export function RHFRadioGroup({
                   checked={field.value === option.value}
                   onChange={() => field.onChange(option.value)}
                   className={[
-                    "h-4 w-4 accent-blue-600 cursor-pointer",
+                    "h-4 w-4 accent-primary cursor-pointer",
                     slotProps?.radioClassName || "",
                   ].join(" ")}
                   {...slotProps?.radio?.inputProps}
                 />
 
-                <span className="text-sm text-gray-800">
+                <span className="text-sm text-ink">
                   {option.label}
                 </span>
               </label>
@@ -145,7 +145,7 @@ export function RHFRadioGroup({
             <p
               className={[
                 "mt-1 text-xs",
-                error?.message ? "text-red-500" : "text-gray-500",
+                error?.message ? "text-red-500" : "text-muted",
               ].join(" ")}
               {...slotProps?.helperText}
             >

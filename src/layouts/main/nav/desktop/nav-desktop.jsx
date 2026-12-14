@@ -78,7 +78,7 @@ export function NavDesktop({
     <Nav
       className={[
         // !important overrides any default flex-col the Nav component may apply
-        "lg:!flex lg:!flex-row items-center justify-center hidden w-full py-2",
+        "flex !flex-row items-center justify-center",
         className,
       ]
         .filter(Boolean)
@@ -88,7 +88,8 @@ export function NavDesktop({
       {/* <CategoryPopover categories={categories} /> */}
 
       {/* gap: 5 (5×8=40px), height: 1 (100%), flex-row, items-center */}
-      <NavUl className="!flex !flex-row h-full items-center gap-10">
+      <div className="flex items-center gap-1">
+      <NavUl className="!flex !flex-row h-full items-center gap-1">
         {mainNavData.map((list) => (
           <NavList key={list.title} data={list} />
         ))}
@@ -99,12 +100,13 @@ export function NavDesktop({
       </NavUl>
 
       {/* Same layout as the main NavUl */}
-      <NavUl className="!flex !flex-row h-full items-center !justify-center gap-10">
+      <NavUl className="!flex !flex-row h-full items-center !justify-center gap-1">
         {secondaryNavData?.map((list) => (
           <NavList key={list.title} data={list} />
         ))}
-        <NavList className="ml-8!" data={{ title: "Contact", path: paths.contact }} />
+        <NavList data={{ title: "Contact", path: paths.contact }} />
       </NavUl>
+      </div>
 
     </Nav>
   );

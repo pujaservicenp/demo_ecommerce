@@ -231,8 +231,8 @@ function ItemRoot({ ref, open, active, subItem, children, className, component, 
       : "";
 
   const subItemColorClass = active
-    ? "text-gray-900 text-gray-100"
-    : "text-gray-500 text-gray-400 hover:text-gray-900 text-gray-100";
+    ? "text-ink text-gray-100"
+    : "text-muted text-muted hover:text-ink text-gray-100";
 
   const Component = component || "button";
 
@@ -248,8 +248,10 @@ function ItemRoot({ ref, open, active, subItem, children, className, component, 
         // transition
         "transition-colors duration-200",
         // padding and rounded for active state
-        !subItem && active ? "px-4 py-2 rounded-full" : "",
-        // variant colour
+        // Top items are pills: tinted under the pointer, filled for the current page
+        !subItem ? "rounded-full px-2 py-2 xl:px-3 2xl:px-4" : "",
+        !subItem && active ? "shadow-soft" : "",
+        !subItem && !active ? "hover:bg-primary/10" : "",
         subItem ? subItemColorClass : rootColorClass,
         className,
       ]
@@ -258,8 +260,8 @@ function ItemRoot({ ref, open, active, subItem, children, className, component, 
       style={
         !subItem && active
           ? {
-            backgroundColor: "var(--vendor-primary-color, var(--color-primary, #00A76F))",
-            color: "#ffffff"
+            backgroundImage: "linear-gradient(100deg, var(--primary), color-mix(in srgb, var(--primary) 55%, var(--accent)))",
+            color: "var(--on-primary)"
           }
           : undefined
       }
@@ -297,8 +299,8 @@ function ItemTitle({ active, subItem, children }) {
   return (
     <span
       className={[
-        "grow whitespace-nowrap text-sm",
-        !subItem && active ? "text-white" : "text-[#000000]",
+        "grow whitespace-nowrap", !subItem ? "text-[13px] xl:text-sm" : "",
+        !subItem && active ? "text-on-primary" : "text-ink",
         subItem ? "text-[13px]" : "",
         active ? "font-semibold" : "font-medium",
       ]

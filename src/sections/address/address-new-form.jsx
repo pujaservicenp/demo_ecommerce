@@ -344,7 +344,7 @@ export function AddressNewForm({
 
           {/* Title */}
           {!isInline && (
-            <h6 className="text-lg font-semibold text-gray-900">
+            <h6 className="text-lg font-semibold text-ink">
               Add a new address
             </h6>
           )}
@@ -356,9 +356,9 @@ export function AddressNewForm({
               label="State"
               placeholder="Choose a state"
             >
-              <option value="" className="italic text-gray-400">None</option>
+              <option value="" className="italic text-muted">None</option>
 
-              <hr className="border-dashed border-gray-300 my-1" />
+              <hr className="border-dashed border-line my-1" />
 
               {states?.map(({ state_id, state_name }) => (
                 <option
@@ -375,9 +375,9 @@ export function AddressNewForm({
               label="District"
               placeholder="Choose a District"
             >
-              <option value="" className="italic text-gray-400">None</option>
+              <option value="" className="italic text-muted">None</option>
 
-              <hr className="border-dashed border-gray-300 my-1" />
+              <hr className="border-dashed border-line my-1" />
 
               {districts?.map(({ district_id, district_name }) => (
                 <option key={district_id} value={String(district_id)}>
@@ -398,7 +398,7 @@ export function AddressNewForm({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-sm font-medium text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-300 transition-colors duration-150"
+                className="px-4 py-2 text-sm font-medium text-muted border border-line rounded-lg hover:bg-canvas focus:outline-none focus:ring-2 focus:ring-line transition-colors duration-150"
               >
                 Cancel
               </button>
@@ -407,7 +407,7 @@ export function AddressNewForm({
             <button
               type="submit"
               disabled={isSubmitting}
-              className={`flex items-center justify-center gap-2 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-200
+              className={`flex items-center justify-center gap-2 bg-primary text-on-primary font-semibold rounded-lg hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-line focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-200
                 ${isInline ? "w-full py-3 px-4 text-sm" : "px-4 py-2 text-sm"}`}
             >
               {isSubmitting ? (
@@ -437,7 +437,7 @@ export function AddressNewForm({
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4"
           onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
         >
-          <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg">
+          <div className="bg-surface rounded-2xl shadow-xl w-full max-w-lg">
             {formContent}
           </div>
         </div>

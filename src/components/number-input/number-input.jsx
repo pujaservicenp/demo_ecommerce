@@ -222,8 +222,8 @@ export const NumberInput = forwardRef((props, ref) => {
         ref={ref}
         className={[
           "flex items-center rounded-md border overflow-hidden",
-          "bg-gray-50",
-          error ? "border-red-500 bg-red-50" : "border-gray-300",
+          "bg-canvas",
+          error ? "border-red-500 bg-red-500/10" : "border-line",
           disabled ? "opacity-60 cursor-not-allowed" : "",
         ].join(" ")}
         style={{
@@ -239,9 +239,9 @@ export const NumberInput = forwardRef((props, ref) => {
             disabled={isDecrementDisabled}
             className={[
               "px-3 py-2 flex items-center justify-center",
-              "hover:bg-gray-200 transition",
+              "hover:bg-line transition",
               "disabled:opacity-40 disabled:cursor-not-allowed",
-              hideDivider ? "" : "border-r border-gray-200",
+              hideDivider ? "" : "border-r border-line",
             ].join(" ")}
             {...slotProps?.button}
           >
@@ -261,14 +261,14 @@ export const NumberInput = forwardRef((props, ref) => {
             onChange={handleChange}
             className={[
               "w-full text-center bg-transparent outline-none",
-              "text-sm text-gray-900",
+              "text-sm text-ink",
               disabled ? "cursor-not-allowed" : "",
             ].join(" ")}
             {...slotProps?.input}
           />
 
           {captionText && (
-            <span className="text-xs text-gray-500 mt-0.5">
+            <span className="text-xs text-muted mt-0.5">
               {captionText}
             </span>
           )}
@@ -282,9 +282,9 @@ export const NumberInput = forwardRef((props, ref) => {
             disabled={isIncrementDisabled}
             className={[
               "px-3 py-2 flex items-center justify-center",
-              "hover:bg-gray-200 transition",
+              "hover:bg-line transition",
               "disabled:opacity-40 disabled:cursor-not-allowed",
-              hideDivider ? "" : "border-l border-gray-200",
+              hideDivider ? "" : "border-l border-line",
             ].join(" ")}
             {...slotProps?.button}
           >
@@ -298,7 +298,7 @@ export const NumberInput = forwardRef((props, ref) => {
         <p
           className={[
             "text-xs mt-1",
-            error ? "text-red-500" : "text-gray-500",
+            error ? "text-red-500" : "text-muted",
           ].join(" ")}
           {...slotProps?.helperText}
         >

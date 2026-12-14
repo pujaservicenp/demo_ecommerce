@@ -22,7 +22,7 @@ export function RHFAutocomplete({
         <div className="relative w-full" {...other}>
           {/* Label */}
           {label && (
-            <label className="block text-sm mb-1 text-gray-700">
+            <label className="block text-sm mb-1 text-muted">
               {label}
             </label>
           )}
@@ -43,14 +43,14 @@ export function RHFAutocomplete({
               "w-full px-3 py-2 border rounded-md text-sm outline-none",
               error
                 ? "border-red-500 focus:ring-2 focus:ring-red-200"
-                : "border-gray-300 focus:ring-2 focus:ring-blue-200",
+                : "border-line focus:ring-2 focus:ring-primary/30",
             ].join(" ")}
             autoComplete="off"
           />
 
           {/* Dropdown */}
           {open && options.length > 0 && (
-            <ul className="absolute z-50 mt-1 w-full bg-white border border-gray-200 rounded-md shadow-md max-h-60 overflow-auto">
+            <ul className="absolute z-50 mt-1 w-full bg-surface border border-line rounded-md shadow-md max-h-60 overflow-auto">
               {options
                 .filter((opt) =>
                   getOptionLabel(opt)
@@ -66,7 +66,7 @@ export function RHFAutocomplete({
                       });
                       setOpen(false);
                     }}
-                    className="px-3 py-2 text-sm cursor-pointer hover:bg-gray-100"
+                    className="px-3 py-2 text-sm cursor-pointer hover:bg-canvas"
                   >
                     {getOptionLabel(option)}
                   </li>
@@ -79,7 +79,7 @@ export function RHFAutocomplete({
             <p
               className={[
                 "text-xs mt-1",
-                error ? "text-red-600" : "text-gray-500",
+                error ? "text-red-600 dark:text-red-300" : "text-muted",
               ].join(" ")}
             >
               {error?.message || helperText}

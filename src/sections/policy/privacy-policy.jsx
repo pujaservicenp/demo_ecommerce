@@ -59,19 +59,19 @@ export function PrivacyPolicy({ className = "", ...other }) {
           <aside className="lg:col-span-4 sticky top-28 space-y-5">
             
             {/* TOC Card */}
-            <div className="p-6 rounded-3xl bg-white border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
+            <div className="p-6 rounded-3xl bg-surface border border-line shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
               
-              <div className="flex items-center justify-between pb-4 mb-4 border-b border-gray-100">
+              <div className="flex items-center justify-between pb-4 mb-4 border-b border-line">
                 <div className="flex items-center gap-2">
-                  <Iconify icon="solar:shield-check-bold-duotone" width={20} className="text-emerald-600" />
-                  <h2 className="text-sm font-bold text-gray-900 uppercase tracking-wider">
+                  <Iconify icon="solar:shield-check-bold-duotone" width={20} className="text-emerald-600 dark:text-emerald-300" />
+                  <h2 className="text-sm font-bold text-ink uppercase tracking-wider">
                     Privacy Navigation
                   </h2>
                 </div>
                 <button
                   type="button"
                   onClick={handlePrint}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-gray-600 bg-gray-50 hover:bg-gray-100 hover:text-gray-900 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-muted bg-canvas hover:bg-canvas hover:text-ink transition-colors"
                   title="Print policy"
                 >
                   <Iconify icon="solar:printer-minimalistic-bold-duotone" width={15} />
@@ -89,14 +89,14 @@ export function PrivacyPolicy({ className = "", ...other }) {
                       onClick={() => scrollToSection(sec.id)}
                       className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-medium transition-all duration-200 ${
                         isActive
-                          ? "bg-gray-900 text-white font-semibold shadow-sm translate-x-1"
-                          : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+                          ? "bg-primary text-on-primary font-semibold shadow-sm translate-x-1"
+                          : "text-muted hover:text-ink hover:bg-canvas"
                       }`}
                     >
                       <Iconify
                         icon={sec.icon}
                         width={16}
-                        className={isActive ? "text-white" : "text-gray-400"}
+                        className={isActive ? "text-white" : "text-muted"}
                       />
                       <span className="truncate">{sec.title}</span>
                     </button>
@@ -107,22 +107,22 @@ export function PrivacyPolicy({ className = "", ...other }) {
             </div>
 
             {/* Quick Contact Callout */}
-            <div className="p-6 rounded-3xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/30 to-teal-50/50 border border-emerald-100/70 shadow-sm">
+            <div className="p-6 rounded-3xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/30 to-secondary/10 border border-emerald-100/70 shadow-sm">
               <div className="flex items-center gap-2.5 mb-2">
                 <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-600 text-white shadow-sm">
                   <Iconify icon="solar:shield-user-bold-duotone" width={18} />
                 </div>
-                <h3 className="text-sm font-bold text-gray-900">
+                <h3 className="text-sm font-bold text-ink">
                   Data Privacy Questions?
                 </h3>
               </div>
-              <p className="text-xs text-gray-600 leading-relaxed mb-4">
+              <p className="text-xs text-muted leading-relaxed mb-4">
                 Want to request your data or request deletion? Reach out anytime to our data officer.
               </p>
               <div className="space-y-2">
                 <Link
                   href={paths.contact}
-                  className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-gray-900 text-white text-xs font-bold shadow-sm hover:bg-gray-800 transition-all"
+                  className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-primary text-on-primary text-xs font-bold shadow-sm hover:brightness-110 transition-all"
                 >
                   <Iconify icon="solar:letter-bold" width={14} />
                   <span>Contact Data Officer</span>
@@ -136,73 +136,73 @@ export function PrivacyPolicy({ className = "", ...other }) {
           <main className="lg:col-span-8 space-y-8">
 
             {/* Privacy Commitment Banner */}
-            <div className="p-6 sm:p-7 rounded-3xl bg-white border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.03)] flex flex-col sm:flex-row items-start gap-4">
-              <div className="flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 shrink-0 border border-emerald-200/50">
+            <div className="p-6 sm:p-7 rounded-3xl bg-surface border border-line shadow-[0_10px_30px_rgba(0,0,0,0.03)] flex flex-col sm:flex-row items-start gap-4">
+              <div className="flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 shrink-0 border border-emerald-200/50">
                 <Iconify icon="solar:shield-check-bold-duotone" width={24} />
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="text-base font-bold text-gray-900">
+                <h3 className="text-base font-bold text-ink">
                   Our Privacy Commitment
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-600 mt-1 leading-relaxed">
+                <p className="text-xs sm:text-sm text-muted mt-1 leading-relaxed">
                   At <strong>{vendorName}</strong>, your privacy and trust are paramount. We do not sell your personal data to third-party advertisers. All customer data is secured with enterprise-grade encryption.
                 </p>
               </div>
             </div>
 
             {/* Section 1 */}
-            <article id="overview" className="p-7 sm:p-9 rounded-[2rem] bg-white border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-gray-100">
-                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600">
+            <article id="overview" className="p-7 sm:p-9 rounded-[2rem] bg-surface border border-line shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
+              <div className="flex items-center gap-3 pb-3 border-b border-line">
+                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">
                   <Iconify icon="solar:shield-check-bold-duotone" width={20} />
                 </div>
-                <h2 className="text-xl font-extrabold text-gray-900 tracking-tight">
+                <h2 className="text-xl font-extrabold text-ink tracking-tight">
                   1. Overview & Scope
                 </h2>
               </div>
-              <p className="text-sm text-gray-600 leading-relaxed">
+              <p className="text-sm text-muted leading-relaxed">
                 This Privacy Policy describes the policies and practices of <strong>{vendorName}</strong> regarding the collection, storage, processing, and protection of personal data gathered through our websites, mobile applications, checkouts, and customer services.
               </p>
             </article>
 
             {/* Section 2 */}
-            <article id="collection" className="p-7 sm:p-9 rounded-[2rem] bg-white border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-gray-100">
-                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600">
+            <article id="collection" className="p-7 sm:p-9 rounded-[2rem] bg-surface border border-line shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
+              <div className="flex items-center gap-3 pb-3 border-b border-line">
+                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">
                   <Iconify icon="solar:user-id-bold-duotone" width={20} />
                 </div>
-                <h2 className="text-xl font-extrabold text-gray-900 tracking-tight">
+                <h2 className="text-xl font-extrabold text-ink tracking-tight">
                   2. Information We Collect
                 </h2>
               </div>
-              <p className="text-sm text-gray-600 leading-relaxed">
+              <p className="text-sm text-muted leading-relaxed">
                 We collect information you provide directly to us as well as automated diagnostic signals:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-                <div className="p-4 rounded-2xl bg-gray-50 border border-gray-100 text-xs text-gray-700 space-y-1">
-                  <p className="font-bold text-gray-900 flex items-center gap-1.5">
-                    <Iconify icon="solar:user-bold" width={14} className="text-emerald-600" />
+                <div className="p-4 rounded-2xl bg-canvas border border-line text-xs text-muted space-y-1">
+                  <p className="font-bold text-ink flex items-center gap-1.5">
+                    <Iconify icon="solar:user-bold" width={14} className="text-emerald-600 dark:text-emerald-300" />
                     Personal & Contact Info
                   </p>
                   <p>Full name, email address, phone number, delivery address, and account credentials.</p>
                 </div>
-                <div className="p-4 rounded-2xl bg-gray-50 border border-gray-100 text-xs text-gray-700 space-y-1">
-                  <p className="font-bold text-gray-900 flex items-center gap-1.5">
-                    <Iconify icon="solar:card-bold" width={14} className="text-emerald-600" />
+                <div className="p-4 rounded-2xl bg-canvas border border-line text-xs text-muted space-y-1">
+                  <p className="font-bold text-ink flex items-center gap-1.5">
+                    <Iconify icon="solar:card-bold" width={14} className="text-emerald-600 dark:text-emerald-300" />
                     Transaction & Order Data
                   </p>
                   <p>Order history, purchased cosmetic products, invoices, and payment confirmations.</p>
                 </div>
-                <div className="p-4 rounded-2xl bg-gray-50 border border-gray-100 text-xs text-gray-700 space-y-1">
-                  <p className="font-bold text-gray-900 flex items-center gap-1.5">
-                    <Iconify icon="solar:laptop-bold" width={14} className="text-emerald-600" />
+                <div className="p-4 rounded-2xl bg-canvas border border-line text-xs text-muted space-y-1">
+                  <p className="font-bold text-ink flex items-center gap-1.5">
+                    <Iconify icon="solar:laptop-bold" width={14} className="text-emerald-600 dark:text-emerald-300" />
                     Device & Log Details
                   </p>
                   <p>IP address, browser type, device identifiers, and pages visited on our store.</p>
                 </div>
-                <div className="p-4 rounded-2xl bg-gray-50 border border-gray-100 text-xs text-gray-700 space-y-1">
-                  <p className="font-bold text-gray-900 flex items-center gap-1.5">
-                    <Iconify icon="solar:chat-round-bold" width={14} className="text-emerald-600" />
+                <div className="p-4 rounded-2xl bg-canvas border border-line text-xs text-muted space-y-1">
+                  <p className="font-bold text-ink flex items-center gap-1.5">
+                    <Iconify icon="solar:chat-round-bold" width={14} className="text-emerald-600 dark:text-emerald-300" />
                     Customer Support Messages
                   </p>
                   <p>Inquiries, feedback, reviews, and correspondence submitted via our contact forms.</p>
@@ -211,19 +211,19 @@ export function PrivacyPolicy({ className = "", ...other }) {
             </article>
 
             {/* Section 3 */}
-            <article id="usage" className="p-7 sm:p-9 rounded-[2rem] bg-white border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-gray-100">
-                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600">
+            <article id="usage" className="p-7 sm:p-9 rounded-[2rem] bg-surface border border-line shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
+              <div className="flex items-center gap-3 pb-3 border-b border-line">
+                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">
                   <Iconify icon="solar:tuning-square-2-bold-duotone" width={20} />
                 </div>
-                <h2 className="text-xl font-extrabold text-gray-900 tracking-tight">
+                <h2 className="text-xl font-extrabold text-ink tracking-tight">
                   3. How We Use Your Information
                 </h2>
               </div>
-              <p className="text-sm text-gray-600 leading-relaxed">
+              <p className="text-sm text-muted leading-relaxed">
                 We use the information we collect strictly for legitimate commercial and customer fulfillment purposes:
               </p>
-              <ul className="space-y-2 text-sm text-gray-600 list-disc list-inside pl-2">
+              <ul className="space-y-2 text-sm text-muted list-disc list-inside pl-2">
                 <li>Processing and fulfilling your orders, invoices, and shipment tracking.</li>
                 <li>Providing seamless customer support and handling order inquiries.</li>
                 <li>Personalizing product recommendations based on your preferences.</li>
@@ -233,34 +233,34 @@ export function PrivacyPolicy({ className = "", ...other }) {
             </article>
 
             {/* Section 4 */}
-            <article id="cookies" className="p-7 sm:p-9 rounded-[2rem] bg-white border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-gray-100">
-                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600">
+            <article id="cookies" className="p-7 sm:p-9 rounded-[2rem] bg-surface border border-line shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
+              <div className="flex items-center gap-3 pb-3 border-b border-line">
+                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">
                   <Iconify icon="solar:database-bold-duotone" width={20} />
                 </div>
-                <h2 className="text-xl font-extrabold text-gray-900 tracking-tight">
+                <h2 className="text-xl font-extrabold text-ink tracking-tight">
                   4. Cookies & Tracking Technologies
                 </h2>
               </div>
-              <p className="text-sm text-gray-600 leading-relaxed">
+              <p className="text-sm text-muted leading-relaxed">
                 We use essential cookies to maintain your active shopping cart, remember your session authentication, and analyze site performance. You can manage or disable non-essential cookies via your browser settings.
               </p>
             </article>
 
             {/* Section 5 */}
-            <article id="sharing" className="p-7 sm:p-9 rounded-[2rem] bg-white border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-gray-100">
-                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600">
+            <article id="sharing" className="p-7 sm:p-9 rounded-[2rem] bg-surface border border-line shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
+              <div className="flex items-center gap-3 pb-3 border-b border-line">
+                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">
                   <Iconify icon="solar:users-group-two-rounded-bold-duotone" width={20} />
                 </div>
-                <h2 className="text-xl font-extrabold text-gray-900 tracking-tight">
+                <h2 className="text-xl font-extrabold text-ink tracking-tight">
                   5. Third-Party Service Providers
                 </h2>
               </div>
-              <p className="text-sm text-gray-600 leading-relaxed">
+              <p className="text-sm text-muted leading-relaxed">
                 We only disclose necessary data to verified operational partners strictly bound by confidentiality:
               </p>
-              <ul className="space-y-2 text-sm text-gray-600 list-disc list-inside pl-2">
+              <ul className="space-y-2 text-sm text-muted list-disc list-inside pl-2">
                 <li><strong>Delivery & Logistics Partners:</strong> To transport and deliver orders to your shipping address.</li>
                 <li><strong>Payment Processors:</strong> To securely process payments without storing sensitive raw card details on our servers.</li>
                 <li><strong>Cloud Infrastructure & Hosting:</strong> Encrypted data storage and database management.</li>
@@ -268,49 +268,49 @@ export function PrivacyPolicy({ className = "", ...other }) {
             </article>
 
             {/* Section 6 */}
-            <article id="security" className="p-7 sm:p-9 rounded-[2rem] bg-white border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-gray-100">
-                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600">
+            <article id="security" className="p-7 sm:p-9 rounded-[2rem] bg-surface border border-line shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
+              <div className="flex items-center gap-3 pb-3 border-b border-line">
+                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">
                   <Iconify icon="solar:lock-keyhole-bold-duotone" width={20} />
                 </div>
-                <h2 className="text-xl font-extrabold text-gray-900 tracking-tight">
+                <h2 className="text-xl font-extrabold text-ink tracking-tight">
                   6. Data Security & Encryption
                 </h2>
               </div>
-              <p className="text-sm text-gray-600 leading-relaxed">
+              <p className="text-sm text-muted leading-relaxed">
                 We employ industry-standard administrative, technical, and physical safeguards—including SSL encryption, tokenization, and multi-layer firewalls—to protect against unauthorized access, loss, or alteration of your personal data.
               </p>
             </article>
 
             {/* Section 7 */}
-            <article id="retention" className="p-7 sm:p-9 rounded-[2rem] bg-white border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-gray-100">
-                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600">
+            <article id="retention" className="p-7 sm:p-9 rounded-[2rem] bg-surface border border-line shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
+              <div className="flex items-center gap-3 pb-3 border-b border-line">
+                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">
                   <Iconify icon="solar:trash-bin-trash-bold-duotone" width={20} />
                 </div>
-                <h2 className="text-xl font-extrabold text-gray-900 tracking-tight">
+                <h2 className="text-xl font-extrabold text-ink tracking-tight">
                   7. Data Retention & Account Deletion
                 </h2>
               </div>
-              <p className="text-sm text-gray-600 leading-relaxed">
+              <p className="text-sm text-muted leading-relaxed">
                 We retain personal information only for as long as needed to fulfill orders, comply with tax and accounting laws, and resolve disputes. You may request account deletion or data anonymization at any time by contacting our support desk.
               </p>
             </article>
 
             {/* Section 8 */}
-            <article id="rights" className="p-7 sm:p-9 rounded-[2rem] bg-white border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-gray-100">
-                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600">
+            <article id="rights" className="p-7 sm:p-9 rounded-[2rem] bg-surface border border-line shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
+              <div className="flex items-center gap-3 pb-3 border-b border-line">
+                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">
                   <Iconify icon="solar:key-bold-duotone" width={20} />
                 </div>
-                <h2 className="text-xl font-extrabold text-gray-900 tracking-tight">
+                <h2 className="text-xl font-extrabold text-ink tracking-tight">
                   8. Your Rights & Choices
                 </h2>
               </div>
-              <p className="text-sm text-gray-600 leading-relaxed">
+              <p className="text-sm text-muted leading-relaxed">
                 You possess full rights regarding your data:
               </p>
-              <ul className="space-y-2 text-sm text-gray-600 list-disc list-inside pl-2">
+              <ul className="space-y-2 text-sm text-muted list-disc list-inside pl-2">
                 <li><strong>Access & Portability:</strong> Request a copy of the personal information we hold about you.</li>
                 <li><strong>Correction:</strong> Update or rectify incomplete or inaccurate profile details.</li>
                 <li><strong>Opt-Out:</strong> Unsubscribe from marketing promotions with a single click in any newsletter.</li>
@@ -318,37 +318,37 @@ export function PrivacyPolicy({ className = "", ...other }) {
             </article>
 
             {/* Section 9 */}
-            <article id="children" className="p-7 sm:p-9 rounded-[2rem] bg-white border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-gray-100">
-                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600">
+            <article id="children" className="p-7 sm:p-9 rounded-[2rem] bg-surface border border-line shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
+              <div className="flex items-center gap-3 pb-3 border-b border-line">
+                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">
                   <Iconify icon="solar:user-heart-bold-duotone" width={20} />
                 </div>
-                <h2 className="text-xl font-extrabold text-gray-900 tracking-tight">
+                <h2 className="text-xl font-extrabold text-ink tracking-tight">
                   9. Children's Privacy
                 </h2>
               </div>
-              <p className="text-sm text-gray-600 leading-relaxed">
-                Our services and cosmetics store are not directed to individuals under the age of 16. We do not knowingly collect personal data from children without parental consent.
+              <p className="text-sm text-muted leading-relaxed">
+                Our services and online store are not directed to individuals under the age of 16. We do not knowingly collect personal data from children without parental consent.
               </p>
             </article>
 
             {/* Section 10 */}
-            <article id="updates" className="p-7 sm:p-9 rounded-[2rem] bg-white border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-gray-100">
-                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600">
+            <article id="updates" className="p-7 sm:p-9 rounded-[2rem] bg-surface border border-line shadow-[0_10px_30px_rgba(0,0,0,0.03)] space-y-4">
+              <div className="flex items-center gap-3 pb-3 border-b border-line">
+                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">
                   <Iconify icon="solar:refresh-circle-bold-duotone" width={20} />
                 </div>
-                <h2 className="text-xl font-extrabold text-gray-900 tracking-tight">
+                <h2 className="text-xl font-extrabold text-ink tracking-tight">
                   10. Changes to This Policy
                 </h2>
               </div>
-              <p className="text-sm text-gray-600 leading-relaxed">
+              <p className="text-sm text-muted leading-relaxed">
                 We may periodically update this Privacy Policy to reflect advancements in technology or changes in legal regulations. Any revisions will be published on this page with an updated revision date.
               </p>
             </article>
 
             {/* Section 11 */}
-            <article id="contact" className="p-7 sm:p-9 rounded-[2rem] bg-gradient-to-br from-gray-900 via-gray-900 to-teal-950 text-white shadow-xl space-y-4">
+            <article id="contact" className="p-7 sm:p-9 rounded-[2rem] bg-gradient-to-br from-gray-900 via-gray-900 to-secondary text-white shadow-xl space-y-4">
               <div className="flex items-center gap-3 pb-3 border-b border-white/15">
                 <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-white/15 text-white">
                   <Iconify icon="solar:letter-bold-duotone" width={20} />

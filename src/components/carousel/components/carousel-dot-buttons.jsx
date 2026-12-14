@@ -226,8 +226,8 @@ function DotItem({
           ease-in-out
 
           ${selected
-            ? "bg-black text-white font-semibold border-black"
-            : "border-black/10 text-gray-400"
+            ? "bg-black text-white font-semibold border-primary"
+            : "border-black/10 text-muted"
           }
 
           ${className}

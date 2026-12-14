@@ -21,7 +21,7 @@ export function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
       title="Chat with us on WhatsApp"
-      className="fixed right-4 bottom-[calc(var(--layout-nav-mobile-bottom-height,64px)+1rem)] z-[1090] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-110 hover:shadow-xl md:bottom-6 md:right-6"
+      className="fixed right-4 bottom-[calc(var(--layout-nav-mobile-bottom-height,64px)+1rem)] z-[1090] flex size-12 md:size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-110 hover:shadow-xl md:bottom-6 md:right-6"
     >
       <Iconify icon="mdi:whatsapp" width={32} />
     </a>

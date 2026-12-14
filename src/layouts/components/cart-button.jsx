@@ -96,10 +96,9 @@ export function CartButton({ className, ...other }) {
         aria-label="Cart button"
         className={[
           "relative inline-flex items-center justify-center",
-          "rounded-2xl p-2",
+          "size-11 rounded-full border border-line bg-surface/80 hover:-translate-y-0.5 hover:border-primary",
           "transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]",
-          "hover:bg-primary/[0.08] hover:scale-105",
-          "active:scale-95",
+                    "active:scale-95",
           "outline-none",
           className,
         ]
@@ -112,7 +111,7 @@ export function CartButton({ className, ...other }) {
           positioned absolutely at the top-right of the icon.
         */}
         <span className="relative inline-flex">
-          <Iconify icon="solar:cart-large-minimalistic-bold-duotone" width={28} className=" text-[#000000]" />
+          <Iconify icon="solar:cart-large-minimalistic-bold-duotone" width={24} className="text-ink" />
 
           {/*
             Badge:

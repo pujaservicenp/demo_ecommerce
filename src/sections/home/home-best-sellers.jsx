@@ -73,9 +73,9 @@ function BestSellerItem({ product, rank }) {
       className="group flex flex-col gap-3 cursor-pointer mb-4"
     >
       {/* Image wrapper */}
-      <div className="relative overflow-hidden rounded-2xl bg-gray-100 aspect-square">
+      <div className="relative overflow-hidden rounded-2xl bg-canvas aspect-square">
         {/* Rank badge */}
-        {rank && <span className="absolute top-2 left-2 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-yellow-400 text-xs font-bold text-yellow-900 shadow-sm">
+        {rank && <span className="absolute top-2 left-2 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-yellow-400 text-xs font-bold text-yellow-900 dark:text-yellow-300 shadow-sm">
           {rank}
         </span>}
 
@@ -93,12 +93,12 @@ function BestSellerItem({ product, rank }) {
 
       {/* Info */}
       <div className="flex flex-col gap-0.5 px-0.5">
-        <p className="text-sm font-medium text-gray-800 line-clamp-2 leading-snug group-hover:text-yellow-600 transition-colors">
+        <p className="text-sm font-medium text-ink line-clamp-2 leading-snug group-hover:text-yellow-600 transition-colors">
           {name}
         </p>
-        <p className="flex items-center gap-1 text-sm font-bold text-gray-900">
+        <p className="flex items-center gap-1 text-sm font-bold text-ink">
           {pricing.hasDiscount && (
-            <span className="text-gray-400 line-through font-normal">
+            <span className="text-muted line-through font-normal">
               {fCurrency(pricing.originalPrice)}
             </span>
           )}
@@ -156,15 +156,15 @@ export function HomeBestSellers({ products }) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         {/* Left */}
         <div className="flex items-center gap-3 sm:gap-4">
-          <div className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-xl bg-yellow-100 text-yellow-500">
+          <div className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-xl bg-yellow-500/10 text-yellow-500">
             <StarIcon className="h-6 w-6 sm:h-7 sm:w-7" />
           </div>
 
           <div>
-            <h2 className="text-xl font-bold text-gray-900 md:text-2xl">
+            <h2 className="text-xl font-bold text-ink md:text-2xl">
               Best Sellers
             </h2>
-            <p className="text-xs sm:text-sm text-gray-500">
+            <p className="text-xs sm:text-sm text-muted">
               Popular products and more to explore
             </p>
           </div>
@@ -178,7 +178,7 @@ export function HomeBestSellers({ products }) {
             onClick={() => emblaApi?.scrollPrev()}
             disabled={!prevEnabled}
             aria-label="Previous slide"
-            className="hidden sm:flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-sm transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+            className="hidden sm:flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-muted shadow-sm transition hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronLeftIcon className="h-4 w-4" />
           </button>
@@ -189,14 +189,14 @@ export function HomeBestSellers({ products }) {
             onClick={() => emblaApi?.scrollNext()}
             disabled={!nextEnabled}
             aria-label="Next slide"
-            className="hidden sm:flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-sm transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+            className="hidden sm:flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-muted shadow-sm transition hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronRightIcon className="h-4 w-4" />
           </button>
 
           <Link
             href="/product"
-            className="text-sm font-semibold text-gray-700 hover:underline flex items-center gap-1"
+            className="text-sm font-semibold text-muted hover:underline flex items-center gap-1"
           >
             View All <span className="sm:hidden">→</span>
           </Link>

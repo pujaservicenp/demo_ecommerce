@@ -183,9 +183,9 @@ export function RHFSelect({
             value={field.value ?? ""}
             onChange={(e) => field.onChange(e.target.value)}
             className={[
-              "w-full rounded-md border px-3 py-2 text-sm outline-none transition bg-white",
-              "focus:ring-2 focus:ring-blue-500 focus:border-blue-500",
-              error ? "border-red-500" : "border-gray-300",
+              "w-full rounded-md border px-3 py-2 text-sm outline-none transition bg-surface",
+              "focus:ring-2 focus:ring-primary focus:border-primary",
+              error ? "border-red-500" : "border-line",
               slotProps?.className || "",
             ].join(" ")}
             {...other}
@@ -194,7 +194,7 @@ export function RHFSelect({
           </select>
 
           {(error?.message || helperText) && (
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-1 text-xs text-muted">
               {error?.message || helperText}
             </p>
           )}
@@ -240,7 +240,7 @@ export function RHFMultiSelect({
           <div className="w-full relative">
             {/* LABEL */}
             {label && (
-              <label className="mb-1 block text-sm font-medium text-gray-700">
+              <label className="mb-1 block text-sm font-medium text-muted">
                 {label}
               </label>
             )}
@@ -250,17 +250,17 @@ export function RHFMultiSelect({
               onClick={() => setOpen(!open)}
               className={[
                 "w-full min-h-[42px] flex items-center justify-between",
-                "rounded-md border px-3 py-2 cursor-pointer bg-white",
+                "rounded-md border px-3 py-2 cursor-pointer bg-surface",
                 "transition",
-                "focus:ring-2 focus:ring-blue-500",
-                error ? "border-red-500" : "border-gray-300",
+                "focus:ring-2 focus:ring-primary",
+                error ? "border-red-500" : "border-line",
                 slotProps?.className || "",
               ].join(" ")}
             >
               {/* VALUE DISPLAY */}
               <div className="flex flex-wrap gap-1">
                 {!selectedItems.length && (
-                  <span className="text-gray-400 text-sm">
+                  <span className="text-muted text-sm">
                     {placeholder || "Select..."}
                   </span>
                 )}
@@ -269,7 +269,7 @@ export function RHFMultiSelect({
                   ? selectedItems.map((item) => (
                     <span
                       key={item.value}
-                      className="px-2 py-1 text-xs bg-gray-200 rounded-full"
+                      className="px-2 py-1 text-xs bg-line rounded-full"
                     >
                       {item.label}
                     </span>
@@ -277,12 +277,12 @@ export function RHFMultiSelect({
                   : selectedItems.map((item) => item.label).join(", ")}
               </div>
 
-              <span className="text-gray-500">▾</span>
+              <span className="text-muted">▾</span>
             </div>
 
             {/* DROPDOWN */}
             {open && (
-              <div className="absolute z-50 mt-1 w-full bg-white border rounded-md shadow-lg max-h-60 overflow-auto">
+              <div className="absolute z-50 mt-1 w-full bg-surface border rounded-md shadow-lg max-h-60 overflow-auto">
                 {options.map((option) => {
                   const isChecked = selected.includes(option.value);
 
@@ -293,14 +293,14 @@ export function RHFMultiSelect({
                         const newValue = toggleValue(option.value, selected);
                         field.onChange(newValue);
                       }}
-                      className="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer"
+                      className="flex items-center gap-2 px-3 py-2 hover:bg-canvas cursor-pointer"
                     >
                       {checkbox && (
                         <input
                           type="checkbox"
                           readOnly
                           checked={isChecked}
-                          className="h-4 w-4 accent-blue-600"
+                          className="h-4 w-4 accent-primary"
                         />
                       )}
 
@@ -316,7 +316,7 @@ export function RHFMultiSelect({
               <p
                 className={[
                   "mt-1 text-xs",
-                  error?.message ? "text-red-500" : "text-gray-500",
+                  error?.message ? "text-red-500" : "text-muted",
                 ].join(" ")}
               >
                 {error?.message || helperText}

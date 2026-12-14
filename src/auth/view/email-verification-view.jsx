@@ -321,8 +321,8 @@ export function EmailVerificationView() {
             {/* LOADING */}
             {isProcessing && (
                 <>
-                    <div className="h-12 w-12 border-4 border-gray-300 border-t-black rounded-full animate-spin" />
-                    <p className="text-gray-600 font-medium">
+                    <div className="h-12 w-12 border-4 border-line border-t-primary rounded-full animate-spin" />
+                    <p className="text-muted font-medium">
                         Verifying your email...
                     </p>
                 </>
@@ -333,18 +333,18 @@ export function EmailVerificationView() {
                 <>
                     <Iconify
                         icon="eva:checkmark-circle-2-fill"
-                        className="text-green-600 text-[80px]"
+                        className="text-green-600 dark:text-green-300 text-[80px]"
                     />
 
                     <h1 className="text-2xl font-bold">Email Verified!</h1>
 
-                    <p className="text-gray-600">
+                    <p className="text-muted">
                         {decodeURIComponent(
                             message || "Your email has been successfully verified."
                         )}
                     </p>
 
-                    <p className="text-gray-500">
+                    <p className="text-muted">
                         Redirecting to homepage...
                     </p>
                 </>
@@ -355,14 +355,14 @@ export function EmailVerificationView() {
                 <>
                     <Iconify
                         icon="eva:alert-circle-fill"
-                        className="text-red-600 text-[80px]"
+                        className="text-red-600 dark:text-red-300 text-[80px]"
                     />
 
                     <h1 className="text-2xl font-bold">
                         Verification Failed
                     </h1>
 
-                    <p className="text-gray-600">
+                    <p className="text-muted">
                         {decodeURIComponent(
                             message || "Verification link has expired"
                         )}
@@ -373,7 +373,7 @@ export function EmailVerificationView() {
                             onClick={handleResendVerification}
                             disabled={!canResend}
                             className="
-                px-4 py-2 bg-black text-white rounded-md text-sm
+                px-4 py-2 bg-primary text-on-primary rounded-md text-sm
                 disabled:opacity-50 disabled:cursor-not-allowed
               "
                         >
@@ -397,14 +397,14 @@ export function EmailVerificationView() {
                 <>
                     <Iconify
                         icon="eva:email-outline"
-                        className="text-blue-600 text-[80px]"
+                        className="text-primary-ink text-[80px]"
                     />
 
                     <h1 className="text-2xl font-bold">
                         Verify Your Email
                     </h1>
 
-                    <p className="text-gray-600">
+                    <p className="text-muted">
                         Please check your email inbox for verification link.
                     </p>
 
@@ -413,7 +413,7 @@ export function EmailVerificationView() {
                             onClick={handleResendVerification}
                             disabled={!canResend}
                             className="
-                px-4 py-2 bg-black text-white rounded-md text-sm
+                px-4 py-2 bg-primary text-on-primary rounded-md text-sm
                 disabled:opacity-50 disabled:cursor-not-allowed
               "
                         >

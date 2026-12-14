@@ -175,7 +175,7 @@ export function ProductDetailsSummary({
   // ── Render helpers ───────────────────────────────────────────────────────────
 
   const renderRating = () => (
-    <div className="flex items-center gap-1 text-sm text-gray-400">
+    <div className="flex items-center gap-1 text-sm text-muted">
       {/* Star rating — 5 filled stars */}
       <div className="flex items-center mr-1">
         {[1, 2, 3, 4, 5].map((star) => (
@@ -194,15 +194,15 @@ export function ProductDetailsSummary({
 
   const renderPrice = () => (
     <div className="flex flex-wrap items-center gap-2">
-      <div className="flex items-center gap-1 text-2xl font-bold text-gray-900">
+      <div className="flex items-center gap-1 text-2xl font-bold text-ink">
         {pricing.hasDiscount && (
-          <span className="text-gray-400 line-through">{fCurrency(pricing.originalPrice)}</span>
+          <span className="text-muted line-through">{fCurrency(pricing.originalPrice)}</span>
         )}
         <span>{fCurrency(pricing.finalPrice)}</span>
       </div>
 
       {pricing.isAutomatic && (
-        <span className="inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-700">
+        <span className="inline-flex items-center gap-1 rounded-full bg-green-500/10 px-2 py-0.5 text-xs font-semibold text-green-700 dark:text-green-300">
           <Iconify icon="solar:tag-price-bold" width={14} />
           {pricing.activeDiscount?.type === "fixed"
             ? `${fCurrency(pricing.discountAmount)} off`
@@ -216,7 +216,7 @@ export function ProductDetailsSummary({
     if (isQuickOrder || isOutOfStock) return null;
     return (
       <div className="flex items-center">
-        <span className="flex-1 text-[0.875rem] font-bold text-gray-800">
+        <span className="flex-1 text-[0.875rem] font-bold text-ink">
           Quantity
         </span>
         <div>
@@ -235,16 +235,16 @@ export function ProductDetailsSummary({
 
   const renderBrand = () => (
     <div className="flex items-center">
-      <span className="flex-1 text-[0.875rem] text-gray-700">Brand</span>
+      <span className="flex-1 text-[0.875rem] text-muted">Brand</span>
       <div className="flex  items-center gap-1">
-        <span className="text-[0.8rem] font-bold text-gray-900">
+        <span className="text-[0.8rem] font-bold text-ink">
           {brand?.brand_name}
         </span>
         <img
           alt={brand?.brand_name}
           title={brand?.brand_name}
           src={brand?.brand_image}
-          className="w-12 h-12 shadow-lg border-gray-300 border-[2px] rounded-full object-cover"
+          className="w-12 h-12 shadow-lg border-line border-[2px] rounded-full object-cover"
         />
       </div>
     </div>
@@ -254,7 +254,7 @@ export function ProductDetailsSummary({
     if (!categories || categories.length === 0) return null;
     return (
       <div className="flex items-center justify-between gap-4">
-        <span className="flex-shrink-0 text-[0.875rem] text-gray-700">
+        <span className="flex-shrink-0 text-[0.875rem] text-muted">
           Categories
         </span>
         <div className="flex items-center gap-2 flex-wrap justify-end">
@@ -264,7 +264,7 @@ export function ProductDetailsSummary({
               className="flex  items-center justify-center gap-1"
             >
               {/* Tooltip via title attribute — lightweight replacement */}
-              <span className="text-[0.8rem] text-gray-900 font-bold">
+              <span className="text-[0.8rem] text-ink font-bold">
                 {cat?.category_name}
               </span>
 
@@ -272,7 +272,7 @@ export function ProductDetailsSummary({
                 alt={cat?.category_name}
                 title={cat?.category_name}
                 src={cat?.web_image}
-                className="w-12 h-12 shadow-lg border-gray-300 border-[2px] rounded-full object-cover"
+                className="w-12 h-12 shadow-lg border-line border-[2px] rounded-full object-cover"
               />
             </div>
           ))}
@@ -285,7 +285,7 @@ export function ProductDetailsSummary({
     if (!hasVariant) return null;
     return (
       <div className="flex flex-col gap-4">
-        <p className="text-sm font-semibold text-gray-800">
+        <p className="text-sm font-semibold text-ink">
           Variant: {selectedVariant?.variant_name}
         </p>
         <div className="flex items-center gap-4 flex-wrap">
@@ -321,16 +321,16 @@ export function ProductDetailsSummary({
     return (
       <div className="flex items-center justify-between">
         <div className="flex flex-col">
-          <span className="text-sm font-semibold text-gray-900 whitespace-nowrap">
+          <span className="text-sm font-semibold text-ink whitespace-nowrap">
             Need more info?
           </span>
-          <span className="text-xs text-gray-500">
+          <span className="text-xs text-muted">
             Chat with the product supplier
           </span>
         </div>
         <button
           onClick={(event) => onOpenChat(event)}
-          className="ml-4 rounded-md border border-gray-300 px-4 py-1 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors whitespace-nowrap"
+          className="ml-4 rounded-md border border-line px-4 py-1 text-sm font-medium text-muted hover:bg-canvas transition-colors whitespace-nowrap"
         >
           Chat now
         </button>
@@ -354,7 +354,7 @@ export function ProductDetailsSummary({
         )}
 
         {isOutOfStock ? (
-          <div className="flex flex-[2] items-center justify-center gap-2 rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600 whitespace-nowrap">
+          <div className="flex flex-[2] items-center justify-center gap-2 rounded-xl bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-600 dark:text-red-300 whitespace-nowrap">
             <Iconify icon="solar:box-minimalistic-bold" width={20} />
             Out of Stock
           </div>
@@ -373,7 +373,7 @@ export function ProductDetailsSummary({
             {/* Buy Now */}
             <button
               onClick={handleBuyNow}
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#000000]  px-4 py-2 text-sm font-semibold text-white whitespace-nowrap hover:opacity-90 transition-opacity"
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-on-primary whitespace-nowrap hover:opacity-90 transition-opacity"
             >
               <Iconify icon="solar:bolt-bold" width={16} />
               Buy Now
@@ -390,7 +390,7 @@ export function ProductDetailsSummary({
     <div className="flex flex-col gap-2 pt-2" {...other}>
       {/* Name + rating + price */}
       <div className="flex flex-col gap-2 items-start">
-        <h1 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 m-0">
+        <h1 className="text-base sm:text-lg md:text-xl font-bold text-ink m-0">
           {name}
         </h1>
         {renderRating()}
@@ -426,5 +426,5 @@ export function ProductDetailsSummary({
 
 // ── Dashed divider ────────────────────────────────────────────────────────────
 function Divider() {
-  return <hr className="border-t border-dashed border-gray-200 my-0 py-0" />;
+  return <hr className="border-t border-dashed border-line my-0 py-0" />;
 }

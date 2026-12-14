@@ -207,8 +207,8 @@ export function ProfileSecurity() {
 
   return (
     <Form methods={methods} onSubmit={onSubmit}>
-      <div className="flex flex-col gap-3 rounded-2xl border-0  bg-white p-3 lg:p-4 shadow-md">
-        <h3 className="text-lg font-semibold text-gray-900">Security</h3>
+      <div className="flex flex-col gap-3 rounded-2xl border-0 bg-surface p-3 lg:p-4 shadow-md">
+        <h3 className="text-lg font-semibold text-ink">Security</h3>
 
         {/* Old Password */}
         <div className="relative">
@@ -217,22 +217,27 @@ export function ProfileSecurity() {
             type={showPassword ? "text" : "password"}
             label="Old password"
             className="w-full"
+            slotProps={{
+              input: {
+                endAdornment: (
+    <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="flex size-10 items-center justify-center text-muted transition hover:text-muted"
+              >
+                <Iconify
+                  icon={
+                    showPassword
+                      ? "solar:eye-bold"
+                      : "solar:eye-closed-bold"
+                  }
+                  width={20}
+                />
+              </button>
+                ),
+              },
+            }}
           />
-
-          <button
-            type="button"
-            onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 transition hover:text-gray-700"
-          >
-            <Iconify
-              icon={
-                showPassword
-                  ? "solar:eye-bold"
-                  : "solar:eye-closed-bold"
-              }
-              width={20}
-            />
-          </button>
         </div>
 
         {/* New Password */}
@@ -243,27 +248,32 @@ export function ProfileSecurity() {
             type={showPassword ? "text" : "password"}
             className="w-full"
             helperText={
-              <span className="mt-1 flex items-center gap-1 text-sm text-gray-500">
+              <span className="mt-1 flex items-center gap-1 text-sm text-muted">
                 <Iconify icon="eva:info-fill" width={16} />
                 Password must be minimum 8+
               </span>
             }
+            slotProps={{
+              input: {
+                endAdornment: (
+    <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="flex size-10 items-center justify-center text-muted transition hover:text-muted"
+              >
+                <Iconify
+                  icon={
+                    showPassword
+                      ? "solar:eye-bold"
+                      : "solar:eye-closed-bold"
+                  }
+                  width={20}
+                />
+              </button>
+                ),
+              },
+            }}
           />
-
-          <button
-            type="button"
-            onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-3.5 -translate-y-1/2 text-gray-500 transition hover:text-gray-700"
-          >
-            <Iconify
-              icon={
-                showPassword
-                  ? "solar:eye-bold"
-                  : "solar:eye-closed-bold"
-              }
-              width={20}
-            />
-          </button>
         </div>
 
         {/* Confirm Password */}
@@ -273,22 +283,27 @@ export function ProfileSecurity() {
             type={showPassword ? "text" : "password"}
             label="Confirm new password"
             className="w-full"
+            slotProps={{
+              input: {
+                endAdornment: (
+    <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="flex size-10 items-center justify-center text-muted transition hover:text-muted"
+              >
+                <Iconify
+                  icon={
+                    showPassword
+                      ? "solar:eye-bold"
+                      : "solar:eye-closed-bold"
+                  }
+                  width={20}
+                />
+              </button>
+                ),
+              },
+            }}
           />
-
-          <button
-            type="button"
-            onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 transition hover:text-gray-700"
-          >
-            <Iconify
-              icon={
-                showPassword
-                  ? "solar:eye-bold"
-                  : "solar:eye-closed-bold"
-              }
-              width={20}
-            />
-          </button>
         </div>
 
         {/* Submit */}
@@ -296,7 +311,7 @@ export function ProfileSecurity() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex items-center justify-center rounded-xl bg-black px-3 py-2 text-sm font-medium text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-70"
+            className="inline-flex items-center justify-center rounded-xl bg-primary px-3 py-2 text-sm font-medium text-on-primary transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
           >
             {isSubmitting ? "Saving..." : "Save changes"}
           </button>

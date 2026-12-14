@@ -72,9 +72,9 @@ export function FiltersResult({
   return (
     <div className={className} {...other}>
       {/* Label */}
-      <div className="text-sm font-medium mb-3 text-gray-900">
+      <div className="text-sm font-medium mb-3 text-ink">
         <strong>{totalResults}</strong>
-        <span className="text-gray-500 ml-1">results found</span>
+        <span className="text-muted ml-1">results found</span>
       </div>
 
       {/* Content */}
@@ -83,7 +83,7 @@ export function FiltersResult({
 
         <button
           onClick={onReset}
-          className="flex items-center gap-2 text-red-600 hover:text-red-700 font-medium text-sm"
+          className="flex items-center gap-2 text-red-600 dark:text-red-300 hover:text-red-700 font-medium text-sm"
         >
           <Iconify icon="solar:trash-bin-trash-bold" width={18} />
           Clear

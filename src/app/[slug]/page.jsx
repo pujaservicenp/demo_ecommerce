@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+
 import { DynamicView } from "@/sections/dynamic/view";
 
 import { getPageDetails, getAppName } from "@/api";
@@ -85,6 +87,7 @@ export default async function Page({ params }) {
   const { slug } = await params;
 
   const pageDetails = await getPageDetails(slug);
+  if (!pageDetails) notFound();
 
   return <DynamicView content={pageDetails} />;
 }

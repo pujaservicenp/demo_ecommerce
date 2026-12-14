@@ -886,7 +886,7 @@ export function CartBillingAddress() {
             <div className="flex justify-between items-center">
               <button
                 onClick={handleBack}
-                className="text-sm text-gray-700 hover:text-black"
+                className="text-sm text-muted hover:text-ink"
               >
                 ← Back
               </button>
@@ -894,7 +894,7 @@ export function CartBillingAddress() {
               {isLogin && (
                 <button
                   onClick={addressForm.onTrue}
-                  className="px-3 py-1.5 border rounded-md text-sm hover:bg-gray-50"
+                  className="px-3 py-1.5 border rounded-md text-sm hover:bg-canvas"
                 >
                   + New address
                 </button>
@@ -914,7 +914,7 @@ export function CartBillingAddress() {
                       <div className="flex gap-2">
                         <button
                           onClick={() => handleDelete(address.address_id)}
-                          className="text-sm text-red-600 border px-3 py-1 rounded"
+                          className="text-sm text-red-600 dark:text-red-300 border px-3 py-1 rounded"
                         >
                           Delete
                         </button>
@@ -996,7 +996,7 @@ export function CartBillingAddress() {
           <button
             onClick={handleCheckout}
             disabled={!selectedAddress || isCheckoutLoading}
-            className="w-full bg-black text-white py-3 rounded-md disabled:opacity-50"
+            className="w-full bg-primary text-on-primary py-3 rounded-md disabled:opacity-50"
           >
             {getCheckoutButtonLabel({ isLogin, paymentMethod, isCheckoutLoading })}
           </button>

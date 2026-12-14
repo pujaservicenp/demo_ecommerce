@@ -245,10 +245,10 @@ export function HomeCustomerLogos() {
 
           {/* Text */}
           <div className="text-left">
-            <h2 className="text-[1.25rem] font-bold text-gray-900 md:text-[1.5rem]">
+            <h2 className="text-[1.25rem] font-bold text-ink md:text-[1.5rem]">
               Trusted by Leading Brands
             </h2>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-muted">
               Our valued partners and customers
             </p>
           </div>
@@ -290,7 +290,7 @@ function CustomerLogoItem({ client, primaryColor }) {
     <div
       className="
         group flex min-h-[120px] min-w-[48%] items-center justify-center
-        overflow-visible rounded-2xl border bg-white p-2
+        overflow-visible rounded-2xl border bg-surface p-2
         transition-all duration-300 ease-in-out
         hover:-translate-y-[2px] hover:shadow-md
         sm:min-w-[30%] md:min-w-[22%] lg:min-w-[15%]

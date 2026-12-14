@@ -47,8 +47,8 @@ export function LoadingScreen({ portal = false, className = '', ...other }) {
         {...other}
       >
         <div className="w-full max-w-[360px]">
-          <div className="h-1 w-full overflow-hidden rounded bg-gray-200">
-            <div className="h-full w-1/2 animate-pulse bg-gray-500" />
+          <div className="h-1 w-full overflow-hidden rounded bg-line">
+            <div className="h-full w-1/2 animate-pulse bg-muted" />
           </div>
         </div>
       </div>

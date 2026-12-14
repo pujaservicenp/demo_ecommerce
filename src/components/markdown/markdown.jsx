@@ -101,6 +101,7 @@ import rehypeHighlight from 'rehype-highlight';
 import clsx from 'clsx';
 
 import { isExternalLink } from 'minimal-shared/utils';
+import { normalizeSpaces } from '@/utils/html-text';
 import { RouterLink } from '@/routes/components';
 import { Image } from '../image';
 import { htmlToMarkdown, isMarkdownContent } from './html-to-markdown';
@@ -110,7 +111,7 @@ import { htmlToMarkdown, isMarkdownContent } from './html-to-markdown';
 export function Markdown({ children, className = '', ...other }) {
   const formattedContent = useMemo(() => {
     if (!children) return '';
-    const str = `${children}`.trim();
+    const str = normalizeSpaces(children).trim();
 
     // If it contains HTML tags (like <p>, <ul>, <h3>, <strong>)
     if (/<[a-z][\s\S]*>/i.test(str)) {
@@ -170,7 +171,7 @@ const components = {
   // LISTS
   ul: ({ children, ...props }) => (
     <ul
-      className="pl-6 my-3 space-y-1 text-gray-700"
+      className="pl-6 my-3 space-y-1 text-muted"
       style={{ listStyleType: 'disc', listStylePosition: 'outside' }}
       {...props}
     >
@@ -179,7 +180,7 @@ const components = {
   ),
   ol: ({ children, ...props }) => (
     <ol
-      className="pl-6 my-3 space-y-1 text-gray-700"
+      className="pl-6 my-3 space-y-1 text-muted"
       style={{ listStyleType: 'decimal', listStylePosition: 'outside' }}
       {...props}
     >
@@ -195,7 +196,7 @@ const components = {
   // TABLE WRAPPER FOR OVERFLOW
   table: ({ children, ...props }) => (
     <div className="w-full overflow-x-auto my-4">
-      <table className="w-full min-w-full divide-y divide-gray-200" {...props}>
+      <table className="w-full min-w-full divide-y divide-line" {...props}>
         {children}
       </table>
     </div>
@@ -215,7 +216,7 @@ const components = {
     const external = isExternalLink(href);
 
     const className =
-      'text-blue-600 dark:text-blue-400 underline underline-offset-2 hover:opacity-80 transition';
+      'text-primary-ink dark:text-blue-400 underline underline-offset-2 hover:opacity-80 transition';
 
     if (external) {
       return (
@@ -239,7 +240,7 @@ const components = {
 
   // BLOCK CODE WRAPPER
   pre: ({ children }) => (
-    <div className="my-4 overflow-x-auto rounded-lg bg-zinc-900 p-4 text-sm text-white">
+    <div className="my-4 overflow-x-auto rounded-lg bg-primary p-4 text-sm text-on-primary">
       <pre className="whitespace-pre-wrap">{children}</pre>
     </div>
   ),
@@ -253,7 +254,7 @@ const components = {
     }
 
     return (
-      <code className="rounded bg-gray-200 px-1 py-0.5 text-sm dark:bg-gray-800">
+      <code className="rounded bg-line px-1 py-0.5 text-sm ">
         {children}
       </code>
     );

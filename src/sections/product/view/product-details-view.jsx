@@ -124,7 +124,7 @@ export function ProductDetailsView({ product, relatedProducts }) {
       description="Oops! The product you're looking for isn't available. Check out our other amazing products!"
       action={
         <RouterLink href={paths.product.root}>
-          <button className="mt-3 inline-flex items-center gap-1 rounded-md px-4 py-2 text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors">
+          <button className="mt-3 inline-flex items-center gap-1 rounded-md px-4 py-2 text-sm font-medium text-muted hover:text-ink transition-colors">
             <Iconify icon="eva:arrow-ios-back-fill" width={16} />
             Back to List
           </button>
@@ -165,9 +165,9 @@ export function ProductDetailsView({ product, relatedProducts }) {
       </div>
 
       {/* Tabs Card */}
-      <div className="rounded-2xl bg-white shadow-sm overflow-hidden px-4 pb-5 pt-2 md:px-8 md:pb-8">
+      <div className="rounded-2xl bg-surface shadow-sm overflow-hidden px-4 pb-5 pt-2 md:px-8 md:pb-8">
         {/* Tab Bar */}
-        <div className="border-b border-gray-500/[0.08] overflow-x-auto overflow-y-hidden">
+        <div className="border-b border-line/[0.08] overflow-x-auto overflow-y-hidden">
           <div className="flex gap-0 w-full min-w-max">
             {/* Description tab */}
             <TabButton
@@ -248,7 +248,7 @@ export function ProductDetailsView({ product, relatedProducts }) {
             "fixed z-[999] flex cursor-pointer items-center justify-center",
             "right-5 sm:right-5 md:right-6",
             "bottom-20 sm:bottom-20 md:bottom-6",
-            "rounded-full bg-white p-2",
+            "rounded-full bg-surface p-2",
             "text-primary shadow-[0_12px_24px_0_rgba(0,0,0,0.12)]",
             "transition-opacity duration-200 hover:opacity-75",
           ].join(" ")}
@@ -262,13 +262,13 @@ export function ProductDetailsView({ product, relatedProducts }) {
             "pointer-events-none fixed z-[1000]",
             "right-[72px] sm:right-[72px] md:right-[82px]",
             "bottom-[148px] sm:bottom-[148px] md:bottom-[96px]",
-            "whitespace-nowrap rounded bg-gray-800 px-2 py-1 text-xs text-white",
+            "whitespace-nowrap rounded bg-primary px-2 py-1 text-xs text-on-primary",
             "opacity-0 transition-opacity group-hover:opacity-100",
           ].join(" ")}
         >
           Chat with us
           {/* Arrow pointing right */}
-          <span className="absolute left-full top-1/2 -translate-y-1/2 border-4 border-transparent border-l-gray-800" />
+          <span className="absolute left-full top-1/2 -translate-y-1/2 border-4 border-transparent border-l-primary" />
         </span>
       </div>
 
@@ -307,7 +307,7 @@ function TabButton({ active, onClick, children, primaryColor }) {
         "border-b-2 -mb-[2px]",
         active
           ? "border-primary text-primary"
-          : "border-transparent text-gray-500 hover:text-gray-800",
+          : "border-transparent text-muted hover:text-ink",
       ].join(" ")}
       style={
         active && primaryColor

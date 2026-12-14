@@ -16,8 +16,8 @@ export function ContactMap({ className = '', ...other }) {
   const address = vendor?.address || 'Main Street, Kathmandu, Nepal';
   const phone = vendor?.contact_info || '+977-9800000000';
   const email = vendor?.email;
-  const primaryColor = vendor?.primary_color || '#2563eb';
-  const secondaryColor = vendor?.secondary_color || '#7c3aed';
+  const primaryColor = "var(--primary)";
+  const secondaryColor = "var(--secondary)";
 
   const handleCopyAddress = () => {
     if (!address) return;
@@ -29,7 +29,7 @@ export function ContactMap({ className = '', ...other }) {
 
   return (
     <div
-      className={`flex flex-col h-full rounded-[2.5rem] bg-white p-7 sm:p-9 md:p-10 border border-gray-100/80 shadow-[0_20px_50px_rgba(0,0,0,0.06)] relative overflow-hidden ${className}`}
+      className={`flex flex-col h-full rounded-[2.5rem] bg-surface p-7 sm:p-9 md:p-10 border border-line/80 shadow-[0_20px_50px_rgba(0,0,0,0.06)] relative overflow-hidden ${className}`}
       {...other}
     >
       {/* Decorative ambient background glow */}
@@ -43,16 +43,16 @@ export function ContactMap({ className = '', ...other }) {
       />
 
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-gray-100">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-line">
         <div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider mb-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             Location & Directions
           </div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-gray-900">
+          <h2 className="text-2xl font-extrabold tracking-tight text-ink">
             Visit Our Store
           </h2>
-          <p className="text-gray-500 text-xs sm:text-sm mt-1 truncate max-w-sm">
+          <p className="text-muted text-xs sm:text-sm mt-1 truncate max-w-sm">
             {address}
           </p>
         </div>
@@ -63,7 +63,7 @@ export function ContactMap({ className = '', ...other }) {
             href={map_link}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-100/90 text-gray-800 text-xs font-bold transition-all duration-300 hover:bg-gray-900 hover:text-white shrink-0 shadow-sm group"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-canvas/90 text-ink text-xs font-bold transition-all duration-300 hover:bg-primary hover:text-white shrink-0 shadow-sm group"
           >
             <span>Google Maps</span>
             <Iconify
@@ -76,11 +76,11 @@ export function ContactMap({ className = '', ...other }) {
       </div>
 
       {/* Map Viewport Card */}
-      <div className="group relative w-full flex-1 min-h-[320px] rounded-2xl overflow-hidden shadow-inner border border-gray-200/80 bg-gray-100">
+      <div className="group relative w-full flex-1 min-h-[320px] rounded-2xl overflow-hidden shadow-inner border border-line/80 bg-canvas">
         {map_link ? (
           <>
             {/* Loading background */}
-            <div className="absolute inset-0 bg-gradient-to-br from-gray-100 via-gray-200 to-gray-100 animate-pulse z-0" />
+            <div className="absolute inset-0 bg-gradient-to-br from-canvas via-line to-canvas animate-pulse z-0" />
             
             <iframe
               src={map_link}
@@ -94,7 +94,7 @@ export function ContactMap({ className = '', ...other }) {
           </>
         ) : (
           /* Fallback visual when no iframe map link is provided */
-          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-gray-50 to-gray-100">
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-canvas to-canvas">
             <div
               className="flex items-center justify-center w-16 h-16 rounded-2xl text-white shadow-lg mb-4"
               style={{
@@ -103,10 +103,10 @@ export function ContactMap({ className = '', ...other }) {
             >
               <Iconify icon="solar:map-point-wave-bold-duotone" width={34} />
             </div>
-            <h3 className="text-gray-900 text-base font-bold">
+            <h3 className="text-ink text-base font-bold">
               {vendor?.vendor_name || 'Store Location'}
             </h3>
-            <p className="text-gray-500 text-sm max-w-xs mt-1">
+            <p className="text-muted text-sm max-w-xs mt-1">
               {address}
             </p>
           </div>
@@ -114,31 +114,31 @@ export function ContactMap({ className = '', ...other }) {
 
         {/* Floating badge inside map */}
         <div className="absolute top-3.5 left-3.5 z-20 pointer-events-none">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md shadow-md border border-white/60 text-gray-800 text-xs font-bold">
-            <Iconify icon="solar:map-point-bold-duotone" className="text-indigo-600" width={16} />
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface/90 backdrop-blur-md shadow-md border border-line/60 text-ink text-xs font-bold">
+            <Iconify icon="solar:map-point-bold-duotone" className="text-primary-ink" width={16} />
             <span>Storefront</span>
           </div>
         </div>
       </div>
 
       {/* Quick Action Ribbon */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 pt-6 border-t border-gray-100">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 pt-6 border-t border-line">
         
         {/* Call Action */}
         <a
           href={`tel:${phone}`}
-          className="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-gray-50 border border-gray-200/70 text-gray-700 text-xs font-bold transition-all duration-300 hover:bg-gray-100 hover:text-gray-900 hover:-translate-y-0.5"
+          className="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-canvas border border-line/70 text-muted text-xs font-bold transition-all duration-300 hover:bg-canvas hover:text-ink hover:-translate-y-0.5"
         >
-          <Iconify icon="solar:phone-calling-rounded-bold-duotone" className="text-indigo-600" width={17} />
+          <Iconify icon="solar:phone-calling-rounded-bold-duotone" className="text-primary-ink" width={17} />
           <span>Call Us</span>
         </a>
 
         {/* Email Action */}
         <a
           href={`mailto:${email || 'support@glowon.com'}`}
-          className="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-gray-50 border border-gray-200/70 text-gray-700 text-xs font-bold transition-all duration-300 hover:bg-gray-100 hover:text-gray-900 hover:-translate-y-0.5"
+          className="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-canvas border border-line/70 text-muted text-xs font-bold transition-all duration-300 hover:bg-canvas hover:text-ink hover:-translate-y-0.5"
         >
-          <Iconify icon="solar:letter-bold-duotone" className="text-indigo-600" width={17} />
+          <Iconify icon="solar:letter-bold-duotone" className="text-primary-ink" width={17} />
           <span>Email Us</span>
         </a>
 
@@ -146,11 +146,11 @@ export function ContactMap({ className = '', ...other }) {
         <button
           type="button"
           onClick={handleCopyAddress}
-          className="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-gray-50 border border-gray-200/70 text-gray-700 text-xs font-bold transition-all duration-300 hover:bg-gray-100 hover:text-gray-900 hover:-translate-y-0.5 cursor-pointer"
+          className="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-canvas border border-line/70 text-muted text-xs font-bold transition-all duration-300 hover:bg-canvas hover:text-ink hover:-translate-y-0.5 cursor-pointer"
         >
           <Iconify
             icon={copied ? 'solar:check-circle-bold' : 'solar:copy-bold-duotone'}
-            className={copied ? 'text-emerald-500' : 'text-indigo-600'}
+            className={copied ? 'text-emerald-500' : 'text-primary-ink'}
             width={17}
           />
           <span>{copied ? 'Copied!' : 'Copy Address'}</span>

@@ -84,14 +84,14 @@ export function RejectionFiles({ files, className, ...other }) {
 
         return (
           <li key={path} className="flex flex-col">
-            <span className="text-sm font-semibold text-gray-900">
+            <span className="text-sm font-semibold text-ink">
               {path} {size ? `- ${fData(size)}` : ""}
             </span>
 
             {errors.map((error) => (
               <span
                 key={error.code}
-                className="text-xs text-gray-600"
+                className="text-xs text-muted"
               >
                 - {error.message}
               </span>

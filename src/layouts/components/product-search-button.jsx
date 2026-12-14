@@ -82,7 +82,7 @@ export function ProductSearchButton({ className = "", sx, ...other }) {
   })();
 
   return (
-    <div className="relative lg:hidden flex items-center justify-center" {...other}>
+    <div className="relative flex items-center justify-center" {...other}>
       {/* Trigger button */}
       <button
         ref={anchorRef}
@@ -91,7 +91,7 @@ export function ProductSearchButton({ className = "", sx, ...other }) {
         className={`relative inline-flex items-center justify-center p-2 rounded-2xl bg-transparent border-none cursor-pointer text-current outline-none
           transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]
           hover:bg-primary/[0.08] hover:scale-105 active:scale-95
-          focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${className}`}
+          focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${className}`}
       >
         <Iconify icon="mingcute:search-line" width={24} />
       </button>
@@ -100,12 +100,12 @@ export function ProductSearchButton({ className = "", sx, ...other }) {
       {open && (
         <div
           ref={popoverRef}
-          className="fixed left-4 right-4 top-[72px] sm:absolute sm:top-auto sm:-right-1 sm:left-auto sm:mt-4 sm:w-80 rounded-2xl bg-white shadow-2xl z-[1300] overflow-hidden"
+          className="fixed left-4 right-4 top-[72px] sm:absolute sm:top-auto sm:-right-1 sm:left-auto sm:mt-4 sm:w-80 rounded-2xl bg-surface shadow-2xl z-[1300] overflow-hidden"
         >
           <Combobox value={selectedItem} onChange={handleChange}>
             {/* Search input */}
-            <div className="flex items-center border-b border-gray-100 px-3">
-              <span className="text-gray-400 mr-2 flex-shrink-0">
+            <div className="flex items-center border-b border-line px-3">
+              <span className="text-muted mr-2 flex-shrink-0">
                 <Iconify icon="eva:search-fill" width={20} />
               </span>
 
@@ -115,11 +115,11 @@ export function ProductSearchButton({ className = "", sx, ...other }) {
                 displayValue={(item) => item?.name ?? ""}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={handleKeyDown}
-                className="w-full py-3 text-sm text-gray-800 placeholder-gray-400 bg-transparent outline-none"
+                className="w-full py-3 text-sm text-ink placeholder-muted bg-transparent outline-none"
               />
 
               {isLoading && (
-                <span className="ml-2 text-blue-500 flex-shrink-0">
+                <span className="ml-2 text-primary-ink flex-shrink-0">
                   <Iconify icon="svg-spinners:8-dots-rotate" width={18} />
                 </span>
               )}
@@ -139,7 +139,7 @@ export function ProductSearchButton({ className = "", sx, ...other }) {
                         key="view-all"
                         value={product}
                         className={({ active }) =>
-                          `mx-1 my-0.5 rounded-lg cursor-pointer ${active ? "bg-gray-50" : ""}`
+                          `mx-1 my-0.5 rounded-lg cursor-pointer ${active ? "bg-canvas" : ""}`
                         }
                       >
                         <RouterLink
@@ -147,10 +147,10 @@ export function ProductSearchButton({ className = "", sx, ...other }) {
                           onClick={() => setOpen(false)}
                           className="flex items-center gap-1 p-1 no-underline text-inherit w-full"
                         >
-                          <span className="flex items-center justify-center w-6 h-6 rounded-xl bg-blue-50 text-blue-600 flex-shrink-0">
+                          <span className="flex items-center justify-center w-6 h-6 rounded-xl bg-primary/10 text-primary-ink flex-shrink-0">
                             <Iconify icon="eva:search-fill" width={18} />
                           </span>
-                          <span className="text-sm font-semibold text-blue-600 truncate">
+                          <span className="text-sm font-semibold text-primary-ink truncate">
                             {product.name}
                           </span>
                         </RouterLink>
@@ -166,7 +166,7 @@ export function ProductSearchButton({ className = "", sx, ...other }) {
                       key={product.product_id}
                       value={product}
                       className={({ active }) =>
-                        `mx-1 my-0.5 rounded-lg cursor-pointer ${active ? "bg-gray-50" : ""}`
+                        `mx-1 my-0.5 rounded-lg cursor-pointer ${active ? "bg-canvas" : ""}`
                       }
                     >
                       <RouterLink
@@ -177,7 +177,7 @@ export function ProductSearchButton({ className = "", sx, ...other }) {
                         <img
                           src={product.featured_image || "/assets/placeholder.png"}
                           alt={product.name}
-                          className="w-5 h-5 rounded-lg object-cover flex-shrink-0 bg-gray-100"
+                          className="w-5 h-5 rounded-lg object-cover flex-shrink-0 bg-canvas"
                         />
 
                         <div className="flex-1 min-w-0">
@@ -187,8 +187,8 @@ export function ProductSearchButton({ className = "", sx, ...other }) {
                                 key={index}
                                 className={
                                   part.highlight
-                                    ? "font-semibold text-blue-600"
-                                    : "font-medium text-gray-800"
+                                    ? "font-semibold text-primary-ink"
+                                    : "font-medium text-ink"
                                 }
                               >
                                 {part.text}

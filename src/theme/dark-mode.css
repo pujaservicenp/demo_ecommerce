@@ -51,7 +51,7 @@ html.dark body {
   :where(.dark) .to-white { --tw-gradient-to: #171c26; }
 }
 
-.dark :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) {
+.dark :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not(.bg-transparent) {
   background-color: #171c26;
   color: #f3f4f6;
 }

@@ -7,7 +7,7 @@ import { PrivacyPolicy } from "../privacy-policy";
 
 export function PolicyView() {
   return (
-    <div className="relative bg-gradient-to-b from-gray-50/40 via-white to-gray-50/60 min-h-screen">
+    <div className="relative bg-gradient-to-b from-canvas/40 via-surface to-canvas/60 min-h-screen">
       <PrivacyHero />
       <PrivacyPolicy />
     </div>

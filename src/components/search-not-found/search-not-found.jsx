@@ -54,7 +54,7 @@ export function SearchNotFound({ query, className = '', ...other }) {
   if (!query) {
     return (
       <p
-        className="text-sm text-gray-500 dark:text-gray-400"
+        className="text-sm text-muted "
         {...other}
       >
         Please enter keywords
@@ -68,14 +68,14 @@ export function SearchNotFound({ query, className = '', ...other }) {
       {...other}
     >
       {/* TITLE */}
-      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+      <h3 className="text-lg font-semibold text-ink ">
         Not found
       </h3>
 
       {/* DESCRIPTION */}
-      <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+      <p className="text-sm text-muted leading-relaxed">
         No results found for{' '}
-        <strong className="text-gray-900 dark:text-white">
+        <strong className="text-ink ">
           "{query}"
         </strong>
         .<br />

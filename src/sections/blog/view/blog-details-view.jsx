@@ -19,7 +19,7 @@ function RecentBlogCard({ blog }) {
   return (
     <RouterLink
       href={paths.blog.details(slug)}
-      className="group flex gap-4 p-3 no-underline bg-white dark:bg-gray-900 border border-gray-500/12 rounded-2xl transition-all duration-300 hover:border-primary-main hover:shadow-[0_4px_20px_rgba(var(--primary-main-channel),0.15)]"
+      className="group flex gap-4 p-3 no-underline bg-surface border border-line/12 rounded-2xl transition-all duration-300 hover:border-primary-main hover:shadow-[0_4px_20px_rgba(var(--primary-main-channel),0.15)]"
     >
       <div className="w-20 h-20 shrink-0 rounded-xl overflow-hidden">
         <img
@@ -31,13 +31,13 @@ function RecentBlogCard({ blog }) {
       </div>
 
       <div className="flex flex-col gap-1 flex-1 min-w-0">
-        <p className="font-semibold text-sm text-gray-900 dark:text-gray-100 leading-[1.4] line-clamp-2">
+        <p className="font-semibold text-sm text-ink leading-[1.4] line-clamp-2">
           {title}
         </p>
 
         <div className="flex items-center gap-1">
-          <Iconify icon="solar:calendar-linear" width={14} className="text-gray-400" />
-          <span className="text-xs text-gray-500">{fDate(created_at)}</span>
+          <Iconify icon="solar:calendar-linear" width={14} className="text-muted" />
+          <span className="text-xs text-muted">{fDate(created_at)}</span>
         </div>
       </div>
     </RouterLink>
@@ -111,10 +111,10 @@ function SidebarSkeleton() {
     <div className="flex flex-col gap-4">
       {[1, 2, 3, 4].map((item) => (
         <div key={item} className="flex gap-4">
-          <div className="w-20 h-20 rounded-xl bg-gray-200 dark:bg-gray-700 animate-pulse shrink-0" />
+          <div className="w-20 h-20 rounded-xl bg-line animate-pulse shrink-0" />
           <div className="flex flex-col gap-2 flex-1">
-            <div className="h-4 w-full rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
-            <div className="h-4 w-3/5 rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
+            <div className="h-4 w-full rounded bg-line animate-pulse" />
+            <div className="h-4 w-3/5 rounded bg-line animate-pulse" />
           </div>
         </div>
       ))}
@@ -147,7 +147,7 @@ export function BlogDetailsView({ slug }) {
       action={
         <RouterLink
           href={paths.blog.root}
-          className="inline-flex items-center gap-2 mt-6 px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-primary border border-gray-300 hover:border-primary transition-colors"
+          className="inline-flex items-center gap-2 mt-6 px-4 py-2 rounded-lg text-sm font-medium text-muted hover:text-primary border border-line hover:border-primary transition-colors"
         >
           <Iconify icon="eva:arrow-ios-back-fill" width={16} />
           Back to List
@@ -197,16 +197,16 @@ export function BlogDetailsView({ slug }) {
               </div>
 
               {/* Dot separator */}
-              <span className="hidden sm:block w-1 h-1 rounded-full bg-gray-400" />
+              <span className="hidden sm:block w-1 h-1 rounded-full bg-muted" />
 
               {/* Date */}
               <div className="flex items-center gap-2">
-                <Iconify icon="solar:calendar-bold" width={18} className="text-gray-400" />
+                <Iconify icon="solar:calendar-bold" width={18} className="text-muted" />
                 <span className="text-gray-300 text-sm">{fDate(created_at)}</span>
               </div>
 
               {/* Dot separator */}
-              <span className="hidden sm:block w-1 h-1 rounded-full bg-gray-400" />
+              <span className="hidden sm:block w-1 h-1 rounded-full bg-muted" />
 
               {/* Reading time */}
               {/* <div className="flex items-center gap-2">
@@ -236,7 +236,7 @@ export function BlogDetailsView({ slug }) {
 
           {/* Main Content */}
           <div className="md:col-span-8">
-            <div className="p-3 md:p-3 rounded-3xl bg-white  border border-gray-500/12">
+            <div className="p-3 md:p-3 rounded-3xl bg-surface border border-line/12">
               {/* Article Body */}
               <div
                 className="
@@ -249,7 +249,7 @@ export function BlogDetailsView({ slug }) {
             {/* Back Button */}
             <RouterLink
               href={paths.blog.root}
-              className="inline-flex items-center gap-2 mt-2 px-0 py-2 rounded-lg text-sm text-gray-500 hover:text-primary hover:bg-primary/8 transition-all duration-200"
+              className="inline-flex items-center gap-2 mt-2 px-0 py-2 rounded-lg text-sm text-muted hover:text-primary hover:bg-primary/8 transition-all duration-200"
             >
               <Iconify icon="solar:arrow-left-linear" width={20} />
               Back to all articles
@@ -261,12 +261,12 @@ export function BlogDetailsView({ slug }) {
             <div className="md:sticky md:top-24 flex flex-col gap-6">
 
               {/* Recent Posts */}
-              <div className="p-3 rounded-3xl bg-white  border border-gray-500/12">
+              <div className="p-3 rounded-3xl bg-surface border border-line/12">
                 <div className="flex flex-col gap-6">
                   {/* Header */}
                   <div className="flex items-center gap-3">
                     {/* <div className="w-1 h-6 rounded bg-primary" /> */}
-                    <h3 className="text-base font-bold text-gray-900 ">
+                    <h3 className="text-base font-bold text-ink ">
                       Recent Posts
                     </h3>
                   </div>
@@ -281,7 +281,7 @@ export function BlogDetailsView({ slug }) {
                       ))}
                     </div>
                   ) : (
-                    <p className="text-sm text-gray-500 text-center py-4">
+                    <p className="text-sm text-muted text-center py-4">
                       No other posts available
                     </p>
                   )}
@@ -290,7 +290,7 @@ export function BlogDetailsView({ slug }) {
                   {recentBlogs.length > 0 && (
                     <RouterLink
                       href={paths.blog.root}
-                      className="inline-flex items-center justify-center gap-2 w-full px-4 py-2 rounded-lg border border-gray-500/24 text-sm font-medium text-gray-900 dark:text-gray-100 hover:border-primary hover:bg-primary/8 transition-all duration-200"
+                      className="inline-flex items-center justify-center gap-2 w-full px-4 py-2 rounded-lg border border-line/24 text-sm font-medium text-ink hover:border-primary hover:bg-primary/8 transition-all duration-200"
                     >
                       View All Posts
                       <Iconify icon="solar:arrow-right-linear" width={18} />

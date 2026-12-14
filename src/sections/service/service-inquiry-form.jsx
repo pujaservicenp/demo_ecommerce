@@ -252,8 +252,8 @@ const inquirySchema = z.object({
 export function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
   const { vendor } = useAppSelector((state) => state.vendor);
 
-  const primaryColor = vendor?.primary_color || "#2563eb";
-  const secondaryColor = vendor?.secondary_color || "#7c3aed";
+  const primaryColor = "var(--primary)";
+  const secondaryColor = "var(--secondary)";
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -300,7 +300,7 @@ export function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
     <>
       <Toaster position="top-right" />
 
-      <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-none md:p-8">
+      <div className="rounded-3xl border border-line bg-surface p-6 shadow-none md:p-8">
         <div className="space-y-6">
           {/* Header */}
           <div>
@@ -308,7 +308,7 @@ export function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
               <div
                 className="rounded-xl p-3"
                 style={{
-                  backgroundColor: `${primaryColor}20`,
+                  backgroundColor: `color-mix(in srgb, ${primaryColor} 13%, transparent)`,
                   color: primaryColor,
                 }}
               >
@@ -318,12 +318,12 @@ export function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
                 />
               </div>
 
-              <h3 className="text-lg font-bold text-gray-900">
+              <h3 className="text-lg font-bold text-ink">
                 Send Inquiry
               </h3>
             </div>
 
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-muted">
               Have questions about this service? Fill out the form below and
               we'll get back to you shortly.
             </p>
@@ -344,7 +344,7 @@ export function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
                 className={`w-full rounded-xl border px-4 py-3 outline-none transition-all
                   ${errors.full_name
                     ? "border-red-500 focus:ring-2 focus:ring-red-200"
-                    : "border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    : "border-line focus:border-primary focus:ring-2 focus:ring-primary/30"
                   }`}
               />
 
@@ -364,7 +364,7 @@ export function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
                 className={`w-full rounded-xl border px-4 py-3 outline-none transition-all
                   ${errors.email
                     ? "border-red-500 focus:ring-2 focus:ring-red-200"
-                    : "border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    : "border-line focus:border-primary focus:ring-2 focus:ring-primary/30"
                   }`}
               />
 
@@ -384,7 +384,7 @@ export function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
                 className={`w-full rounded-xl border px-4 py-3 outline-none transition-all
                   ${errors.phone_number
                     ? "border-red-500 focus:ring-2 focus:ring-red-200"
-                    : "border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    : "border-line focus:border-primary focus:ring-2 focus:ring-primary/30"
                   }`}
               />
 
@@ -404,7 +404,7 @@ export function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
                 className={`w-full rounded-xl border px-4 py-3 outline-none transition-all
                   ${errors.subject
                     ? "border-red-500 focus:ring-2 focus:ring-red-200"
-                    : "border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    : "border-line focus:border-primary focus:ring-2 focus:ring-primary/30"
                   }`}
               />
 
@@ -424,7 +424,7 @@ export function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
                 className={`w-full rounded-xl border px-4 py-3 outline-none transition-all
                   ${errors.message
                     ? "border-red-500 focus:ring-2 focus:ring-red-200"
-                    : "border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    : "border-line focus:border-primary focus:ring-2 focus:ring-primary/30"
                   }`}
               />
 
@@ -472,7 +472,7 @@ export function ServiceInquiryForm({ serviceTitle, serviceSlug }) {
           </form>
 
           {/* Privacy Note */}
-          <div className="flex items-center justify-center gap-2 text-center text-xs text-gray-500">
+          <div className="flex items-center justify-center gap-2 text-center text-xs text-muted">
             <Iconify
               icon="solar:shield-check-bold"
               width={14}

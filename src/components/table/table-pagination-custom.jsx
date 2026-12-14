@@ -135,28 +135,28 @@ export function TablePaginationCustom({
   return (
     <div
       className={[
-        "flex flex-col gap-4 rounded-xl border border-gray-100 bg-white px-4 py-3 shadow-sm",
+        "flex flex-col gap-4 rounded-xl border border-line bg-surface px-4 py-3 shadow-sm",
         "sm:flex-row sm:items-center sm:justify-between",
         className,
       ].join(" ")}
     >
       {/* LEFT: INFO */}
-      <div className="text-sm text-gray-600">
+      <div className="text-sm text-muted">
         Showing{" "}
-        <span className="font-medium text-gray-900">
+        <span className="font-medium text-ink">
           {total === 0
             ? 0
             : page * rowsPerPage + 1}
         </span>
         {" – "}
-        <span className="font-medium text-gray-900">
+        <span className="font-medium text-ink">
           {Math.min(
             (page + 1) * rowsPerPage,
             total
           )}
         </span>{" "}
         of{" "}
-        <span className="font-medium text-gray-900">
+        <span className="font-medium text-ink">
           {total}
         </span>
       </div>
@@ -172,7 +172,7 @@ export function TablePaginationCustom({
               Number(e.target.value)
             )
           }
-          className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700 outline-none transition focus:border-gray-300 focus:bg-white"
+          className="rounded-lg border border-line bg-canvas px-3 py-2 text-sm text-muted outline-none transition focus:border-line focus:bg-surface"
         >
           {rowsPerPageOptions.map((opt) => (
             <option key={opt} value={opt}>
@@ -182,18 +182,18 @@ export function TablePaginationCustom({
         </select>
 
         {/* Pagination buttons */}
-        <div className="flex items-center gap-1 rounded-lg bg-gray-50 p-1">
+        <div className="flex items-center gap-1 rounded-lg bg-canvas p-1">
           <button
             onClick={() =>
               onPageChange?.(page - 1)
             }
             disabled={page === 0}
-            className="rounded-md px-3 py-1.5 text-sm text-gray-600 transition hover:bg-white disabled:opacity-40"
+            className="rounded-md px-3 py-1.5 text-sm text-muted transition hover:bg-surface disabled:opacity-40"
           >
             ←
           </button>
 
-          <div className="px-2 text-sm font-medium text-gray-700">
+          <div className="px-2 text-sm font-medium text-muted">
             {page + 1} / {totalPages}
           </div>
 
@@ -204,7 +204,7 @@ export function TablePaginationCustom({
             disabled={
               page + 1 >= totalPages
             }
-            className="rounded-md px-3 py-1.5 text-sm text-gray-600 transition hover:bg-white disabled:opacity-40"
+            className="rounded-md px-3 py-1.5 text-sm text-muted transition hover:bg-surface disabled:opacity-40"
           >
             →
           </button>
@@ -217,8 +217,8 @@ export function TablePaginationCustom({
             className={[
               "rounded-full px-3 py-1.5 text-sm transition",
               dense
-                ? "bg-gray-900 text-white"
-                : "bg-gray-100 text-gray-700 hover:bg-gray-200",
+                ? "bg-primary text-on-primary"
+                : "bg-canvas text-muted hover:bg-line",
             ].join(" ")}
           >
             Dense

@@ -155,9 +155,9 @@ export function GoogleCallbackView() {
             {isProcessing && !error && (
                 <>
                     {/* Spinner */}
-                    <div className="h-12 w-12 animate-spin rounded-full border-4 border-gray-300 border-t-blue-600" />
+                    <div className="h-12 w-12 animate-spin rounded-full border-4 border-line border-t-primary" />
 
-                    <p className="text-lg text-gray-600">
+                    <p className="text-lg text-muted">
                         Completing Google sign-in...
                     </p>
                 </>
@@ -175,12 +175,12 @@ export function GoogleCallbackView() {
                         Authentication Failed
                     </h2>
 
-                    <p className="text-gray-600">{error}</p>
+                    <p className="text-muted">{error}</p>
 
                     <div className="mt-4 flex gap-3">
                         <RouterLink
                             href={paths.auth.signIn}
-                            className="rounded-lg bg-black px-4 py-2 text-white"
+                            className="rounded-lg bg-primary px-4 py-2 text-on-primary"
                         >
                             Back to Sign In
                         </RouterLink>

@@ -38,23 +38,23 @@ export function HomeTechFeatures() {
         {FEATURES.map((feature, index) => (
           <div
             key={index}
-            className="flex flex-row items-center gap-4 rounded-2xl border border-gray-200 bg-white p-5 transition-all duration-300 hover:shadow-md"
+            className="flex flex-row items-center gap-4 rounded-2xl border border-line bg-surface p-5 transition-all duration-300 hover:shadow-md"
           >
             {/* Icon */}
-            <div className="flex items-center justify-center text-gray-900">
+            <div className="flex items-center justify-center text-ink">
               <Iconify icon={feature.icon} width={36} />
             </div>
 
             {/* Content */}
             <div className="flex flex-col justify-center">
-              <h3 className="text-[0.95rem] font-bold text-gray-900">
+              <h3 className="text-[0.95rem] font-bold text-ink">
                 {feature.title}
               </h3>
 
               {/* Pink Divider */}
-              <div className="my-1.5 h-[1px] w-6 bg-pink-500" />
+              <div className="my-1.5 h-[1px] w-6 bg-primary" />
 
-              <p className="text-[0.8rem] text-gray-500">
+              <p className="text-[0.8rem] text-muted">
                 {feature.description}
               </p>
             </div>

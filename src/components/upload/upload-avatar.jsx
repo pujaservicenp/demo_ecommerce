@@ -186,7 +186,7 @@ export function UploadAvatar({
         className={mergeClasses([
           uploadClasses.uploadBox,
           "group relative mx-auto h-36 w-36 cursor-pointer overflow-hidden rounded-full border border-dashed p-1",
-          hasError ? "border-red-500" : "border-gray-300",
+          hasError ? "border-red-500" : "border-line",
           isDragActive && "opacity-70",
           disabled && "pointer-events-none opacity-50",
           className,
@@ -210,7 +210,7 @@ export function UploadAvatar({
               "upload-placeholder absolute inset-0 z-10 flex flex-col items-center justify-center gap-1 rounded-full transition-opacity duration-200",
               hasError
                 ? "bg-red-500/10 text-red-500"
-                : "bg-gray-500/10 text-gray-400",
+                : "bg-muted/10 text-muted",
               hasFile
                 ? "bg-black/60 text-white opacity-0 group-hover:opacity-100"
                 : "opacity-100 hover:opacity-70",

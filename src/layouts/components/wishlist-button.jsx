@@ -83,7 +83,7 @@ export function WishlistButton({ className = "", ...other }) {
         p-2
         rounded-lg
         transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]
-        hover:bg-red-50
+        hover:bg-red-500/10
         hover:scale-105
         active:scale-95
         group

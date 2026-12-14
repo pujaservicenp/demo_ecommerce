@@ -64,7 +64,7 @@ export const FlagIcon = forwardRef(function FlagIcon(props, ref) {
       ref={ref}
       className={mergeClasses([
         "w-[26px] h-[20px] flex-shrink-0 overflow-hidden rounded-[5px]",
-        "inline-flex items-center justify-center bg-gray-100",
+        "inline-flex items-center justify-center bg-canvas",
         className,
       ])}
       {...other}

@@ -243,8 +243,8 @@ export function FonepayQrDialog({ open, orderId, initialData, onClose, onSuccess
                     className="h-7 w-auto"
                 />
             </div>
-            <p className="mb-4 text-center text-sm text-gray-500">
-                Use your <span className="font-semibold text-gray-700">Mobile Banking or Wallets App</span> to
+            <p className="mb-4 text-center text-sm text-muted">
+                Use your <span className="font-semibold text-muted">Mobile Banking or Wallets App</span> to
                 scan
             </p>
         </>
@@ -258,10 +258,10 @@ export function FonepayQrDialog({ open, orderId, initialData, onClose, onSuccess
                         className="mb-4 flex h-16 w-16 items-center justify-center rounded-full"
                         style={{ backgroundColor: "#e9f9ef" }}
                     >
-                        <Iconify icon="solar:check-circle-bold" className="h-9 w-9 text-emerald-600" />
+                        <Iconify icon="solar:check-circle-bold" className="h-9 w-9 text-emerald-600 dark:text-emerald-300" />
                     </div>
-                    <h3 className="mb-1 text-lg font-semibold text-gray-900">Payment successful</h3>
-                    <p className="text-sm text-gray-500">Your Fonepay payment has been verified.</p>
+                    <h3 className="mb-1 text-lg font-semibold text-ink">Payment successful</h3>
+                    <p className="text-sm text-muted">Your Fonepay payment has been verified.</p>
                 </div>
             );
         }
@@ -269,11 +269,11 @@ export function FonepayQrDialog({ open, orderId, initialData, onClose, onSuccess
         if (!qrMessage) {
             return (
                 <div className="flex flex-col items-center py-4 text-center">
-                    <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100">
-                        <Iconify icon="solar:qr-code-bold" className="h-9 w-9 text-gray-400" />
+                    <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-canvas">
+                        <Iconify icon="solar:qr-code-bold" className="h-9 w-9 text-muted" />
                     </div>
-                    <h3 className="mb-1 text-lg font-semibold text-gray-900">QR unavailable</h3>
-                    <p className="mb-5 text-sm text-gray-500">
+                    <h3 className="mb-1 text-lg font-semibold text-ink">QR unavailable</h3>
+                    <p className="mb-5 text-sm text-muted">
                         We couldn't get a QR code for this payment. Your order is saved — you can try again.
                     </p>
                     <button
@@ -296,45 +296,45 @@ export function FonepayQrDialog({ open, orderId, initialData, onClose, onSuccess
                         <img
                             src={qrDataUrl}
                             alt="Fonepay QR code"
-                            className="h-48 w-48 rounded-lg border border-gray-100"
+                            className="h-48 w-48 rounded-lg border border-line"
                         />
                     ) : (
-                        <div className="flex h-48 w-48 items-center justify-center rounded-lg bg-gray-50 text-xs text-gray-400">
+                        <div className="flex h-48 w-48 items-center justify-center rounded-lg bg-canvas text-xs text-muted">
                             Generating QR...
                         </div>
                     )}
                 </div>
 
-                <p className="mb-4 text-center text-lg font-semibold text-gray-900">
+                <p className="mb-4 text-center text-lg font-semibold text-ink">
                     {fCurrency(amount)}
                 </p>
 
                 {isScanned && uiState.key === "pending" && (
-                    <div className="mb-4 rounded-lg bg-blue-50 px-3 py-2 text-center text-xs text-blue-700">
+                    <div className="mb-4 rounded-lg bg-primary/10 px-3 py-2 text-center text-xs text-primary-ink">
                         QR scanned — confirm the payment in your app.
                     </div>
                 )}
 
                 {uiState.key === "paid_pending_finalize" && (
-                    <div className="mb-4 rounded-lg bg-amber-50 px-3 py-2 text-center text-xs text-amber-700">
+                    <div className="mb-4 rounded-lg bg-amber-500/10 px-3 py-2 text-center text-xs text-amber-700 dark:text-amber-300">
                         Payment received — finishing verification. No need to pay again.
                     </div>
                 )}
 
                 {uiState.key === "errors_pending" && (
-                    <div className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-center text-xs text-red-600">
+                    <div className="mb-4 rounded-lg bg-red-500/10 px-3 py-2 text-center text-xs text-red-600 dark:text-red-300">
                         Verification unavailable right now. Try checking again.
                     </div>
                 )}
 
                 {uiState.key === "abandoned" && (
-                    <div className="mb-4 rounded-lg bg-gray-100 px-3 py-2 text-center text-xs text-gray-600">
+                    <div className="mb-4 rounded-lg bg-canvas px-3 py-2 text-center text-xs text-muted">
                         Automatic checks stopped. This isn't proof of failure — you can still check manually.
                     </div>
                 )}
 
                 {errorMessage && (
-                    <div className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-center text-xs text-red-600">
+                    <div className="mb-4 rounded-lg bg-red-500/10 px-3 py-2 text-center text-xs text-red-600 dark:text-red-300">
                         {errorMessage}
                     </div>
                 )}
@@ -350,10 +350,10 @@ export function FonepayQrDialog({ open, orderId, initialData, onClose, onSuccess
                 </button>
 
                 <div className="mt-5">
-                    <p className="mb-2 text-xs font-semibold text-gray-700">
+                    <p className="mb-2 text-xs font-semibold text-muted">
                         How to pay using this QR code:
                     </p>
-                    <ul className="list-disc space-y-1 pl-4 text-xs text-gray-500">
+                    <ul className="list-disc space-y-1 pl-4 text-xs text-muted">
                         {HOW_TO_STEPS.map((step) => (
                             <li key={step}>{step}</li>
                         ))}
@@ -376,7 +376,7 @@ export function FonepayQrDialog({ open, orderId, initialData, onClose, onSuccess
                         type="button"
                         onClick={onClose}
                         aria-label="Close"
-                        className="text-gray-400 transition hover:text-gray-600"
+                        className="text-muted transition hover:text-muted"
                     >
                         <Iconify icon="mdi:close" className="h-5 w-5" />
                     </button>

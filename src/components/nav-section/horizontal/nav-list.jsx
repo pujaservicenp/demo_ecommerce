@@ -260,8 +260,8 @@ export function NavList({
         <div
           className={clsx(
             'absolute z-50 min-w-[180px]',
-            'bg-white dark:bg-gray-900',
-            'shadow-lg rounded-md border border-gray-200 dark:border-gray-800',
+            'bg-surface ',
+            'shadow-lg rounded-md border border-line ',
             'p-2',
             depth === 0
               ? 'top-full left-0 mt-2'

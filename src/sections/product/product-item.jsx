@@ -1,4 +1,5 @@
 
+import { readableOn } from "@/theme/color.mjs";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -153,7 +154,7 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
   const renderPrice = (pricing) => (
     <>
       {pricing.hasDiscount && (
-        <span className="text-gray-400 line-through">{fCurrency(pricing.originalPrice)}</span>
+        <span className="text-muted line-through">{fCurrency(pricing.originalPrice)}</span>
       )}
       <span>{fCurrency(pricing.finalPrice)}</span>
     </>
@@ -169,7 +170,7 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
     return (
       <RouterLink
         href={detailsHref}
-        className="relative block bg-gray-50 overflow-hidden group"
+        className="relative block bg-canvas overflow-hidden group"
       >
         {/* Trending Badge */}
         {/* {isTrending && (
@@ -183,7 +184,7 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
         {cardPricing.hasDiscount && cardPricing.discountPercentage > 0 && (
           <span
             className="absolute top-2 right-2 z-10 text-white text-[0.65rem] font-bold px-2 py-0.5 rounded-full"
-            style={{ backgroundColor: primaryColor }}
+            style={{ backgroundColor: primaryColor, color: readableOn(primaryColor) }}
           >
             -{cardPricing.discountPercentage}%
           </span>
@@ -207,7 +208,7 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
       <RouterLink
         href={detailsHref}
         title={name}
-        className="text-sm font-semibold text-gray-800 truncate hover:text-[var(--primary-color)] transition-colors duration-200"
+        className="text-sm font-semibold text-ink truncate hover:text-[var(--primary-color)] transition-colors duration-200"
         style={{ "--primary-color": primaryColor }}
       >
         {name}
@@ -217,7 +218,7 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
       <div className="flex items-center justify-between">
         <div
           className="flex items-center gap-1 text-sm font-semibold"
-          style={{ color: primaryColor }}
+          style={{ color: "var(--primary-ink)" }}
         >
           {renderPrice(cardPricing)}
         </div>
@@ -226,8 +227,8 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
         {isLogin && (
           <button
             onClick={productInWishlist ? handleRemoveFromWishlist : handleAddToWishlist}
-            className="hidden sm:flex items-center justify-center p-1 rounded-full hover:bg-gray-100 transition-colors"
-            style={{ color: primaryColor }}
+            className="hidden sm:flex items-center justify-center p-1 rounded-full hover:bg-canvas transition-colors"
+            style={{ color: "var(--primary-ink)" }}
           >
             <Iconify
               icon={`solar:heart-${productInWishlist ? "bold" : "outline"}`}
@@ -244,7 +245,7 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
             <button
               type="button"
               disabled
-              className="flex-1 flex items-center justify-center gap-1.5 text-sm font-semibold text-white bg-gray-400 py-1.5 px-2 rounded-lg cursor-not-allowed"
+              className="flex-1 flex items-center justify-center gap-1.5 text-sm font-semibold text-white bg-muted py-1.5 px-2 rounded-full cursor-not-allowed"
             >
               <Iconify icon="solar:box-minimalistic-bold" width={15} />
               Out of Stock
@@ -254,8 +255,8 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
             <button
               onClick={handleFrontAction(handleAddToCart)}
               disabled={isUnavailable}
-              className="flex-1 flex items-center justify-center gap-1.5 text-sm font-semibold text-white py-1.5 px-2 rounded-lg transition-shadow hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ backgroundColor: primaryColor }}
+              className="flex-1 flex items-center justify-center gap-1.5 text-sm font-semibold  py-1.5 px-2 rounded-full transition-shadow hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+              style={{ backgroundColor: primaryColor, color: readableOn(primaryColor) }}
             >
               <Iconify icon="solar:cart-plus-bold" width={15} />
               <span className="sm:hidden">Cart</span>
@@ -269,7 +270,7 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
               onClick={productInWishlist ? handleRemoveFromWishlist : handleAddToWishlist}
               className="sm:hidden flex items-center justify-center p-1.5 rounded-lg transition-colors"
               style={{
-                color: primaryColor,
+                color: "var(--primary-ink)",
                 backgroundColor: `${primaryColor}15`,
               }}
             >
@@ -286,10 +287,10 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
           <button
             onClick={handleFrontAction(handleBuyNow)}
             disabled={isUnavailable}
-            className="w-full flex items-center justify-center gap-1.5 text-sm font-semibold py-1.5 px-2 rounded-lg border transition-colors hover:bg-opacity-10 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full flex items-center justify-center gap-1.5 text-sm font-semibold py-1.5 px-2 rounded-full border transition-colors hover:bg-opacity-10 disabled:opacity-50 disabled:cursor-not-allowed"
             style={{
               borderColor: primaryColor,
-              color: primaryColor,
+              color: "var(--primary-ink)",
             }}
             onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = `${primaryColor}15`)}
             onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "transparent")}
@@ -311,12 +312,12 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
         {/* Header */}
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-gray-800" title={name}>
+            <p className="truncate text-sm font-semibold text-ink" title={name}>
               {name}
             </p>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-muted">
               Select {variantTypeName.toLowerCase()}:{" "}
-              <span className="font-medium text-gray-700">{selectedVariant?.variant_name}</span>
+              <span className="font-medium text-muted">{selectedVariant?.variant_name}</span>
             </p>
           </div>
 
@@ -324,7 +325,7 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
             type="button"
             aria-label="Close variant selection"
             onClick={() => setIsFlipped(false)}
-            className="flex shrink-0 items-center justify-center rounded-full p-1 text-gray-500 hover:bg-gray-100"
+            className="flex shrink-0 items-center justify-center rounded-full p-1 text-muted hover:bg-canvas"
           >
             <Iconify icon="mingcute:close-line" width={18} />
           </button>
@@ -343,7 +344,7 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
                 disabled={isOutOfStock}
                 onClick={() => setSelectedVariant(variant)}
                 title={isOutOfStock ? `${variant.variant_name} - out of stock` : variant.variant_name}
-                className={`flex flex-col items-center gap-1 rounded-lg border-2 p-1 transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${isSelected ? "" : "border-gray-200 hover:border-gray-400"
+                className={`flex flex-col items-center gap-1 rounded-lg border-2 p-1 transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${isSelected ? "" : "border-line hover:border-line"
                   }`}
                 style={isSelected ? { borderColor: primaryColor } : undefined}
               >
@@ -367,7 +368,7 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
         </div>
 
         {/* Selected price */}
-        <div className="flex items-center gap-1 text-sm font-semibold" style={{ color: primaryColor }}>
+        <div className="flex items-center gap-1 text-sm font-semibold" style={{ color: "var(--primary-ink)" }}>
           {renderPrice(selectedPricing)}
         </div>
 
@@ -377,8 +378,8 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
             type="button"
             onClick={handleAddToCart}
             disabled={!canOrderSelected}
-            className="flex w-full items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-semibold text-white transition-shadow hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
-            style={{ backgroundColor: primaryColor }}
+            className="flex w-full items-center justify-center gap-1.5 rounded-full px-2 py-1.5 text-sm font-semibold  transition-shadow hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
+            style={{ backgroundColor: primaryColor, color: readableOn(primaryColor) }}
           >
             <Iconify icon="solar:cart-plus-bold" width={15} />
             Add to Cart
@@ -388,8 +389,8 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
             type="button"
             onClick={handleBuyNow}
             disabled={!canOrderSelected}
-            className="flex w-full items-center justify-center gap-1.5 rounded-lg border px-2 py-1.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50"
-            style={{ borderColor: primaryColor, color: primaryColor }}
+            className="flex w-full items-center justify-center gap-1.5 rounded-full border px-2 py-1.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+            style={{ borderColor: primaryColor, color: "var(--primary-ink)" }}
             onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = `${primaryColor}15`)}
             onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "transparent")}
           >
@@ -402,7 +403,7 @@ export function ProductItem({ product, detailsHref, isTrending = false }) {
   };
 
   const faceClassName =
-    "h-full flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white p-3 lg:p-3.5 backface-hidden";
+    "h-full flex flex-col overflow-hidden rounded-2xl border border-line bg-surface p-3 lg:p-3.5 backface-hidden";
 
   return (
     <div

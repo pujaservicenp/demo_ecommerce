@@ -96,7 +96,7 @@ export function ProductQuickOrderView({ product, relatedProducts }) {
       action={
         <RouterLink
           href={paths.product.root}
-          className="mt-3 inline-flex items-center gap-2 rounded-xl bg-black px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+          className="mt-3 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition hover:opacity-90"
         >
           <Iconify
             icon="eva:arrow-ios-back-fill"
@@ -122,9 +122,9 @@ export function ProductQuickOrderView({ product, relatedProducts }) {
     ];
 
     return (
-      <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
+      <div className="overflow-hidden rounded-2xl border border-line bg-surface">
         {/* Tab Header */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-gray-200 px-4 md:px-6">
+        <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 md:px-6">
           {tabsList.map((tab) => {
             const active = tabs.value === tab.value;
 
@@ -136,14 +136,14 @@ export function ProductQuickOrderView({ product, relatedProducts }) {
                   tabs.onChange(null, tab.value)
                 }
                 className={`relative px-4 py-4 text-sm font-semibold transition ${active
-                  ? "text-black"
-                  : "text-gray-500 hover:text-black"
+                  ? "text-ink"
+                  : "text-muted hover:text-ink"
                   }`}
               >
                 {tab.label}
 
                 {active && (
-                  <span className="absolute bottom-0 left-0 h-[2px] w-full bg-black" />
+                  <span className="absolute bottom-0 left-0 h-[2px] w-full bg-primary" />
                 )}
               </button>
             );

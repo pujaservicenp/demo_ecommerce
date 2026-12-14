@@ -123,7 +123,7 @@ export function ProductDetailsCarousel({ carousel, images }) {
           {slides.map((slide, index) => (
             <div
               key={index}
-              className="min-w-[320px] cursor-zoom-in"
+              className="min-w-0 cursor-zoom-in"
               onClick={() => lightbox.onOpen(slide.src)}
             >
               <Image
@@ -138,7 +138,7 @@ export function ProductDetailsCarousel({ carousel, images }) {
       </div>
 
       {/* THUMBNAILS */}
-      <div className="w-[360px]">
+      <div className="w-full max-w-[360px]">
         <CarouselThumbs
           ref={carousel.thumbs.thumbsRef}
           options={carousel.options?.thumbs}

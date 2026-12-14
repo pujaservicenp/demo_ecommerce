@@ -364,10 +364,10 @@ export function AboutStats() {
     aboutData?.counters || [];
 
   const primaryColor =
-    vendor?.primary_color || "#2563eb";
+    "var(--primary)";
 
   const secondaryColor =
-    vendor?.secondary_color || "#7c3aed";
+    "var(--secondary)";
 
   if (
     aboutLoading ||

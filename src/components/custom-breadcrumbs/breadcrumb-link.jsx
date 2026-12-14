@@ -77,8 +77,8 @@ export function BreadcrumbsLink({
     <span
       {...props}
       className={clsx(
-        'inline-flex items-center gap-2 text-sm font-medium text-gray-900',
-        disabled && 'text-gray-400 pointer-events-none cursor-default',
+        'inline-flex items-center gap-2 text-sm font-medium text-ink',
+        disabled && 'text-muted pointer-events-none cursor-default',
         className
       )}
     >

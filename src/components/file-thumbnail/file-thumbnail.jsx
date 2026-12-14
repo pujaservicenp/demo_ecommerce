@@ -161,7 +161,7 @@ export const FileThumbnail = forwardRef((props, ref) => {
       ref={ref}
       className={clsx(
         "w-9 h-9 flex items-center justify-center relative flex-shrink-0",
-        "rounded-md overflow-hidden bg-gray-100",
+        "rounded-md overflow-hidden bg-canvas",
         fileThumbnailClasses.root,
         className
       )}

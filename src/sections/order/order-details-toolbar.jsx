@@ -38,26 +38,26 @@ export function OrderDetailsToolbar({
   // ----------------------------------------------------------------------
 
   const statusStyles = {
-    completed: "bg-emerald-50 text-emerald-600",
-    delivered: "bg-emerald-50 text-emerald-600",
+    completed: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300",
+    delivered: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300",
     confirmed:
       "bg-[color-mix(in_srgb,var(--vendor-primary-color,#111827)_10%,white)] text-[var(--vendor-primary-color,#111827)]",
-    processing: "bg-indigo-50 text-indigo-600",
-    pending: "bg-amber-50 text-amber-600",
-    cancelled: "bg-red-50 text-red-600",
-    returned: "bg-gray-100 text-gray-600",
+    processing: "bg-primary/10 text-primary-ink",
+    pending: "bg-amber-500/10 text-amber-600 dark:text-amber-300",
+    cancelled: "bg-red-500/10 text-red-600 dark:text-red-300",
+    returned: "bg-canvas text-muted",
   };
 
   const statusClass =
     statusStyles[status] ||
-    "bg-gray-100 text-gray-600";
+    "bg-canvas text-muted";
 
   // ----------------------------------------------------------------------
 
   return (
     <>
       {/* HEADER CARD */}
-      <div className="mb-8 flex flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm md:flex-row md:items-center md:justify-between">
+      <div className="mb-8 flex flex-col gap-5 rounded-2xl border border-line bg-surface p-5 shadow-sm md:flex-row md:items-center md:justify-between">
 
         {/* LEFT */}
         <div className="flex items-start gap-3">
@@ -65,7 +65,7 @@ export function OrderDetailsToolbar({
           {/* BACK */}
           <a
             href={backHref}
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-50 text-gray-600 transition hover:bg-gray-100"
+            className="flex h-10 w-10 items-center justify-center rounded-xl bg-canvas text-muted transition hover:bg-canvas"
           >
             <Iconify icon="eva:arrow-ios-back-fill" />
           </a>
@@ -74,7 +74,7 @@ export function OrderDetailsToolbar({
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
 
-              <h1 className="text-xl font-semibold text-gray-900 md:text-2xl">
+              <h1 className="text-xl font-semibold text-ink md:text-2xl">
                 Order #{orderNumber}
               </h1>
 
@@ -88,7 +88,7 @@ export function OrderDetailsToolbar({
               </span>
             </div>
 
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-muted">
               Created {fDateTime(createdAt)}
             </p>
           </div>
@@ -101,7 +101,7 @@ export function OrderDetailsToolbar({
             {isDone ? (
               <button
                 onClick={() => handleAction("returned")}
-                className="rounded-xl bg-red-50 px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-100"
+                className="rounded-xl bg-red-500/10 px-4 py-2 text-sm font-medium text-red-600 dark:text-red-300 transition hover:bg-red-500/10"
               >
                 Return Order
               </button>
@@ -111,7 +111,7 @@ export function OrderDetailsToolbar({
                   onClick={() =>
                     handleAction("cancelled")
                   }
-                  className="rounded-xl bg-gray-50 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
+                  className="rounded-xl bg-canvas px-4 py-2 text-sm font-medium text-muted transition hover:bg-canvas"
                 >
                   Cancel
                 </button>

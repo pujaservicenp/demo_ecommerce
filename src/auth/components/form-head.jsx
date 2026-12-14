@@ -13,10 +13,10 @@ export function FormHead({ className = '', icon, title, description, ...other })
         className={`flex flex-col gap-1.5 text-center whitespace-pre-line ${className}`}
         {...other}
       >
-        <h1 className="text-xl font-semibold text-gray-900">{title}</h1>
+        <h1 className="font-display text-2xl font-extrabold tracking-tight text-ink">{title}</h1>
 
         {description && (
-          <p className="text-sm font-medium text-gray-500">{description}</p>
+          <p className="text-sm font-medium text-muted">{description}</p>
         )}
       </div>
     </>

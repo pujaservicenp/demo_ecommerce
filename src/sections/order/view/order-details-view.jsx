@@ -82,7 +82,7 @@ export function OrderDetailsView({ orderId }) {
 
         {/* Right Section - Shipping */}
         <div className="md:col-span-4">
-          <div className="rounded-xl bg-white shadow-sm">
+          <div className="rounded-xl bg-surface shadow-sm">
             <OrderDetailsShipping address={address} />
           </div>
 

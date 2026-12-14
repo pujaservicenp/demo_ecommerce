@@ -942,15 +942,15 @@ export function ProductQuickOrderForm({ product, variant }) {
         <div className="space-y-6">
 
           {/* FORM */}
-          <div className="rounded-2xl border border-gray-200 bg-white shadow-sm">
+          <div className="rounded-2xl border border-line bg-surface shadow-sm">
             <div className="space-y-6 p-6">
 
-              <h2 className="text-xl font-semibold text-gray-900">
+              <h2 className="text-xl font-semibold text-ink">
                 Customer Information
               </h2>
 
               {!!errorMessage && (
-                <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+                <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-300">
                   {errorMessage}
                 </div>
               )}
@@ -980,9 +980,9 @@ export function ProductQuickOrderForm({ product, variant }) {
                 helperText="Required only for first-time customers"
               />
 
-              <div className="border-t border-dashed border-gray-300" />
+              <div className="border-t border-dashed border-line" />
 
-              <h2 className="text-xl font-semibold text-gray-900">
+              <h2 className="text-xl font-semibold text-ink">
                 Delivery Address
               </h2>
 
@@ -1040,9 +1040,9 @@ export function ProductQuickOrderForm({ product, variant }) {
                 rows={3}
               />
 
-              <div className="border-t border-dashed border-gray-300" />
+              <div className="border-t border-dashed border-line" />
 
-              <h2 className="text-xl font-semibold text-gray-900">
+              <h2 className="text-xl font-semibold text-ink">
                 Additional Information
               </h2>
 
@@ -1061,16 +1061,16 @@ export function ProductQuickOrderForm({ product, variant }) {
           </div>
 
           {/* SUMMARY */}
-          <div className="rounded-2xl border border-gray-200 bg-white shadow-sm">
+          <div className="rounded-2xl border border-line bg-surface shadow-sm">
             <div className="space-y-5 p-6">
 
-              <h2 className="text-xl font-semibold text-gray-900">
+              <h2 className="text-xl font-semibold text-ink">
                 Order Summary
               </h2>
 
               <div className="flex items-center justify-between">
                 <div className="flex flex-1 items-center gap-3">
-                  <span className="text-sm text-gray-500">
+                  <span className="text-sm text-muted">
                     Quantity
                   </span>
 
@@ -1092,7 +1092,7 @@ export function ProductQuickOrderForm({ product, variant }) {
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-500">
+                <span className="text-sm text-muted">
                   Shipping
                 </span>
 
@@ -1103,7 +1103,7 @@ export function ProductQuickOrderForm({ product, variant }) {
                 </span>
               </div>
 
-              <div className="border-t border-dashed border-gray-300" />
+              <div className="border-t border-dashed border-line" />
 
               <div className="flex items-center justify-between">
                 <span className="text-lg font-semibold">
@@ -1118,7 +1118,7 @@ export function ProductQuickOrderForm({ product, variant }) {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex h-12 w-full items-center justify-center rounded-xl bg-black text-sm font-semibold text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-70"
+                className="flex h-12 w-full items-center justify-center rounded-xl bg-primary text-sm font-semibold text-on-primary transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {isSubmitting
                   ? "Placing order..."
@@ -1132,18 +1132,18 @@ export function ProductQuickOrderForm({ product, variant }) {
       {/* OTP MODAL */}
       {otpDialogOpen && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl bg-surface p-6 shadow-2xl">
 
             <div className="text-center">
-              <h2 className="text-2xl font-bold text-gray-900">
+              <h2 className="text-2xl font-bold text-ink">
                 Verify OTP
               </h2>
 
-              <p className="mt-2 text-sm text-gray-500">
+              <p className="mt-2 text-sm text-muted">
                 Enter the 6-digit code sent to
               </p>
 
-              <p className="mt-1 font-medium text-gray-800">
+              <p className="mt-1 font-medium text-ink">
                 {userEmail}
               </p>
 
@@ -1153,7 +1153,7 @@ export function ProductQuickOrderForm({ product, variant }) {
             </div>
 
             {!!errorMessage && (
-              <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+              <div className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-300">
                 {errorMessage}
               </div>
             )}
@@ -1173,7 +1173,7 @@ export function ProductQuickOrderForm({ product, variant }) {
                   onChange={(e) =>
                     handleOtpChange(index, e.target.value)
                   }
-                  className="h-14 w-12 rounded-xl border border-gray-300 text-center text-xl font-bold outline-none transition focus:border-black"
+                  className="h-14 w-12 rounded-xl border border-line text-center text-xl font-bold outline-none transition focus:border-primary"
                 />
               ))}
             </div>
@@ -1183,7 +1183,7 @@ export function ProductQuickOrderForm({ product, variant }) {
               <button
                 onClick={handleVerifyOtp}
                 disabled={isVerifying}
-                className="flex h-12 items-center justify-center rounded-xl bg-black font-semibold text-white transition hover:bg-gray-800"
+                className="flex h-12 items-center justify-center rounded-xl bg-primary font-semibold text-on-primary transition hover:brightness-110"
               >
                 {isVerifying
                   ? "Verifying..."
@@ -1192,7 +1192,7 @@ export function ProductQuickOrderForm({ product, variant }) {
 
               <button
                 onClick={handleCloseOtpDialog}
-                className="h-12 rounded-xl border border-gray-300 font-semibold text-gray-700 transition hover:bg-gray-100"
+                className="h-12 rounded-xl border border-line font-semibold text-muted transition hover:bg-canvas"
               >
                 Cancel
               </button>

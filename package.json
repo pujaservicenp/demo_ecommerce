@@ -35,6 +35,7 @@
     "framer-motion": "^12.4.7",
     "laravel-echo": "^2.0.2",
     "lowlight": "^3.3.0",
+    "lucide-react": "^1.91.0",
     "minimal-shared": "^1.0.5",
     "next": "15.5.9",
     "next-sitemap": "^4.2.3",
@@ -70,7 +71,9 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/eslintrc": "^3",
+    "@playwright/test": "^1.66.0",
     "critters": "^0.0.23",
     "eslint": "^9",
     "eslint-config-next": "15.5.9",

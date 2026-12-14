@@ -118,8 +118,8 @@ export function CartOverview() {
   const renderLoading = () => (
     <div className="h-[340px] flex items-center justify-center">
       <div className="w-full max-w-[320px]">
-        <div className="h-1 w-full bg-gray-200 rounded overflow-hidden">
-          <div className="h-full bg-gray-800 animate-[loading_1.5s_ease-in-out_infinite] rounded" />
+        <div className="h-1 w-full bg-line rounded overflow-hidden">
+          <div className="h-full bg-primary animate-[loading_1.5s_ease-in-out_infinite] rounded" />
         </div>
       </div>
     </div>
@@ -139,18 +139,18 @@ export function CartOverview() {
       <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
         {/* Left: Cart items — 8/12 cols */}
         <div className="md:col-span-8">
-          <div className="bg-white rounded-xl shadow-md mb-2 py-3">
+          <div className="bg-surface rounded-xl shadow-md mb-2 py-3">
             {/* Card Header */}
             <div className="flex items-center justify-between p-2">
               <p className="text-base font-medium">
                 Cart{" "}
-                <span className="text-gray-500">({totalItems} items)</span>
+                <span className="text-muted">({totalItems} items)</span>
               </p>
 
               {!isCartEmpty && (
                 <button
                   onClick={confirmDialog.onTrue}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-red-600 dark:text-red-300 bg-red-500/10 hover:bg-red-500/10 transition-colors"
                 >
                   <Iconify icon="solar:trash-bin-trash-bold" className="w-4 h-4" />
                   Clear
@@ -176,7 +176,7 @@ export function CartOverview() {
           {/* Continue Shopping */}
           <RouterLink
             href={paths.product.root}
-            className="inline-flex items-center gap-1 text-sm text-gray-700 hover:text-gray-900 transition-colors"
+            className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink transition-colors"
           >
             <Iconify icon="eva:arrow-ios-back-fill" className="w-4 h-4" />
             Continue shopping
@@ -191,7 +191,7 @@ export function CartOverview() {
             type="submit"
             disabled={isCartEmpty}
             onClick={handleProceedToAddress}
-            className="w-full py-2 rounded-lg text-sm font-semibold text-white bg-gray-900 hover:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-2 rounded-lg text-sm font-semibold text-on-primary bg-primary hover:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Proceed to Checkout
           </button>

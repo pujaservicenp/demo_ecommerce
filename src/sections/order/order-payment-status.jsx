@@ -170,9 +170,9 @@ export function OrderPaymentStatus({
 
     if (!sale) {
         return (
-            <div className="mt-6 rounded-xl bg-white p-5 shadow-sm">
+            <div className="mt-6 rounded-xl bg-surface p-5 shadow-sm">
                 <div className="mb-2 flex items-center justify-between">
-                    <h3 className="text-sm font-semibold text-gray-800">Payment</h3>
+                    <h3 className="text-sm font-semibold text-ink">Payment</h3>
                     {hasPaidAttempt ? (
                         <span className={["rounded-full px-2.5 py-1 text-xs font-medium", ESEWA_TONE_CLASSES.success].join(" ")}>
                             Payment received
@@ -188,8 +188,8 @@ export function OrderPaymentStatus({
 
                 {showPayFonepay || showPayEsewa ? (
                     <>
-                        <p className="mb-4 text-sm text-gray-500">
-                            Pay {orderTotal ? <span className="font-semibold text-gray-800">{fCurrency(orderTotal)}</span> : "for this order"} online now.
+                        <p className="mb-4 text-sm text-muted">
+                            Pay {orderTotal ? <span className="font-semibold text-ink">{fCurrency(orderTotal)}</span> : "for this order"} online now.
                         </p>
 
                         <div className="flex flex-col gap-2">
@@ -198,7 +198,7 @@ export function OrderPaymentStatus({
                                     type="button"
                                     onClick={handlePayFonepay}
                                     disabled={Boolean(startingGateway)}
-                                    className="flex w-full items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm font-semibold text-gray-800 transition hover:border-[#ce2027] hover:bg-red-50 disabled:opacity-60"
+                                    className="flex w-full items-center justify-center gap-2 rounded-lg border border-line bg-surface px-3 py-2.5 text-sm font-semibold text-ink transition hover:border-[#ce2027] hover:bg-red-500/10 disabled:opacity-60"
                                 >
                                     <div className="flex items-end gap-2">
 
@@ -223,7 +223,7 @@ export function OrderPaymentStatus({
                                     type="button"
                                     onClick={handlePayEsewa}
                                     disabled={Boolean(startingGateway)}
-                                    className="flex w-full items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm font-semibold text-gray-800 transition hover:border-[#60bb46] hover:bg-green-50 disabled:opacity-60"
+                                    className="flex w-full items-center justify-center gap-2 rounded-lg border border-line bg-surface px-3 py-2.5 text-sm font-semibold text-ink transition hover:border-[#60bb46] hover:bg-green-500/10 disabled:opacity-60"
                                 >
                                     <img
                                         src="/assets/images/payment-vendors/esewa.png"
@@ -236,7 +236,7 @@ export function OrderPaymentStatus({
                         </div>
                     </>
                 ) : (
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-muted">
                         {hasPaidAttempt
                             ? "Your payment was received. It will reflect here once your order is confirmed."
                             : "Payment will be processed once your order is confirmed."}
@@ -337,9 +337,9 @@ export function OrderPaymentStatus({
     };
 
     return (
-        <div className="mt-6 rounded-xl bg-white p-5 shadow-sm">
+        <div className="mt-6 rounded-xl bg-surface p-5 shadow-sm">
             <div className="mb-4 flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-gray-800">Payment</h3>
+                <h3 className="text-sm font-semibold text-ink">Payment</h3>
                 <span
                     className={[
                         "rounded-full px-2.5 py-1 text-xs font-medium",
@@ -355,7 +355,7 @@ export function OrderPaymentStatus({
                 <span
                     className={[
                         "flex h-10 w-14 shrink-0 items-center justify-center rounded-lg",
-                        methodMeta.image ? "border border-gray-200 bg-white" : "bg-gray-100 text-gray-600",
+                        methodMeta.image ? "border border-line bg-surface" : "bg-canvas text-muted",
                     ].join(" ")}
                 >
                     {methodMeta.image ? (
@@ -369,11 +369,11 @@ export function OrderPaymentStatus({
                     )}
                 </span>
                 <div className="min-w-0">
-                    <p className="text-sm font-medium text-gray-900">
+                    <p className="text-sm font-medium text-ink">
                         {methodMeta.label}
                     </p>
                     {sale.invoice_number && (
-                        <p className="truncate text-xs text-gray-500">
+                        <p className="truncate text-xs text-muted">
                             Invoice {sale.invoice_number}
                         </p>
                     )}
@@ -383,21 +383,21 @@ export function OrderPaymentStatus({
             {/* Amounts — the ledger is the source of truth, not the gateway attempt */}
             <dl className="space-y-1.5 text-sm">
                 <div className="flex justify-between">
-                    <dt className="text-gray-500">Total</dt>
-                    <dd className="font-medium text-gray-900">
+                    <dt className="text-muted">Total</dt>
+                    <dd className="font-medium text-ink">
                         {fCurrency(totalAmount)}
                     </dd>
                 </div>
                 <div className="flex justify-between">
-                    <dt className="text-gray-500">Paid</dt>
-                    <dd className="font-medium text-gray-900">
+                    <dt className="text-muted">Paid</dt>
+                    <dd className="font-medium text-ink">
                         {fCurrency(paidAmount)}
                     </dd>
                 </div>
                 {dueAmount > 0 && (
                     <div className="flex justify-between">
-                        <dt className="text-gray-500">Due</dt>
-                        <dd className="font-medium text-red-600">
+                        <dt className="text-muted">Due</dt>
+                        <dd className="font-medium text-red-600 dark:text-red-300">
                             {fCurrency(dueAmount)}
                         </dd>
                     </div>
@@ -406,9 +406,9 @@ export function OrderPaymentStatus({
 
             {/* Gateway attempt detail (eSewa / Fonepay) */}
             {gatewayAttempt && attemptDisplay && (
-                <div className="mt-4 border-t border-gray-100 pt-4">
+                <div className="mt-4 border-t border-line pt-4">
                     <div className="mb-2 flex items-center justify-between gap-2">
-                        <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                        <p className="text-xs font-semibold uppercase tracking-wide text-muted">
                             {gatewayName} attempt
                         </p>
                         <span
@@ -423,7 +423,7 @@ export function OrderPaymentStatus({
 
                     {(gatewayAttempt.esewa_ref_id || gatewayAttempt.transaction_uuid) && (
                         <p
-                            className="truncate text-xs text-gray-500"
+                            className="truncate text-xs text-muted"
                             title={gatewayAttempt.transaction_uuid}
                         >
                             Ref: {gatewayAttempt.esewa_ref_id || gatewayAttempt.transaction_uuid}
@@ -436,7 +436,7 @@ export function OrderPaymentStatus({
                                 type="button"
                                 onClick={handleRefresh}
                                 disabled={isChecking}
-                                className="flex-1 rounded-lg border px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-60"
+                                className="flex-1 rounded-lg border px-3 py-2 text-xs font-medium text-muted hover:bg-canvas disabled:opacity-60"
                             >
                                 {isChecking ? "Refreshing..." : "Refresh"}
                             </button>
@@ -446,7 +446,7 @@ export function OrderPaymentStatus({
                                     type="button"
                                     onClick={handleRetry}
                                     disabled={isRetrying}
-                                    className="flex-1 rounded-lg bg-gray-900 px-3 py-2 text-xs font-medium text-white hover:bg-gray-700 disabled:opacity-60"
+                                    className="flex-1 rounded-lg bg-primary px-3 py-2 text-xs font-medium text-on-primary hover:bg-gray-700 disabled:opacity-60"
                                 >
                                     {isRetrying ? "Starting..." : "Retry payment"}
                                 </button>

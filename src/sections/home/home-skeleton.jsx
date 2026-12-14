@@ -381,7 +381,7 @@ export function HomeViewSkeleton() {
             </div>
 
             {/* Tech Features */}
-            <div className="rounded-xl bg-gray-100 py-6 px-4">
+            <div className="rounded-xl bg-canvas py-6 px-4">
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                     {[...Array(4)].map((_, i) => (
                         <div key={i} className="flex flex-col items-center gap-2">
@@ -404,7 +404,7 @@ export function HomeViewSkeleton() {
             </div>
 
             {/* Newsletter */}
-            <div className="rounded-xl bg-gray-100 px-6 py-10 flex flex-col items-center gap-4">
+            <div className="rounded-xl bg-canvas px-6 py-10 flex flex-col items-center gap-4">
                 <Skel className="h-7 w-72" />
                 <Skel className="h-4 w-96" />
                 <Skel className="h-12 w-96 rounded-lg" />
@@ -437,7 +437,7 @@ export function HomeViewSkeleton() {
 // ----------------------------------------------------------------------
 
 function Skel({ className = "" }) {
-    return <div className={`animate-pulse rounded-lg bg-gray-200 ${className}`} />;
+    return <div className={`animate-pulse rounded-lg bg-line ${className}`} />;
 }
 
 // ----------------------------------------------------------------------
@@ -446,7 +446,7 @@ function Skel({ className = "" }) {
 
 function ProductCardSkeleton() {
     return (
-        <div className="overflow-hidden rounded-xl border border-gray-200">
+        <div className="overflow-hidden rounded-xl border border-line">
             <Skel className="w-full pt-[100%] rounded-none" />
             <div className="flex flex-col gap-2 p-3">
                 <Skel className="h-4 w-4/5" />
@@ -470,7 +470,7 @@ function CategoryCardSkeleton() {
 
 function TestimonialCardSkeleton() {
     return (
-        <div className="rounded-xl bg-white p-6 shadow-sm flex flex-col gap-4">
+        <div className="rounded-xl bg-surface p-6 shadow-sm flex flex-col gap-4">
             <div className="flex items-center gap-3">
                 <Skel className="h-12 w-12 rounded-full shrink-0" />
                 <div className="flex flex-1 flex-col gap-2">
@@ -487,7 +487,7 @@ function TestimonialCardSkeleton() {
 
 function BlogCardSkeleton() {
     return (
-        <div className="overflow-hidden rounded-xl border border-gray-200">
+        <div className="overflow-hidden rounded-xl border border-line">
             <Skel className="h-[200px] w-full rounded-none" />
             <div className="flex flex-col gap-2 p-3">
                 <Skel className="h-4 w-[90%]" />

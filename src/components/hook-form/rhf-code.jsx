@@ -133,10 +133,10 @@ export function RHFCode({
                   className={[
                     "text-center border rounded-md outline-none",
                     "w-12 h-12 text-lg",
-                    "focus:ring-2 focus:ring-blue-300",
+                    "focus:ring-2 focus:ring-primary",
                     error
                       ? "border-red-500"
-                      : "border-gray-300",
+                      : "border-line",
                   ].join(" ")}
                   style={{
                     maxWidth: maxSize,

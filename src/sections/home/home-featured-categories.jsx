@@ -49,17 +49,17 @@ export function HomeFeaturedCategories({ categories }) {
       {/* Sleek Minimalist Header */}
       <div className="mb-8 flex flex-col md:flex-row items-start md:items-end justify-between gap-4 px-2">
         <div>
-          <h2 className="text-2xl md:text-[2rem] font-extrabold tracking-tight text-gray-900 leading-tight">
+          <h2 className="text-2xl md:text-[2rem] font-extrabold tracking-tight text-ink leading-tight">
             Shop by Category
           </h2>
-          <p className="mt-2 text-sm md:text-base text-gray-500">
-            Curated collections for your beauty routine
+          <p className="mt-2 text-sm md:text-base text-muted">
+            Printing, signage and gift items
           </p>
         </div>
 
         <RouterLink
           href={paths.category}
-          className="group flex items-center gap-2 rounded-full border border-gray-200 bg-white px-6 py-2.5 text-sm font-bold text-gray-800 shadow-sm transition-all duration-300 hover:border-gray-900 hover:bg-gray-900 hover:text-white"
+          className="group flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-2.5 text-sm font-bold text-ink shadow-sm transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white"
         >
           View All <span className="transition-transform duration-300 ease-out group-hover:translate-x-1">→</span>
         </RouterLink>
@@ -88,7 +88,7 @@ function FeaturedCategoriesItem({ category, index, onClick }) {
       onClick={onClick}
       className="group relative h-full w-full cursor-pointer p-2"
     >
-      <div className="relative flex h-[180px] md:h-[220px] w-full flex-col justify-end overflow-hidden rounded-[2rem] p-5 md:p-6 transition-all duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_16px_32px_-12px_rgba(0,0,0,0.25)] bg-gray-100">
+      <div className="relative flex h-[180px] md:h-[220px] w-full flex-col justify-end overflow-hidden rounded-[2rem] p-5 md:p-6 transition-all duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_16px_32px_-12px_rgba(0,0,0,0.25)] bg-canvas">
         
         {/* Crisp inner ring for premium feel */}
         <div className="absolute inset-0 z-30 rounded-[2rem] ring-1 ring-inset ring-white/20 pointer-events-none transition-all duration-500 group-hover:ring-white/40" />
@@ -112,8 +112,8 @@ function FeaturedCategoriesItem({ category, index, onClick }) {
             </h3>
 
             {/* Interactive Action Button */}
-            <div className="flex h-8 w-8 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-full bg-white/20 backdrop-blur-md shadow-sm transition-all duration-500 group-hover:bg-white group-hover:shadow-lg">
-                <Iconify icon="solar:arrow-right-linear" className="text-white transition-all duration-500 group-hover:-rotate-45 group-hover:text-gray-900" width={20} />
+            <div className="flex h-8 w-8 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-full bg-white/20 backdrop-blur-md shadow-sm transition-all duration-500 group-hover:bg-surface group-hover:shadow-lg">
+                <Iconify icon="solar:arrow-right-linear" className="text-white transition-all duration-500 group-hover:-rotate-45 group-hover:text-ink" width={20} />
             </div>
         </div>
       </div>

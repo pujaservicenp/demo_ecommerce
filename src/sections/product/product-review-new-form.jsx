@@ -196,16 +196,16 @@ export function ProductReviewNewForm({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
-      <div className="w-full max-w-md rounded-2xl bg-white shadow-2xl">
+      <div className="w-full max-w-md rounded-2xl bg-surface shadow-2xl">
         <Form methods={methods} onSubmit={onSubmit}>
           <div className="space-y-6 p-6">
             {/* Header */}
             <div>
-              <h2 className="text-xl font-semibold text-gray-900">
+              <h2 className="text-xl font-semibold text-ink">
                 Add Review
               </h2>
 
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm text-muted">
                 Your review about this product:
               </p>
             </div>
@@ -234,7 +234,7 @@ export function ProductReviewNewForm({
               <button
                 type="button"
                 onClick={onCancel}
-                className="rounded-xl border border-gray-300 px-5 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
+                className="rounded-xl border border-line px-5 py-2 text-sm font-medium text-muted transition hover:bg-canvas"
               >
                 Cancel
               </button>
@@ -242,7 +242,7 @@ export function ProductReviewNewForm({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center justify-center rounded-xl bg-black px-5 py-2 text-sm font-medium text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-70"
+                className="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2 text-sm font-medium text-on-primary transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {isSubmitting ? (
                   <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />

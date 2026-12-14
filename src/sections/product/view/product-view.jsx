@@ -272,6 +272,7 @@ import { useAppSelector } from "@/redux/hooks";
 import { useGetCategories, useGetProducts, useGetBrands, buildProductFilterQuery } from "@/api";
 import { CustomBreadcrumbs } from "@/components/custom-breadcrumbs";
 import { paths } from "@/routes/paths";
+import { PageHero } from "@/components/page-hero";
 
 // ----------------------------------------------------------------------
 
@@ -425,9 +426,9 @@ export function ProductView() {
 
   return (
     <div className="container mx-auto px-4 mt-0 mb-5 pb-3">
-      <CustomBreadcrumbs links={breadcrumbLinks} className="mb-0" />
+      <PageHero eyebrow="Browse and order" title="Our Products" description="Printed and made-to-order products. Search, filter and add to your cart." />
 
-      <h1 className="text-base md:text-xl  font-[800] mb-1">Shop</h1>
+      <CustomBreadcrumbs links={breadcrumbLinks} className="mb-0" />
 
       <ProductBrandList brands={brands} filters={filters} />
 
@@ -438,7 +439,7 @@ export function ProductView() {
 
       {(notFound || productsEmpty) && renderNotFound()}
 
-      <h2 className="text-base md:text-xl my-1 md:my-2 font-[800]">Filtered Products</h2>
+      <h2 className="sr-only">Product list</h2>
 
       <ProductList
         products={products}

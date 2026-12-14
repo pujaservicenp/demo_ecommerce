@@ -21,12 +21,12 @@ export function GoogleAuth({ type = "Continue" }) {
       onClick={handleSignInWithGoogle}
       className="
         w-full flex items-center justify-center gap-2
-        border border-gray-300
+        border border-line
         rounded-md
         px-4 py-2.5
         text-sm font-medium
-        text-gray-700
-        hover:bg-gray-50
+        text-muted
+        hover:bg-canvas
         transition
         active:scale-[0.98]
       "

@@ -219,14 +219,14 @@ export function ProfileAddress() {
         <div className="flex items-center justify-between">
           <div>
             <h4 className="text-2xl font-bold">Your addresses</h4>
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-sm text-muted">
               Manage your shipping address
             </p>
           </div>
 
           <button
             onClick={addressForm.onTrue}
-            className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-white bg-gray-900 hover:bg-gray-700 rounded-lg transition-colors"
+            className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-on-primary bg-primary hover:bg-gray-700 rounded-lg transition-colors"
           >
             <Iconify icon="mingcute:add-line" className="w-4 h-4" />
             New address
@@ -269,13 +269,13 @@ export function AddressItem({ addressItem, action }) {
   const { address, district, state } = addressItem;
 
   return (
-    <div className="flex gap-4 p-3 rounded-2xl shadow-md bg-white">
+    <div className="flex gap-4 p-3 rounded-2xl shadow-md bg-surface">
       <div className="flex flex-col gap-1 flex-1">
-        <p className="text-sm font-semibold text-gray-900">
+        <p className="text-sm font-semibold text-ink">
           {address}, {district?.district_name}
         </p>
 
-        <p className="text-sm text-gray-500">{state?.state_name}</p>
+        <p className="text-sm text-muted">{state?.state_name}</p>
       </div>
 
       {action && action}

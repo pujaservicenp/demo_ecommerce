@@ -38,7 +38,7 @@ export function HelperText({
     <p
       className={[
         "text-xs mt-1",
-        errorMessage ? "text-red-600" : "text-gray-500",
+        errorMessage ? "text-red-600 dark:text-red-300" : "text-muted",
         disableGutters ? "mx-0" : "mx-7",
         className,
       ].join(" ")}

@@ -403,10 +403,10 @@ export function NavCategoryList({ category }) {
       className="flex cursor-pointer items-center"
     >
       {/* font-medium body2 ≈ text-sm font-medium */}
-      <span className="text-sm font-medium text-[#000000]">{name}</span>
+      <span className="text-sm font-medium text-ink">{name}</span>
 
       {has_sub_cat && (
-        <Iconify icon="eva:arrow-ios-downward-fill" className="text-[#000000]" />
+        <Iconify icon="eva:arrow-ios-downward-fill" className="text-ink" />
       )}
     </div>
   );
@@ -424,7 +424,7 @@ export function NavCategoryList({ category }) {
             <li
               key={subCategory.category_id}
               onClick={() => handleSelectCategory(subCategory.category_id)}
-              className="cursor-pointer p-2 pb-1  text-sm font-medium hover:bg-white/10 transition-colors text-[#000000]"
+              className="cursor-pointer p-2 pb-1 text-sm font-medium hover:bg-white/10 transition-colors text-ink"
             >
               {subCategory.name}
             </li>
@@ -460,9 +460,9 @@ function CustomPopoverTailwind({ open, anchorEl, onMouseEnter, onMouseLeave, chi
       style={{ top, left, transform: "translateX(-50%)" }}
       className={[
         "fixed z-[1300] min-w-[160px] rounded-lg",
-        "bg-white bg-neutral-800",
+        "bg-surface",
         "shadow-[0_8px_16px_0_rgba(145,158,171,0.24)]",
-        "border border-black/[0.06] dark:border-white/[0.08]",
+        "border border-black/[0.06] ",
         "pointer-events-auto",
         "overflow-hidden",
       ].join(" ")}

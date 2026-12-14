@@ -142,7 +142,7 @@ export function RHFCheckbox({
               checked={!!field.value}
               onChange={(e) => field.onChange(e.target.checked)}
               className={[
-                "w-4 h-4 accent-blue-600",
+                "w-4 h-4 accent-primary",
                 error ? "ring-1 ring-red-500" : "",
               ].join(" ")}
               aria-label={!label ? `${name} checkbox` : undefined}
@@ -189,7 +189,7 @@ export function RHFMultiCheckbox({
         <div className={className} {...other}>
           {/* LABEL */}
           {label && (
-            <div className="mb-2 text-sm font-medium text-gray-700">
+            <div className="mb-2 text-sm font-medium text-muted">
               {label}
             </div>
           )}
@@ -209,7 +209,7 @@ export function RHFMultiCheckbox({
                       toggle(field.value || [], option.value)
                     )
                   }
-                  className="w-4 h-4 accent-blue-600"
+                  className="w-4 h-4 accent-primary"
                 />
 
                 <span>{option.label}</span>

@@ -63,14 +63,14 @@ export function ChatHeaderDetail({ loading }) {
           className="w-10 h-10 rounded-full object-cover"
         />
 
-        <p className="text-sm font-semibold text-gray-800">
+        <p className="text-sm font-semibold text-ink">
           {activeChatProduct?.name}
         </p>
       </div>
 
       {/* RIGHT: Action button */}
       <div className="flex flex-1 justify-end">
-        <button className="p-2 rounded-full hover:bg-gray-100 transition">
+        <button className="p-2 rounded-full hover:bg-canvas transition">
           <Iconify icon="solar:phone-bold" />
         </button>
       </div>

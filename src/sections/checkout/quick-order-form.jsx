@@ -74,7 +74,7 @@ export function QuickOrderForm({
     const dispatch = useAppDispatch();
     const { states } = useGetStates();
     const { vendor } = useAppSelector((state) => state.vendor);
-    const primaryColor = vendor?.primary_color || "#6B46C1";
+    const primaryColor = "var(--primary)";
     console.log(primaryColor, "primaryColor");
     const [paymentMethod, setPaymentMethod] = useState("cod"); // 'cod' | 'esewa' | 'fonepay'
     const [fonepayCheckout, setFonepayCheckout] = useState(null); // { orderId, prn, amount, qr_message }
@@ -408,7 +408,7 @@ export function QuickOrderForm({
     return (
         <>
             {/* LOGIN INFO */}
-            <div className="mb-4 rounded-xl border border-gray-200 bg-gray-50 p-3 text-center text-sm">
+            <div className="mb-4 rounded-xl border border-line bg-canvas p-3 text-center text-sm">
                 Already have account?{" "}
                 <RouterLink
                     href={signInHref}
@@ -422,23 +422,23 @@ export function QuickOrderForm({
             </div>
 
             {/* MAIN CARD */}
-            <div className="rounded-2xl border border-gray-200 bg-white shadow-sm">
+            <div className="rounded-2xl border border-line bg-surface shadow-sm">
                 <div className="p-6">
-                    <h2 className="mb-4 text-lg font-semibold text-gray-900">
+                    <h2 className="mb-4 text-lg font-semibold text-ink">
                         Delivery & Payment Details
                     </h2>
 
                     <Form methods={methods} onSubmit={onSubmit}>
                         <div className="space-y-6">
                             {errorMessage && (
-                                <div className="rounded-lg bg-red-50 p-2 text-sm text-red-600">
+                                <div className="rounded-lg bg-red-500/10 p-2 text-sm text-red-600 dark:text-red-300">
                                     {errorMessage}
                                 </div>
                             )}
 
                             {/* CUSTOMER */}
                             <div>
-                                <h3 className="mb-3 font-medium text-gray-800">
+                                <h3 className="mb-3 font-medium text-ink">
                                     Customer Info
                                 </h3>
 
@@ -456,7 +456,7 @@ export function QuickOrderForm({
                                         <button
                                             type="button"
                                             onClick={() => setShowPassword(!showPassword)}
-                                            className="absolute right-3 top-9 text-sm text-gray-500"
+                                            className="absolute right-3 top-9 text-sm text-muted"
                                         >
                                             {showPassword ? "Hide" : "Show"}
                                         </button>
@@ -466,7 +466,7 @@ export function QuickOrderForm({
 
                             {/* ADDRESS */}
                             <div>
-                                <h3 className="mb-3 font-medium text-gray-800">
+                                <h3 className="mb-3 font-medium text-ink">
                                     Delivery Address
                                 </h3>
 
@@ -519,8 +519,8 @@ export function QuickOrderForm({
                             />
 
                             {/* SUMMARY */}
-                            <div className="rounded-xl border border-gray-100 bg-gray-50 p-4 gap-3">
-                                <h3 className="mb-3 font-medium text-gray-800">
+                            <div className="rounded-xl border border-line bg-canvas p-4 gap-3">
+                                <h3 className="mb-3 font-medium text-ink">
                                     Order Summary
                                 </h3>
 
@@ -547,7 +547,7 @@ export function QuickOrderForm({
                                 <button
                                     type="button"
                                     onClick={() => router.back()}
-                                    className="rounded-xl border px-4 py-2 text-sm hover:bg-gray-100"
+                                    className="rounded-xl border px-4 py-2 text-sm hover:bg-canvas"
                                 >
                                     Cancel
                                 </button>

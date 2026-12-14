@@ -374,10 +374,10 @@ export function HomeBlog({ blogs, isLoading }) {
 
             {/* Text */}
             <div>
-              <h2 className="text-[1.5rem] font-extrabold text-gray-900 md:text-[2rem]">
+              <h2 className="text-[1.5rem] font-extrabold text-ink md:text-[2rem]">
                 Reviews & Insights
               </h2>
-              <p className="text-sm text-gray-500 md:text-base">
+              <p className="text-sm text-muted md:text-base">
                 Printing ideas and updates from our shop
               </p>
             </div>
@@ -389,15 +389,15 @@ export function HomeBlog({ blogs, isLoading }) {
             className="group inline-flex items-center gap-2 rounded-2xl border-2 px-5 py-3 font-bold transition-all duration-300 ease-in-out hover:translate-x-1"
             style={{
               borderColor: primaryColor,
-              color: primaryColor,
+              color: "var(--primary-ink)",
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.backgroundColor = primaryColor;
-              e.currentTarget.style.color = "#ffffff";
+              e.currentTarget.style.color = "var(--on-primary)";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.backgroundColor = "transparent";
-              e.currentTarget.style.color = primaryColor;
+              e.currentTarget.style.color = "var(--primary-ink)";
             }}
           >
             <span>View All Articles</span>

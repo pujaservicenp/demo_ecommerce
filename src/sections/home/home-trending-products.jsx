@@ -118,8 +118,8 @@ import { useAppSelector } from "@/redux/hooks";
 export function HomeTrendingProducts({ products }) {
   const { vendor } = useAppSelector((state) => state.vendor);
 
-  const primaryColor = vendor?.primary_color || "#FF5630";
-  const secondaryColor = vendor?.secondary_color || "#FFAB00";
+  const primaryColor = "var(--primary)";
+  const secondaryColor = "var(--secondary)";
 
   if (!products?.length) return null;
 
@@ -138,7 +138,7 @@ export function HomeTrendingProducts({ products }) {
           </div>
           <div>
             <h4 className="font-bold text-xl md:text-2xl">Trending Now</h4>
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+            <p className="text-sm text-muted ">
               Recent favorites and more to explore
             </p>
           </div>
